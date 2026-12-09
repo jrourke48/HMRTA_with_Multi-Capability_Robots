@@ -372,7 +372,7 @@ test-all: test-tree test-task test-planning-tree test-optimal-path test-dstar te
 # Run every sweep, then build the cross-model comparison figures from their combined CSVs
 compare: test-automaton-states test-automaton-states-batch test-number-robots test-ts-regions test-average-capabilities test-robot-homogeneity
 	@echo "Building cross-model comparison..."
-	@cd organizedtests && python3 plot_model_comparison.py
+	@cd organizedtests && python3 scripts/plot_model_comparison.py
 
 # Run tests and show output
 test: test-all
