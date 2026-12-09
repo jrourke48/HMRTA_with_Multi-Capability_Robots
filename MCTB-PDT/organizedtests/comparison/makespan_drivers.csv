@@ -1,0 +1,10 @@
+variable,controlled_for,tree_rho,tree_agreement,tree_span_pct,sampler_rho,sampler_agreement,sampler_span_pct,verdict
+"Transition-system regions, $|Q|$ [-]",automaton,-1.00,8/8,342,-1.00,8/8,339,strong
+Team size,automaton,-0.94,33/34,323,-0.83,31/35,327,strong
+Fleet capability (total),automaton + team size,-0.95,19/24,160,-0.86,26/26,158,moderate
+"Capabilities per robot, $\bar{c}$ [-]",automaton,-0.67,8/10,280,-0.69,11/11,206,moderate
+"Distinct required capability, $C_{req}^{d}$ [-]",fleet,0.50,10/14,218,0.50,10/14,302,moderate
+"Atomic propositions, $|AP|$ [-]",fleet,0.49,41/44,374,0.53,44/44,516,moderate
+"Required capability, $C_{req}$ [-]",fleet,0.39,41/44,374,0.41,44/44,516,moderate
+"B\""uchi states",fleet,0.32,40/44,374,0.37,41/44,516,moderate
+Capability diversity,automaton + team size,0.71,5/6,1,-0.63,8/8,3,no effect

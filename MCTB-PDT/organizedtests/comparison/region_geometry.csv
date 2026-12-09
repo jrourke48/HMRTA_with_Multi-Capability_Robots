@@ -1,0 +1,9 @@
+regions,layout,ring_radius,mean_ap_region_distance,tree_makespan_s,sampler_makespan_s
+6,manual,,271,698,720
+12,ring,150,173,452,422
+18,ring,150,122,316,305
+24,ring,150,92,262,258
+30,ring,150,74,218,230
+36,ring,150,62,196,213
+38,ring,150,59,190,205
+40,ring,150,56,186,197

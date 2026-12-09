@@ -1,0 +1,8 @@
+side,rank,sweep,params,budget_multiplier,budget_seconds,recorded_tree_makespan,recorded_sampler_makespan,recorded_gap_pct,trials_won,trials,replay_tree_makespan,replay_tree_time_ms,replay_sampler_makespan,replay_sampler_iterations,replay_gap_pct,tree_reproduced,outcome_reproduced,tree_image,sampler_image
+sampler,12,automaton_states,automaton_id=15;num_robots=3,100,58.2951,752,438,-41.76,6,6,822,668.224,438,65535,-46.7153,NO,yes,sampler_12_automaton_states_tree.png,sampler_12_automaton_states_sampler.png
+sampler,5,automaton_states,automaton_id=1;num_robots=6,100,0.0279,140,71,-49.29,6,6,140,0.457764,71,135,-49.2857,yes,yes,sampler_05_automaton_states_tree.png,sampler_05_automaton_states_sampler.png
+sampler,13,automaton_states,automaton_id=10;num_robots=6,100,2.1308,611,410.5,-32.82,6,6,378,21.8394,440,616,16.4021,NO,NO,sampler_13_automaton_states_tree.png,sampler_13_automaton_states_sampler.png
+tree,17,automaton_states,automaton_id=5;num_robots=15,100,0.8068,270,443,64.07,6,6,307,8.10504,451,634,46.9055,NO,yes,tree_17_automaton_states_tree.png,tree_17_automaton_states_sampler.png
+tree,12,automaton_states,automaton_id=7;num_robots=15,100,1.6656,307,514.5,67.59,6,6,308,16.7134,461,588,49.6753,NO,yes,tree_12_automaton_states_tree.png,tree_12_automaton_states_sampler.png
+tree,5,automaton_states,automaton_id=11;num_robots=15,100,4.2723,199,376.5,89.2,6,6,201,44.61,399,612,98.5075,NO,yes,tree_05_automaton_states_tree.png,tree_05_automaton_states_sampler.png
+tree,1,automaton_states,automaton_id=12;num_robots=15,100,4.9506,200,425.5,112.75,6,6,281,52.0756,413,675,46.9751,NO,yes,tree_01_automaton_states_tree.png,tree_01_automaton_states_sampler.png

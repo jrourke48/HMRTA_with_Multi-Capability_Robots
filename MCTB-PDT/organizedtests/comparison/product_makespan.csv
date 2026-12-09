@@ -1,0 +1,5 @@
+automaton_id,automaton_states,num_robots,product_makespan,tree_makespan,sampler_makespan,tree_difference_pct,sampler_difference_pct,measurements
+1,3,3,278.0000,277.0000,278.0000,-0.3597,0.0000,2
+2,6,3,813.0000,812.0000,813.0000,-0.1230,0.0000,2
+3,10,3,1314.0000,1314.0000,1313.0000,0.0000,-0.0761,2
+4,16,3,892.0000,727.0000,704.0000,-18.4978,-21.0762,2

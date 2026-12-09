@@ -51,7 +51,7 @@ GRIDVIS_SRC = src/Environment/gridvis.cpp
 # TaskAllocationAlgorithms - algorithms for task allocation
 TASK_ALLOC_SRCS = src/TaskAllocationAlgorithms.cpp
 # RandomSamplingTaskAllocation - random sampling algorithm implementation
-SAMPLING_TASK_ALLOC_IMPL_SRCS = src/RandomSamplingTaskAllocation.cpp src/RandomSamplingAlgo/RandomNode.cpp
+SAMPLING_TASK_ALLOC_IMPL_SRCS = src/RandomSamplingAlgo/RandomSamplingTaskAllocation.cpp src/RandomSamplingAlgo/RandomNode.cpp
 # Sampler budget study: one binary per sweep (their config factories collide)
 BUDGET_COMMON_SRCS = budget_study/budget_common.cpp
 BS_AUTOMATON_STATES_BIN = $(OUT_DIR)/BudgetAutomatonStates

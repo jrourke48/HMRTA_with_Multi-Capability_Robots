@@ -14,7 +14,8 @@ import matplotlib.pyplot as plt
 from matplotlib import cm
 # Shared thesis styling: Times New Roman, print palette, titles suppressed in favour of captions
 import os as _os, sys as _sys
-_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+_sys.path.insert(0, _os.path.join(
+    _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'scripts'))
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 import thesis_style as _thesis_style
 _thesis_style.apply()

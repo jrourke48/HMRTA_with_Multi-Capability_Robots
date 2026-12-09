@@ -1,0 +1,978 @@
+sweep,configuration,budget_multiplier,trials,trials_won,consistent,worst_sampler_excess_pct,worst_sampler_excess_seconds,mean_gap_pct,tree_makespan,worst_sampler_makespan
+automaton_states,"automaton_id=12, num_robots=15",5,6,6,yes,292.50,585,229.08,200,785
+average_capabilities,"automaton_id=5, average_capabilities=2.500000, num_robots=16",5,6,6,yes,287.62,581,204.62,202,783
+number_robots,"automaton_id=8, num_robots=36",5,6,6,yes,266.86,459,150.58,172,631
+robot_homogeneity,"automaton_id=5, num_robots=10, robot_homogeneity=1.200000",20,6,5,no,248.14,732,75.76,295,1027
+average_capabilities,"automaton_id=4, average_capabilities=2.000000, num_robots=16",5,6,6,yes,238.15,412,156.84,173,585
+average_capabilities,"automaton_id=6, average_capabilities=1.000000, num_robots=16",5,6,6,yes,230.81,487,121.80,211,698
+average_capabilities,"automaton_id=3, average_capabilities=2.000000, num_robots=16",5,6,6,yes,228.74,398,154.21,174,572
+transition_system_regions,"automaton_id=8, num_ts_regions=30",5,6,6,yes,219.26,592,163.02,270,862
+transition_system_regions,"automaton_id=8, num_ts_regions=36",5,6,6,yes,214.75,524,156.97,244,768
+automaton_states,"automaton_id=11, num_robots=15",5,6,6,yes,214.57,427,158.12,199,626
+number_robots,"automaton_id=8, num_robots=18",5,6,6,yes,213.00,426,189.25,200,626
+robot_homogeneity,"automaton_id=5, num_robots=10, robot_homogeneity=1.000000",40,6,6,yes,209.15,617,104.69,295,912
+robot_homogeneity,"automaton_id=4, num_robots=6, robot_homogeneity=1.400000",5,6,6,yes,201.74,347,135.08,172,519
+number_robots,"automaton_id=8, num_robots=24",5,6,6,yes,201.73,349,166.28,173,522
+automaton_states,"automaton_id=3, num_robots=15",5,6,6,yes,200.58,347,109.83,173,520
+transition_system_regions,"automaton_id=8, num_ts_regions=40",5,6,6,yes,200.43,469,131.98,234,703
+average_capabilities,"automaton_id=6, average_capabilities=2.000000, num_robots=16",5,6,2,no,195.77,278,52.11,142,420
+automaton_states,"automaton_id=9, num_robots=15",5,6,6,yes,192.44,331,109.40,172,503
+average_capabilities,"automaton_id=3, average_capabilities=4.000000, num_robots=10",5,6,6,yes,191.41,379,75.84,198,577
+average_capabilities,"automaton_id=4, average_capabilities=4.000000, num_robots=10",5,6,6,yes,191.28,329,104.75,172,501
+number_robots,"automaton_id=8, num_robots=12",5,6,6,yes,189.75,537,156.42,283,820
+robot_homogeneity,"automaton_id=4, num_robots=6, robot_homogeneity=1.800000",5,6,6,yes,187.79,323,122.87,172,495
+robot_homogeneity,"automaton_id=5, num_robots=10, robot_homogeneity=1.000000",5,6,6,yes,187.46,553,93.16,295,848
+average_capabilities,"automaton_id=3, average_capabilities=2.500000, num_robots=16",5,6,6,yes,187.43,328,108.19,175,503
+number_robots,"automaton_id=8, num_robots=30",5,6,6,yes,183.14,315,161.24,172,487
+average_capabilities,"automaton_id=4, average_capabilities=2.000000, num_robots=10",5,6,6,yes,182.82,532,96.62,291,823
+transition_system_regions,"automaton_id=8, num_ts_regions=38",5,6,6,yes,181.93,433,166.74,238,671
+transition_system_regions,"automaton_id=8, num_ts_regions=30",20,6,6,yes,181.11,489,131.11,270,759
+automaton_states,"automaton_id=12, num_robots=45",5,6,6,yes,180.23,310,137.98,172,482
+robot_homogeneity,"automaton_id=5, num_robots=10, robot_homogeneity=1.200000",5,6,6,yes,180.00,531,71.02,295,826
+automaton_states,"automaton_id=11, num_robots=45",5,6,6,yes,179.65,309,133.62,172,481
+average_capabilities,"automaton_id=5, average_capabilities=3.000000, num_robots=16",5,6,6,yes,178.16,310,140.23,174,484
+average_capabilities,"automaton_id=5, average_capabilities=3.500000, num_robots=16",5,6,6,yes,177.46,307,150.10,173,480
+automaton_states,"automaton_id=12, num_robots=15",40,6,6,yes,176.50,353,136.33,200,553
+average_capabilities,"automaton_id=6, average_capabilities=1.500000, num_robots=16",5,6,6,yes,174.29,366,91.11,210,576
+average_capabilities,"automaton_id=4, average_capabilities=1.000000, num_robots=16",5,6,6,yes,167.24,490,106.94,293,783
+number_robots,"automaton_id=8, num_robots=45",5,6,6,yes,163.58,283,130.44,173,456
+robot_homogeneity,"automaton_id=5, num_robots=10, robot_homogeneity=1.200000",100,6,6,yes,163.05,481,66.38,295,776
+robot_homogeneity,"automaton_id=4, num_robots=6, robot_homogeneity=1.600000",5,6,6,yes,161.05,277,74.90,172,449
+transition_system_regions,"automaton_id=7, num_ts_regions=12",5,6,6,yes,160.80,722,84.93,449,1171
+number_robots,"automaton_id=7, num_robots=24",5,6,6,yes,160.69,278,83.24,173,451
+transition_system_regions,"automaton_id=8, num_ts_regions=30",40,6,6,yes,158.89,429,114.75,270,699
+automaton_states,"automaton_id=11, num_robots=15",20,6,6,yes,157.79,314,135.18,199,513
+automaton_states,"automaton_id=10, num_robots=15",5,6,6,yes,154.91,268,105.49,173,441
+average_capabilities,"automaton_id=3, average_capabilities=2.000000, num_robots=16",20,6,6,yes,154.60,269,103.45,174,443
+number_robots,"automaton_id=7, num_robots=12",5,6,6,yes,154.02,268,127.39,174,442
+automaton_states,"automaton_id=7, num_robots=45",5,6,6,yes,152.02,263,120.13,173,436
+number_robots,"automaton_id=8, num_robots=18",20,6,6,yes,152.00,304,110.67,200,504
+average_capabilities,"automaton_id=5, average_capabilities=2.500000, num_robots=16",20,6,6,yes,151.49,306,117.66,202,508
+transition_system_regions,"automaton_id=8, num_ts_regions=36",20,6,6,yes,150.00,366,121.45,244,610
+average_capabilities,"automaton_id=4, average_capabilities=3.000000, num_robots=16",5,6,6,yes,149.42,257,93.80,172,429
+number_robots,"automaton_id=8, num_robots=6",5,6,6,yes,148.75,830,121.92,558,1388
+average_capabilities,"automaton_id=4, average_capabilities=3.000000, num_robots=10",5,6,6,yes,147.67,254,85.17,172,426
+average_capabilities,"automaton_id=6, average_capabilities=4.000000, num_robots=6",5,6,6,yes,147.55,211,91.26,143,354
+average_capabilities,"automaton_id=6, average_capabilities=4.000000, num_robots=16",5,6,5,no,147.52,208,75.06,141,349
+number_robots,"automaton_id=3, num_robots=18",5,6,6,yes,146.82,254,101.16,173,427
+number_robots,"automaton_id=8, num_robots=24",20,6,6,yes,146.82,254,119.85,173,427
+robot_homogeneity,"automaton_id=4, num_robots=6, robot_homogeneity=2.000000",5,6,6,yes,145.93,251,83.53,172,423
+robot_homogeneity,"automaton_id=5, num_robots=10, robot_homogeneity=1.000000",20,6,6,yes,145.42,429,68.98,295,724
+average_capabilities,"automaton_id=5, average_capabilities=3.000000, num_robots=16",20,6,6,yes,145.40,253,116.86,174,427
+transition_system_regions,"automaton_id=8, num_ts_regions=6",5,6,6,yes,144.63,1925,91.13,1331,3256
+automaton_states,"automaton_id=12, num_robots=15",20,6,6,yes,143.50,287,129.58,200,487
+average_capabilities,"automaton_id=4, average_capabilities=2.500000, num_robots=6",5,6,6,yes,142.41,413,110.57,290,703
+number_robots,"automaton_id=8, num_robots=30",20,6,6,yes,141.86,244,86.05,172,416
+automaton_states,"automaton_id=11, num_robots=15",70,6,6,yes,141.71,282,104.77,199,481
+automaton_states,"automaton_id=12, num_robots=15",70,6,6,yes,141.00,282,126.58,200,482
+automaton_states,"automaton_id=12, num_robots=15",100,6,6,yes,140.50,281,108.25,200,481
+number_robots,"automaton_id=3, num_robots=30",5,6,6,yes,140.46,243,68.11,173,416
+average_capabilities,"automaton_id=3, average_capabilities=4.000000, num_robots=16",5,6,6,yes,139.88,242,81.60,173,415
+average_capabilities,"automaton_id=4, average_capabilities=2.500000, num_robots=16",5,6,6,yes,139.88,242,96.24,173,415
+average_capabilities,"automaton_id=5, average_capabilities=2.500000, num_robots=16",40,6,6,yes,139.60,282,125.74,202,484
+average_capabilities,"automaton_id=5, average_capabilities=3.500000, num_robots=16",20,6,6,yes,139.31,241,112.04,173,414
+average_capabilities,"automaton_id=5, average_capabilities=4.000000, num_robots=16",5,6,6,yes,139.31,241,103.66,173,414
+average_capabilities,"automaton_id=4, average_capabilities=2.000000, num_robots=16",20,6,6,yes,138.73,240,81.89,173,413
+robot_homogeneity,"automaton_id=3, num_robots=16, robot_homogeneity=0.375000",5,6,6,yes,138.73,240,77.17,173,413
+average_capabilities,"automaton_id=4, average_capabilities=2.500000, num_robots=10",5,6,6,yes,138.19,398,101.50,288,686
+automaton_states,"automaton_id=12, num_robots=6",5,6,6,yes,137.35,945,72.77,688,1633
+automaton_states,"automaton_id=11, num_robots=15",40,6,6,yes,134.67,268,110.80,199,467
+average_capabilities,"automaton_id=5, average_capabilities=3.500000, num_robots=16",40,6,6,yes,133.53,231,102.12,173,404
+robot_homogeneity,"automaton_id=3, num_robots=10, robot_homogeneity=0.600000",5,6,6,yes,132.95,230,101.06,173,403
+number_robots,"automaton_id=4, num_robots=12",5,6,6,yes,131.21,227,80.64,173,400
+average_capabilities,"automaton_id=3, average_capabilities=3.500000, num_robots=16",5,6,6,yes,130.46,227,83.81,174,401
+transition_system_regions,"automaton_id=8, num_ts_regions=40",20,6,6,yes,129.91,304,107.69,234,538
+number_robots,"automaton_id=3, num_robots=12",5,6,6,yes,127.64,254,114.57,199,453
+average_capabilities,"automaton_id=4, average_capabilities=4.000000, num_robots=16",5,6,6,yes,127.33,219,82.17,172,391
+number_robots,"automaton_id=7, num_robots=36",5,6,5,no,126.16,217,59.79,172,389
+number_robots,"automaton_id=8, num_robots=36",20,6,6,yes,126.16,217,90.41,172,389
+number_robots,"automaton_id=8, num_robots=12",20,6,6,yes,125.80,356,106.95,283,639
+automaton_states,"automaton_id=7, num_robots=15",5,6,6,yes,125.41,385,103.69,307,692
+transition_system_regions,"automaton_id=4, num_ts_regions=18",5,6,6,yes,125.00,240,82.90,192,432
+average_capabilities,"automaton_id=4, average_capabilities=3.000000, num_robots=6",5,6,6,yes,123.88,358,59.75,289,647
+average_capabilities,"automaton_id=5, average_capabilities=2.500000, num_robots=16",100,6,6,yes,123.27,249,106.52,202,451
+automaton_states,"automaton_id=5, num_robots=45",5,6,6,yes,123.12,213,92.20,173,386
+average_capabilities,"automaton_id=4, average_capabilities=3.500000, num_robots=10",5,6,6,yes,122.67,211,79.94,172,383
+average_capabilities,"automaton_id=5, average_capabilities=3.000000, num_robots=16",70,6,6,yes,121.26,211,107.28,174,385
+average_capabilities,"automaton_id=4, average_capabilities=4.000000, num_robots=6",5,6,6,yes,120.42,348,69.43,289,637
+average_capabilities,"automaton_id=5, average_capabilities=3.000000, num_robots=16",100,6,6,yes,120.11,209,105.65,174,383
+transition_system_regions,"automaton_id=6, num_ts_regions=36",5,6,6,yes,119.53,257,58.53,215,472
+transition_system_regions,"automaton_id=4, num_ts_regions=30",5,6,6,yes,118.80,158,80.45,133,291
+number_robots,"automaton_id=7, num_robots=18",5,6,6,yes,118.50,205,70.13,173,378
+average_capabilities,"automaton_id=3, average_capabilities=2.500000, num_robots=16",20,6,6,yes,118.29,207,79.33,175,382
+average_capabilities,"automaton_id=5, average_capabilities=3.000000, num_robots=16",40,6,6,yes,117.82,205,100.57,174,379
+robot_homogeneity,"automaton_id=5, num_robots=16, robot_homogeneity=0.625000",5,6,6,yes,117.24,204,77.49,174,378
+transition_system_regions,"automaton_id=8, num_ts_regions=38",20,6,6,yes,117.23,279,89.29,238,517
+robot_homogeneity,"automaton_id=3, num_robots=10, robot_homogeneity=0.800000",5,6,6,yes,116.76,202,71.29,173,375
+transition_system_regions,"automaton_id=8, num_ts_regions=30",100,6,6,yes,116.67,315,86.73,270,585
+transition_system_regions,"automaton_id=4, num_ts_regions=12",5,6,6,yes,116.49,325,92.77,279,604
+transition_system_regions,"automaton_id=8, num_ts_regions=24",5,6,6,yes,114.47,538,73.16,470,1008
+average_capabilities,"automaton_id=4, average_capabilities=1.500000, num_robots=16",5,6,6,yes,113.70,332,95.61,292,624
+transition_system_regions,"automaton_id=8, num_ts_regions=30",70,6,6,yes,113.70,307,85.12,270,577
+average_capabilities,"automaton_id=5, average_capabilities=3.500000, num_robots=16",70,6,6,yes,112.14,194,100.87,173,367
+transition_system_regions,"automaton_id=4, num_ts_regions=6",5,6,6,yes,111.92,770,62.38,688,1458
+transition_system_regions,"automaton_id=8, num_ts_regions=18",5,6,6,yes,111.30,788,73.47,708,1496
+automaton_states,"automaton_id=11, num_robots=15",100,6,6,yes,111.06,221,91.12,199,420
+average_capabilities,"automaton_id=4, average_capabilities=1.000000, num_robots=16",20,6,6,yes,110.92,325,80.03,293,618
+average_capabilities,"automaton_id=5, average_capabilities=2.000000, num_robots=16",5,6,6,yes,110.27,322,95.32,292,614
+transition_system_regions,"automaton_id=8, num_ts_regions=38",70,6,6,yes,109.24,260,70.31,238,498
+average_capabilities,"automaton_id=6, average_capabilities=2.500000, num_robots=16",5,6,6,yes,109.22,154,78.49,141,295
+number_robots,"automaton_id=8, num_robots=18",40,6,6,yes,109.00,218,79.33,200,418
+automaton_states,"automaton_id=5, num_robots=15",5,6,6,yes,108.89,294,91.36,270,564
+number_robots,"automaton_id=8, num_robots=18",70,6,6,yes,108.00,216,83.08,200,416
+average_capabilities,"automaton_id=3, average_capabilities=3.000000, num_robots=10",5,6,6,yes,107.54,214,89.53,199,413
+average_capabilities,"automaton_id=3, average_capabilities=3.500000, num_robots=10",5,6,6,yes,107.04,213,78.98,199,412
+transition_system_regions,"automaton_id=8, num_ts_regions=38",40,6,6,yes,106.72,254,78.22,238,492
+average_capabilities,"automaton_id=5, average_capabilities=2.500000, num_robots=16",70,6,6,yes,106.44,215,91.17,202,417
+automaton_states,"automaton_id=11, num_robots=6",5,6,6,yes,106.06,648,78.67,611,1259
+number_robots,"automaton_id=8, num_robots=18",100,6,6,yes,106.00,212,72.42,200,412
+number_robots,"automaton_id=8, num_robots=24",40,6,6,yes,105.78,183,94.61,173,356
+average_capabilities,"automaton_id=6, average_capabilities=2.500000, num_robots=10",5,6,4,no,104.93,149,66.90,142,291
+average_capabilities,"automaton_id=6, average_capabilities=3.500000, num_robots=10",5,6,5,no,104.93,149,61.38,142,291
+robot_homogeneity,"automaton_id=5, num_robots=10, robot_homogeneity=1.200000",40,6,6,yes,103.73,306,51.86,295,601
+transition_system_regions,"automaton_id=6, num_ts_regions=24",5,6,6,yes,103.53,264,60.92,255,519
+average_capabilities,"automaton_id=6, average_capabilities=3.500000, num_robots=6",5,6,5,no,103.37,215,42.95,208,423
+robot_homogeneity,"automaton_id=4, num_robots=6, robot_homogeneity=1.400000",20,6,5,no,102.91,177,52.33,172,349
+average_capabilities,"automaton_id=5, average_capabilities=3.500000, num_robots=16",100,6,6,yes,102.89,178,95.95,173,351
+average_capabilities,"automaton_id=5, average_capabilities=2.000000, num_robots=10",5,6,6,yes,102.86,539,67.65,524,1063
+average_capabilities,"automaton_id=6, average_capabilities=4.000000, num_robots=6",40,6,6,yes,102.80,147,73.43,143,290
+transition_system_regions,"automaton_id=5, num_ts_regions=6",5,6,4,no,102.69,726,24.12,707,1433
+number_robots,"automaton_id=5, num_robots=6",5,6,4,no,102.39,214,52.95,209,423
+average_capabilities,"automaton_id=4, average_capabilities=3.500000, num_robots=16",5,6,5,no,101.74,175,64.05,172,347
+number_robots,"automaton_id=7, num_robots=45",5,6,5,no,101.73,176,68.11,173,349
+robot_homogeneity,"automaton_id=3, num_robots=10, robot_homogeneity=0.600000",20,6,6,yes,101.73,176,65.80,173,349
+transition_system_regions,"automaton_id=8, num_ts_regions=40",40,6,6,yes,101.28,237,79.99,234,471
+number_robots,"automaton_id=8, num_robots=12",40,6,6,yes,101.06,286,70.32,283,569
+average_capabilities,"automaton_id=6, average_capabilities=3.000000, num_robots=10",5,6,3,no,100.70,143,33.92,142,285
+automaton_states,"automaton_id=6, num_robots=6",5,6,5,no,100.48,210,50.96,209,419
+average_capabilities,"automaton_id=4, average_capabilities=4.000000, num_robots=10",20,6,6,yes,100.00,172,78.10,172,344
+robot_homogeneity,"automaton_id=4, num_robots=6, robot_homogeneity=2.000000",20,6,5,no,100.00,172,49.13,172,344
+robot_homogeneity,"automaton_id=5, num_robots=10, robot_homogeneity=1.200000",70,6,6,yes,100.00,295,48.19,295,590
+average_capabilities,"automaton_id=6, average_capabilities=1.500000, num_robots=16",20,6,5,no,99.52,209,50.32,210,419
+average_capabilities,"automaton_id=2, average_capabilities=3.000000, num_robots=10",20,6,5,no,99.42,171,30.62,172,343
+number_robots,"automaton_id=8, num_robots=24",100,6,6,yes,99.42,172,83.04,173,345
+number_robots,"automaton_id=8, num_robots=30",100,6,6,yes,99.42,171,70.35,172,343
+automaton_states,"automaton_id=7, num_robots=15",20,6,6,yes,99.35,305,84.42,307,612
+number_robots,"automaton_id=5, num_robots=36",5,6,3,no,99.30,141,42.84,142,283
+robot_homogeneity,"automaton_id=6, num_robots=10, robot_homogeneity=1.200000",5,6,1,no,99.29,139,17.02,140,279
+average_capabilities,"automaton_id=6, average_capabilities=1.000000, num_robots=16",20,6,6,yes,99.05,209,74.17,211,420
+average_capabilities,"automaton_id=2, average_capabilities=2.000000, num_robots=16",5,6,6,yes,98.84,171,56.74,173,344
+average_capabilities,"automaton_id=5, average_capabilities=4.000000, num_robots=16",20,6,6,yes,98.84,171,84.87,173,344
+number_robots,"automaton_id=3, num_robots=24",5,6,6,yes,98.84,171,65.32,173,344
+number_robots,"automaton_id=5, num_robots=45",5,6,1,no,98.59,140,18.43,142,282
+number_robots,"automaton_id=8, num_robots=12",70,6,6,yes,98.59,279,76.21,283,562
+average_capabilities,"automaton_id=6, average_capabilities=1.000000, num_robots=16",70,6,5,no,98.58,208,38.07,211,419
+average_capabilities,"automaton_id=6, average_capabilities=1.000000, num_robots=16",100,6,6,yes,98.58,208,49.05,211,419
+number_robots,"automaton_id=3, num_robots=18",20,6,6,yes,98.27,170,54.05,173,343
+average_capabilities,"automaton_id=3, average_capabilities=3.500000, num_robots=10",20,6,6,yes,97.99,195,59.21,199,394
+number_robots,"automaton_id=5, num_robots=18",5,6,2,no,97.89,139,25.47,142,281
+average_capabilities,"automaton_id=6, average_capabilities=3.500000, num_robots=16",5,6,2,no,97.87,138,21.04,141,279
+average_capabilities,"automaton_id=3, average_capabilities=2.000000, num_robots=16",40,6,6,yes,97.70,170,74.52,174,344
+automaton_states,"automaton_id=7, num_robots=45",20,6,6,yes,97.69,169,81.21,173,342
+average_capabilities,"automaton_id=4, average_capabilities=1.000000, num_robots=16",40,6,6,yes,97.27,285,74.57,293,578
+average_capabilities,"automaton_id=6, average_capabilities=3.500000, num_robots=10",20,6,2,no,97.18,138,24.88,142,280
+number_robots,"automaton_id=5, num_robots=12",5,6,1,no,97.18,138,16.90,142,280
+average_capabilities,"automaton_id=3, average_capabilities=3.000000, num_robots=16",5,6,6,yes,97.13,169,71.07,174,343
+number_robots,"automaton_id=7, num_robots=12",40,6,6,yes,97.13,169,75.00,174,343
+average_capabilities,"automaton_id=6, average_capabilities=2.500000, num_robots=10",20,6,4,no,96.48,137,57.86,142,279
+automaton_states,"automaton_id=7, num_robots=15",40,6,6,yes,96.09,295,79.97,307,602
+average_capabilities,"automaton_id=6, average_capabilities=4.000000, num_robots=6",20,6,5,no,95.80,137,78.79,143,280
+average_capabilities,"automaton_id=6, average_capabilities=4.000000, num_robots=6",70,6,6,yes,95.10,136,65.27,143,279
+transition_system_regions,"automaton_id=8, num_ts_regions=36",40,6,6,yes,95.08,232,79.17,244,476
+transition_system_regions,"automaton_id=8, num_ts_regions=36",100,6,6,yes,94.67,231,61.13,244,475
+average_capabilities,"automaton_id=6, average_capabilities=2.500000, num_robots=6",5,6,5,no,94.56,278,43.20,294,572
+robot_homogeneity,"automaton_id=5, num_robots=10, robot_homogeneity=1.000000",100,6,6,yes,93.90,277,53.90,295,572
+average_capabilities,"automaton_id=4, average_capabilities=2.500000, num_robots=6",20,6,6,yes,93.79,272,62.30,290,562
+average_capabilities,"automaton_id=5, average_capabilities=2.000000, num_robots=16",20,6,6,yes,91.78,268,80.42,292,560
+transition_system_regions,"automaton_id=7, num_ts_regions=40",5,6,6,yes,90.43,189,40.59,209,398
+transition_system_regions,"automaton_id=8, num_ts_regions=24",20,6,6,yes,90.43,425,56.81,470,895
+robot_homogeneity,"automaton_id=5, num_robots=16, robot_homogeneity=0.750000",5,6,6,yes,90.23,157,71.65,174,331
+automaton_states,"automaton_id=4, num_robots=15",5,6,5,no,90.17,156,42.29,173,329
+transition_system_regions,"automaton_id=4, num_ts_regions=24",5,6,6,yes,89.68,139,53.55,155,294
+transition_system_regions,"automaton_id=7, num_ts_regions=18",5,6,6,yes,89.25,299,54.83,335,634
+transition_system_regions,"automaton_id=5, num_ts_regions=30",5,6,3,no,88.89,184,23.27,207,391
+transition_system_regions,"automaton_id=8, num_ts_regions=6",20,6,6,yes,88.58,1179,75.67,1331,2510
+number_robots,"automaton_id=4, num_robots=6",5,6,6,yes,88.24,255,61.19,289,544
+transition_system_regions,"automaton_id=4, num_ts_regions=12",20,6,6,yes,87.81,245,45.40,279,524
+robot_homogeneity,"automaton_id=4, num_robots=6, robot_homogeneity=1.600000",20,6,4,no,87.79,151,33.24,172,323
+transition_system_regions,"automaton_id=8, num_ts_regions=12",5,6,6,yes,87.56,915,62.55,1045,1960
+transition_system_regions,"automaton_id=6, num_ts_regions=6",5,6,1,no,87.35,601,14.68,688,1289
+number_robots,"automaton_id=8, num_robots=30",70,6,6,yes,87.21,150,62.50,172,322
+robot_homogeneity,"automaton_id=5, num_robots=10, robot_homogeneity=1.000000",70,6,6,yes,86.78,256,45.99,295,551
+transition_system_regions,"automaton_id=8, num_ts_regions=36",70,6,6,yes,86.48,211,74.39,244,455
+average_capabilities,"automaton_id=2, average_capabilities=1.000000, num_robots=16",5,6,6,yes,86.30,233,65.49,270,503
+automaton_states,"automaton_id=5, num_robots=15",20,6,6,yes,85.56,231,71.79,270,501
+automaton_states,"automaton_id=9, num_robots=45",5,6,5,no,84.88,146,65.50,172,318
+automaton_states,"automaton_id=11, num_robots=45",20,6,6,yes,84.88,146,67.73,172,318
+transition_system_regions,"automaton_id=8, num_ts_regions=40",70,6,6,yes,84.19,197,68.45,234,431
+average_capabilities,"automaton_id=2, average_capabilities=2.000000, num_robots=16",20,6,5,no,83.82,145,56.07,173,318
+number_robots,"automaton_id=4, num_robots=18",5,6,5,no,83.82,145,38.34,173,318
+number_robots,"automaton_id=8, num_robots=24",70,6,6,yes,83.82,145,76.97,173,318
+transition_system_regions,"automaton_id=4, num_ts_regions=38",5,6,6,yes,83.58,112,49.00,134,246
+average_capabilities,"automaton_id=3, average_capabilities=2.000000, num_robots=16",100,6,6,yes,82.76,144,60.82,174,318
+robot_homogeneity,"automaton_id=4, num_robots=16, robot_homogeneity=0.500000",5,6,5,no,81.98,141,44.48,172,313
+automaton_states,"automaton_id=10, num_robots=15",20,6,6,yes,81.50,141,67.34,173,314
+automaton_states,"automaton_id=7, num_robots=45",40,6,6,yes,81.50,141,68.79,173,314
+average_capabilities,"automaton_id=5, average_capabilities=4.000000, num_robots=16",40,6,6,yes,81.50,141,78.42,173,314
+automaton_states,"automaton_id=12, num_robots=45",40,6,6,yes,81.40,140,60.95,172,312
+robot_homogeneity,"automaton_id=4, num_robots=10, robot_homogeneity=1.000000",5,6,5,no,81.40,140,63.57,172,312
+robot_homogeneity,"automaton_id=4, num_robots=10, robot_homogeneity=1.200000",5,6,4,no,81.40,140,32.75,172,312
+number_robots,"automaton_id=7, num_robots=30",5,6,3,no,80.81,139,22.97,172,311
+number_robots,"automaton_id=8, num_robots=45",20,6,6,yes,80.35,139,61.95,173,312
+number_robots,"automaton_id=7, num_robots=12",20,6,6,yes,79.89,139,69.06,174,313
+robot_homogeneity,"automaton_id=5, num_robots=16, robot_homogeneity=0.625000",20,6,6,yes,79.89,139,68.30,174,313
+robot_homogeneity,"automaton_id=4, num_robots=6, robot_homogeneity=1.400000",40,6,6,yes,79.65,137,52.52,172,309
+average_capabilities,"automaton_id=2, average_capabilities=2.000000, num_robots=16",40,6,6,yes,79.19,137,53.08,173,310
+automaton_states,"automaton_id=9, num_robots=15",20,6,6,yes,79.07,136,65.70,172,308
+automaton_states,"automaton_id=12, num_robots=45",20,6,6,yes,79.07,136,67.44,172,308
+average_capabilities,"automaton_id=5, average_capabilities=4.000000, num_robots=16",100,6,6,yes,78.61,136,69.56,173,309
+number_robots,"automaton_id=4, num_robots=45",5,6,3,no,78.61,136,28.81,173,309
+robot_homogeneity,"automaton_id=3, num_robots=16, robot_homogeneity=0.500000",5,6,5,no,78.61,136,44.70,173,309
+average_capabilities,"automaton_id=5, average_capabilities=4.000000, num_robots=10",5,6,6,yes,78.59,246,54.10,313,559
+transition_system_regions,"automaton_id=4, num_ts_regions=36",5,6,6,yes,78.52,106,56.67,135,241
+transition_system_regions,"automaton_id=7, num_ts_regions=24",5,6,6,yes,78.52,212,50.74,270,482
+number_robots,"automaton_id=8, num_robots=6",20,6,6,yes,78.49,438,55.44,558,996
+number_robots,"automaton_id=8, num_robots=30",40,6,6,yes,78.49,135,65.12,172,307
+number_robots,"automaton_id=7, num_robots=6",5,6,6,yes,78.31,296,49.16,378,674
+automaton_states,"automaton_id=5, num_robots=15",70,6,6,yes,78.15,211,60.86,270,481
+automaton_states,"automaton_id=3, num_robots=15",20,6,5,no,78.03,135,55.20,173,308
+average_capabilities,"automaton_id=4, average_capabilities=2.000000, num_robots=16",40,6,6,yes,77.46,134,40.17,173,307
+average_capabilities,"automaton_id=4, average_capabilities=2.500000, num_robots=16",20,6,6,yes,77.46,134,51.93,173,307
+robot_homogeneity,"automaton_id=3, num_robots=16, robot_homogeneity=0.375000",20,6,5,no,77.46,134,34.01,173,307
+average_capabilities,"automaton_id=5, average_capabilities=2.000000, num_robots=16",40,6,6,yes,77.40,226,67.75,292,518
+average_capabilities,"automaton_id=5, average_capabilities=2.000000, num_robots=16",70,6,6,yes,77.40,226,65.81,292,518
+average_capabilities,"automaton_id=3, average_capabilities=2.500000, num_robots=16",40,6,6,yes,77.14,135,58.67,175,310
+robot_homogeneity,"automaton_id=5, num_robots=16, robot_homogeneity=0.750000",20,6,6,yes,77.01,134,57.76,174,308
+average_capabilities,"automaton_id=4, average_capabilities=2.000000, num_robots=10",20,6,6,yes,76.98,224,69.87,291,515
+automaton_states,"automaton_id=4, num_robots=6",5,6,6,yes,76.82,222,36.10,289,511
+average_capabilities,"automaton_id=2, average_capabilities=3.000000, num_robots=16",5,6,4,no,76.74,132,30.23,172,304
+number_robots,"automaton_id=7, num_robots=12",70,6,6,yes,76.44,133,60.54,174,307
+number_robots,"automaton_id=7, num_robots=12",100,6,6,yes,76.44,133,71.07,174,307
+average_capabilities,"automaton_id=4, average_capabilities=2.500000, num_robots=6",100,6,6,yes,76.21,221,39.02,290,511
+transition_system_regions,"automaton_id=7, num_ts_regions=30",5,6,6,yes,75.95,180,55.20,237,417
+automaton_states,"automaton_id=7, num_robots=45",70,6,6,yes,75.72,131,63.49,173,304
+average_capabilities,"automaton_id=5, average_capabilities=4.000000, num_robots=16",70,6,6,yes,75.72,131,62.24,173,304
+average_capabilities,"automaton_id=2, average_capabilities=3.500000, num_robots=10",5,6,6,yes,75.58,130,54.17,172,302
+robot_homogeneity,"automaton_id=4, num_robots=10, robot_homogeneity=0.800000",5,6,5,no,75.58,130,49.90,172,302
+automaton_states,"automaton_id=3, num_robots=45",5,6,4,no,75.14,130,46.24,173,303
+automaton_states,"automaton_id=7, num_robots=45",100,6,6,yes,75.14,130,63.78,173,303
+number_robots,"automaton_id=7, num_robots=18",40,6,5,no,75.14,130,29.96,173,303
+number_robots,"automaton_id=7, num_robots=24",20,6,4,no,75.14,130,31.41,173,303
+average_capabilities,"automaton_id=4, average_capabilities=1.000000, num_robots=16",70,6,6,yes,75.09,220,50.51,293,513
+average_capabilities,"automaton_id=4, average_capabilities=1.000000, num_robots=16",100,6,6,yes,75.09,220,60.41,293,513
+average_capabilities,"automaton_id=4, average_capabilities=4.000000, num_robots=10",40,6,5,no,75.00,129,49.13,172,301
+average_capabilities,"automaton_id=5, average_capabilities=2.000000, num_robots=16",100,6,6,yes,75.00,219,63.64,292,511
+number_robots,"automaton_id=8, num_robots=36",70,6,6,yes,74.42,128,56.88,172,300
+average_capabilities,"automaton_id=2, average_capabilities=1.000000, num_robots=16",20,6,6,yes,74.07,200,58.77,270,470
+automaton_states,"automaton_id=10, num_robots=15",40,6,6,yes,73.99,128,54.53,173,301
+automaton_states,"automaton_id=8, num_robots=45",5,6,6,yes,73.94,105,45.19,142,247
+transition_system_regions,"automaton_id=8, num_ts_regions=40",100,6,6,yes,73.93,173,60.97,234,407
+average_capabilities,"automaton_id=2, average_capabilities=1.500000, num_robots=16",5,6,6,yes,73.70,199,43.02,270,469
+number_robots,"automaton_id=8, num_robots=45",40,6,6,yes,73.41,127,60.69,173,300
+average_capabilities,"automaton_id=3, average_capabilities=3.500000, num_robots=10",40,6,6,yes,73.37,146,40.28,199,345
+number_robots,"automaton_id=3, num_robots=12",20,6,6,yes,73.37,146,58.46,199,345
+number_robots,"automaton_id=3, num_robots=12",40,6,6,yes,73.37,146,54.44,199,345
+average_capabilities,"automaton_id=5, average_capabilities=1.000000, num_robots=16",5,6,6,yes,73.21,440,59.10,601,1041
+average_capabilities,"automaton_id=3, average_capabilities=1.000000, num_robots=16",5,6,6,yes,73.20,336,40.34,459,795
+automaton_states,"automaton_id=5, num_robots=15",40,6,6,yes,72.96,197,65.74,270,467
+average_capabilities,"automaton_id=4, average_capabilities=1.500000, num_robots=16",20,6,6,yes,72.95,213,49.77,292,505
+robot_homogeneity,"automaton_id=3, num_robots=10, robot_homogeneity=0.600000",40,6,6,yes,72.83,126,45.18,173,299
+automaton_states,"automaton_id=7, num_robots=15",100,6,6,yes,71.66,220,64.82,307,527
+transition_system_regions,"automaton_id=6, num_ts_regions=18",5,6,6,yes,71.04,211,46.91,297,508
+average_capabilities,"automaton_id=5, average_capabilities=3.000000, num_robots=10",5,6,6,yes,71.03,282,59.32,397,679
+average_capabilities,"automaton_id=5, average_capabilities=2.000000, num_robots=10",20,6,6,yes,70.99,372,51.75,524,896
+number_robots,"automaton_id=8, num_robots=36",100,6,6,yes,70.93,122,57.85,172,294
+number_robots,"automaton_id=8, num_robots=45",70,6,6,yes,70.52,122,51.73,173,295
+number_robots,"automaton_id=6, num_robots=36",5,6,6,yes,70.42,100,33.57,142,242
+automaton_states,"automaton_id=7, num_robots=15",70,6,6,yes,70.36,216,60.48,307,523
+average_capabilities,"automaton_id=3, average_capabilities=2.500000, num_robots=16",100,6,6,yes,70.29,123,52.95,175,298
+average_capabilities,"automaton_id=5, average_capabilities=3.500000, num_robots=10",5,6,6,yes,70.03,278,51.60,397,675
+number_robots,"automaton_id=4, num_robots=30",5,6,3,no,69.94,121,29.09,173,294
+robot_homogeneity,"automaton_id=5, num_robots=16, robot_homogeneity=0.625000",40,6,6,yes,69.54,121,63.60,174,295
+number_robots,"automaton_id=8, num_robots=6",40,6,6,yes,69.53,388,47.34,558,946
+number_robots,"automaton_id=3, num_robots=36",5,6,5,no,69.36,120,43.16,173,293
+number_robots,"automaton_id=3, num_robots=45",5,6,4,no,69.36,120,40.08,173,293
+average_capabilities,"automaton_id=4, average_capabilities=3.500000, num_robots=10",20,6,6,yes,69.19,119,32.95,172,291
+average_capabilities,"automaton_id=6, average_capabilities=2.000000, num_robots=10",5,6,2,no,69.18,202,9.47,292,494
+transition_system_regions,"automaton_id=4, num_ts_regions=24",20,6,6,yes,69.03,107,41.40,155,262
+average_capabilities,"automaton_id=3, average_capabilities=2.000000, num_robots=16",70,6,6,yes,68.97,120,55.56,174,294
+average_capabilities,"automaton_id=3, average_capabilities=4.000000, num_robots=16",20,6,6,yes,68.79,119,44.22,173,292
+number_robots,"automaton_id=3, num_robots=30",20,6,5,no,68.79,119,26.88,173,292
+average_capabilities,"automaton_id=2, average_capabilities=3.000000, num_robots=16",20,6,2,no,68.60,118,21.61,172,290
+number_robots,"automaton_id=6, num_robots=6",5,6,6,yes,68.46,165,34.65,241,406
+average_capabilities,"automaton_id=5, average_capabilities=1.000000, num_robots=16",20,6,6,yes,68.22,410,53.99,601,1011
+transition_system_regions,"automaton_id=8, num_ts_regions=38",100,6,6,yes,68.07,162,59.73,238,400
+robot_homogeneity,"automaton_id=5, num_robots=16, robot_homogeneity=0.625000",100,6,6,yes,67.82,118,57.57,174,292
+automaton_states,"automaton_id=11, num_robots=6",20,6,6,yes,67.76,414,38.79,611,1025
+average_capabilities,"automaton_id=6, average_capabilities=3.000000, num_robots=6",5,6,5,no,67.31,140,37.58,208,348
+robot_homogeneity,"automaton_id=5, num_robots=16, robot_homogeneity=0.625000",70,6,6,yes,67.24,117,54.79,174,291
+transition_system_regions,"automaton_id=5, num_ts_regions=36",5,6,6,yes,67.23,119,19.87,177,296
+average_capabilities,"automaton_id=4, average_capabilities=3.500000, num_robots=6",5,6,6,yes,67.13,194,46.71,289,483
+automaton_states,"automaton_id=5, num_robots=15",100,6,6,yes,67.04,181,63.15,270,451
+average_capabilities,"automaton_id=4, average_capabilities=2.500000, num_robots=10",20,6,6,yes,67.01,193,52.43,288,481
+average_capabilities,"automaton_id=3, average_capabilities=2.500000, num_robots=16",70,6,6,yes,66.86,117,48.38,175,292
+transition_system_regions,"automaton_id=8, num_ts_regions=24",40,6,6,yes,66.81,314,37.98,470,784
+average_capabilities,"automaton_id=6, average_capabilities=1.500000, num_robots=16",40,6,5,no,66.19,139,33.17,210,349
+average_capabilities,"automaton_id=6, average_capabilities=1.000000, num_robots=16",40,6,4,no,65.88,139,33.25,211,350
+transition_system_regions,"automaton_id=7, num_ts_regions=38",5,6,6,yes,65.58,141,42.79,215,356
+average_capabilities,"automaton_id=4, average_capabilities=2.500000, num_robots=6",40,6,6,yes,65.17,189,51.32,290,479
+automaton_states,"automaton_id=11, num_robots=45",40,6,6,yes,65.12,112,54.94,172,284
+average_capabilities,"automaton_id=4, average_capabilities=2.000000, num_robots=10",40,6,6,yes,64.26,187,43.01,291,478
+average_capabilities,"automaton_id=2, average_capabilities=2.000000, num_robots=10",20,6,6,yes,64.07,173,30.25,270,443
+automaton_states,"automaton_id=11, num_robots=45",70,6,6,yes,63.95,110,43.41,172,282
+number_robots,"automaton_id=6, num_robots=12",5,6,4,no,63.37,109,32.07,172,281
+automaton_states,"automaton_id=12, num_robots=45",100,6,6,yes,62.79,108,46.22,172,280
+number_robots,"automaton_id=8, num_robots=36",40,6,6,yes,62.79,108,53.20,172,280
+robot_homogeneity,"automaton_id=4, num_robots=6, robot_homogeneity=1.400000",70,6,5,no,62.79,108,31.49,172,280
+robot_homogeneity,"automaton_id=4, num_robots=6, robot_homogeneity=1.400000",100,6,6,yes,62.79,108,42.25,172,280
+number_robots,"automaton_id=4, num_robots=12",20,6,6,yes,62.43,108,38.63,173,281
+robot_homogeneity,"automaton_id=3, num_robots=16, robot_homogeneity=0.750000",5,6,2,no,62.43,108,13.01,173,281
+automaton_states,"automaton_id=10, num_robots=45",5,6,5,no,62.21,107,32.46,172,279
+robot_homogeneity,"automaton_id=4, num_robots=6, robot_homogeneity=1.800000",40,6,4,no,62.21,107,21.61,172,279
+robot_homogeneity,"automaton_id=4, num_robots=10, robot_homogeneity=1.200000",20,6,5,no,62.21,107,37.50,172,279
+number_robots,"automaton_id=8, num_robots=12",100,6,6,yes,62.19,176,57.18,283,459
+automaton_states,"automaton_id=3, num_robots=15",40,6,6,yes,61.85,107,48.07,173,280
+robot_homogeneity,"automaton_id=3, num_robots=16, robot_homogeneity=0.625000",5,6,4,no,61.85,107,26.40,173,280
+automaton_states,"automaton_id=12, num_robots=45",70,6,4,no,61.63,106,30.04,172,278
+number_robots,"automaton_id=7, num_robots=36",20,6,1,no,61.63,106,12.79,172,278
+robot_homogeneity,"automaton_id=4, num_robots=6, robot_homogeneity=1.800000",20,6,6,yes,61.63,106,40.79,172,278
+transition_system_regions,"automaton_id=6, num_ts_regions=18",20,6,6,yes,61.62,183,33.67,297,480
+transition_system_regions,"automaton_id=7, num_ts_regions=6",5,6,6,yes,61.62,586,45.62,951,1537
+average_capabilities,"automaton_id=2, average_capabilities=2.500000, num_robots=10",5,6,5,no,61.50,131,34.59,213,344
+average_capabilities,"automaton_id=2, average_capabilities=2.500000, num_robots=10",20,6,5,no,61.50,131,32.08,213,344
+average_capabilities,"automaton_id=3, average_capabilities=3.000000, num_robots=16",40,6,6,yes,61.49,107,49.14,174,281
+average_capabilities,"automaton_id=5, average_capabilities=4.000000, num_robots=6",5,6,6,yes,61.28,277,52.51,452,729
+automaton_states,"automaton_id=3, num_robots=15",100,6,6,yes,61.27,106,42.39,173,279
+average_capabilities,"automaton_id=2, average_capabilities=2.500000, num_robots=10",40,6,6,yes,61.03,130,32.79,213,343
+robot_homogeneity,"automaton_id=3, num_robots=10, robot_homogeneity=1.200000",5,6,6,yes,61.03,130,38.26,213,343
+transition_system_regions,"automaton_id=8, num_ts_regions=6",70,6,6,yes,60.93,811,47.18,1331,2142
+robot_homogeneity,"automaton_id=5, num_robots=16, robot_homogeneity=0.750000",70,6,6,yes,60.92,106,43.87,174,280
+automaton_states,"automaton_id=5, num_robots=45",20,6,6,yes,60.69,105,48.17,173,278
+automaton_states,"automaton_id=5, num_robots=45",40,6,6,yes,60.69,105,34.10,173,278
+automaton_states,"automaton_id=9, num_robots=15",40,6,4,no,60.47,104,33.33,172,276
+transition_system_regions,"automaton_id=6, num_ts_regions=12",5,6,6,yes,60.42,229,40.41,379,608
+average_capabilities,"automaton_id=3, average_capabilities=3.000000, num_robots=16",20,6,6,yes,60.34,105,40.33,174,279
+average_capabilities,"automaton_id=3, average_capabilities=3.500000, num_robots=16",20,6,6,yes,60.34,105,43.39,174,279
+average_capabilities,"automaton_id=3, average_capabilities=3.500000, num_robots=16",40,6,6,yes,60.34,105,32.18,174,279
+robot_homogeneity,"automaton_id=5, num_robots=16, robot_homogeneity=0.750000",40,6,6,yes,60.34,105,47.61,174,279
+robot_homogeneity,"automaton_id=5, num_robots=16, robot_homogeneity=0.750000",100,6,6,yes,60.34,105,52.68,174,279
+number_robots,"automaton_id=4, num_robots=6",20,6,5,no,60.21,174,33.74,289,463
+automaton_states,"automaton_id=4, num_robots=45",5,6,5,no,60.12,104,31.02,173,277
+number_robots,"automaton_id=3, num_robots=18",40,6,5,no,60.12,104,35.45,173,277
+automaton_states,"automaton_id=9, num_robots=15",70,6,5,no,59.88,103,29.36,172,275
+average_capabilities,"automaton_id=4, average_capabilities=3.000000, num_robots=10",20,6,6,yes,59.88,103,39.15,172,275
+average_capabilities,"automaton_id=4, average_capabilities=4.000000, num_robots=10",70,6,6,yes,59.88,103,31.59,172,275
+average_capabilities,"automaton_id=4, average_capabilities=4.000000, num_robots=10",100,6,4,no,59.88,103,27.42,172,275
+average_capabilities,"automaton_id=4, average_capabilities=3.500000, num_robots=16",20,6,4,no,59.88,103,25.58,172,275
+automaton_states,"automaton_id=10, num_robots=15",100,6,4,no,59.54,103,29.29,173,276
+average_capabilities,"automaton_id=2, average_capabilities=2.500000, num_robots=16",5,6,3,no,59.54,103,26.59,173,276
+average_capabilities,"automaton_id=3, average_capabilities=4.000000, num_robots=16",40,6,6,yes,59.54,103,43.64,173,276
+number_robots,"automaton_id=8, num_robots=45",100,6,6,yes,59.54,103,35.16,173,276
+transition_system_regions,"automaton_id=3, num_ts_regions=18",5,6,6,yes,59.11,253,44.78,428,681
+automaton_states,"automaton_id=7, num_robots=6",5,6,6,yes,59.04,506,45.10,857,1363
+automaton_states,"automaton_id=5, num_robots=45",70,6,6,yes,58.96,102,43.26,173,275
+average_capabilities,"automaton_id=2, average_capabilities=2.000000, num_robots=16",70,6,5,no,58.96,102,30.44,173,275
+average_capabilities,"automaton_id=4, average_capabilities=2.000000, num_robots=16",70,6,6,yes,58.96,102,47.11,173,275
+average_capabilities,"automaton_id=4, average_capabilities=2.000000, num_robots=16",100,6,4,no,58.96,102,22.35,173,275
+number_robots,"automaton_id=3, num_robots=24",20,6,4,no,58.96,102,29.77,173,275
+number_robots,"automaton_id=4, num_robots=36",5,6,4,no,58.96,102,24.66,173,275
+robot_homogeneity,"automaton_id=3, num_robots=10, robot_homogeneity=0.600000",70,6,6,yes,58.96,102,45.66,173,275
+automaton_states,"automaton_id=9, num_robots=15",100,6,6,yes,58.72,101,25.68,172,273
+robot_homogeneity,"automaton_id=4, num_robots=16, robot_homogeneity=0.625000",5,6,3,no,58.72,101,18.02,172,273
+automaton_states,"automaton_id=8, num_robots=6",5,6,6,yes,58.51,141,41.22,241,382
+automaton_states,"automaton_id=10, num_robots=15",70,6,6,yes,58.38,101,31.89,173,274
+number_robots,"automaton_id=7, num_robots=45",20,6,1,no,58.38,101,12.33,173,274
+transition_system_regions,"automaton_id=8, num_ts_regions=12",20,6,6,yes,58.28,609,36.70,1045,1654
+transition_system_regions,"automaton_id=8, num_ts_regions=6",40,6,6,yes,58.08,773,44.04,1331,2104
+transition_system_regions,"automaton_id=8, num_ts_regions=24",70,6,6,yes,57.87,272,31.84,470,742
+transition_system_regions,"automaton_id=4, num_ts_regions=12",40,6,6,yes,57.71,161,42.35,279,440
+transition_system_regions,"automaton_id=3, num_ts_regions=12",5,6,6,yes,57.49,384,34.66,668,1052
+average_capabilities,"automaton_id=3, average_capabilities=3.000000, num_robots=16",70,6,6,yes,57.47,100,35.92,174,274
+transition_system_regions,"automaton_id=4, num_ts_regions=40",5,6,6,yes,57.46,77,45.40,134,211
+average_capabilities,"automaton_id=6, average_capabilities=3.000000, num_robots=16",5,6,2,no,57.45,81,21.87,141,222
+average_capabilities,"automaton_id=5, average_capabilities=3.500000, num_robots=10",20,6,6,yes,56.93,226,47.90,397,623
+transition_system_regions,"automaton_id=4, num_ts_regions=18",40,6,6,yes,56.77,109,37.15,192,301
+average_capabilities,"automaton_id=2, average_capabilities=2.000000, num_robots=16",100,6,5,no,56.65,98,39.02,173,271
+average_capabilities,"automaton_id=5, average_capabilities=4.000000, num_robots=10",20,6,6,yes,56.55,177,39.03,313,490
+average_capabilities,"automaton_id=5, average_capabilities=3.000000, num_robots=10",20,6,6,yes,56.42,224,47.61,397,621
+transition_system_regions,"automaton_id=7, num_ts_regions=18",20,6,6,yes,56.42,189,29.25,335,524
+automaton_states,"automaton_id=8, num_robots=15",5,6,1,no,56.40,97,9.98,172,269
+average_capabilities,"automaton_id=2, average_capabilities=3.000000, num_robots=10",40,6,4,no,56.40,97,32.36,172,269
+automaton_states,"automaton_id=6, num_robots=15",5,6,3,no,56.34,80,27.70,142,222
+number_robots,"automaton_id=3, num_robots=12",70,6,5,no,56.28,112,29.48,199,311
+transition_system_regions,"automaton_id=7, num_ts_regions=12",20,6,6,yes,55.90,251,46.18,449,700
+average_capabilities,"automaton_id=2, average_capabilities=4.000000, num_robots=10",5,6,4,no,55.81,96,21.03,172,268
+average_capabilities,"automaton_id=2, average_capabilities=4.000000, num_robots=10",20,6,5,no,55.81,96,29.46,172,268
+average_capabilities,"automaton_id=2, average_capabilities=4.000000, num_robots=10",40,6,4,no,55.81,96,18.60,172,268
+average_capabilities,"automaton_id=3, average_capabilities=3.000000, num_robots=6",5,6,5,no,55.79,212,26.58,380,592
+transition_system_regions,"automaton_id=5, num_ts_regions=40",5,6,6,yes,55.76,92,25.15,165,257
+average_capabilities,"automaton_id=3, average_capabilities=4.000000, num_robots=10",20,6,6,yes,55.56,110,46.21,198,308
+average_capabilities,"automaton_id=2, average_capabilities=2.500000, num_robots=16",40,6,2,no,55.49,96,13.87,173,269
+transition_system_regions,"automaton_id=3, num_ts_regions=38",5,6,6,yes,55.36,129,38.98,233,362
+average_capabilities,"automaton_id=2, average_capabilities=3.000000, num_robots=10",5,6,4,no,55.23,95,23.64,172,267
+automaton_states,"automaton_id=12, num_robots=3",5,6,6,yes,55.17,768,19.31,1392,2160
+average_capabilities,"automaton_id=4, average_capabilities=1.500000, num_robots=16",70,6,6,yes,55.14,161,34.13,292,453
+average_capabilities,"automaton_id=6, average_capabilities=2.000000, num_robots=16",20,6,5,no,54.93,78,43.08,142,220
+number_robots,"automaton_id=5, num_robots=24",5,6,4,no,54.93,78,36.27,142,220
+automaton_states,"automaton_id=9, num_robots=6",5,6,6,yes,54.79,206,33.55,376,582
+automaton_states,"automaton_id=12, num_robots=6",20,6,6,yes,54.65,376,34.86,688,1064
+average_capabilities,"automaton_id=4, average_capabilities=1.500000, num_robots=16",40,6,6,yes,54.45,159,38.64,292,451
+number_robots,"automaton_id=7, num_robots=6",20,6,6,yes,54.23,205,37.83,378,583
+transition_system_regions,"automaton_id=4, num_ts_regions=30",40,6,6,yes,54.14,72,32.83,133,205
+average_capabilities,"automaton_id=6, average_capabilities=2.500000, num_robots=16",20,6,2,no,53.90,76,19.27,141,217
+average_capabilities,"automaton_id=3, average_capabilities=2.500000, num_robots=6",5,6,6,yes,53.86,258,35.87,479,737
+average_capabilities,"automaton_id=4, average_capabilities=2.500000, num_robots=10",40,6,6,yes,53.82,155,42.42,288,443
+average_capabilities,"automaton_id=4, average_capabilities=1.500000, num_robots=16",100,6,6,yes,53.77,157,32.82,292,449
+transition_system_regions,"automaton_id=8, num_ts_regions=18",20,6,5,no,53.67,380,37.62,708,1088
+average_capabilities,"automaton_id=5, average_capabilities=3.500000, num_robots=10",40,6,6,yes,53.65,213,33.71,397,610
+automaton_states,"automaton_id=6, num_robots=45",5,6,1,no,53.52,76,10.56,142,218
+transition_system_regions,"automaton_id=6, num_ts_regions=30",20,6,4,no,53.48,123,21.88,230,353
+average_capabilities,"automaton_id=2, average_capabilities=1.500000, num_robots=16",20,6,6,yes,53.33,144,34.01,270,414
+transition_system_regions,"automaton_id=5, num_ts_regions=18",5,6,2,no,53.17,201,12.74,378,579
+transition_system_regions,"automaton_id=4, num_ts_regions=6",20,6,6,yes,53.05,365,36.34,688,1053
+average_capabilities,"automaton_id=2, average_capabilities=2.000000, num_robots=10",5,6,6,yes,52.96,143,35.68,270,413
+average_capabilities,"automaton_id=2, average_capabilities=1.000000, num_robots=16",40,6,6,yes,52.96,143,39.63,270,413
+average_capabilities,"automaton_id=4, average_capabilities=4.000000, num_robots=6",40,6,5,no,52.94,153,16.32,289,442
+average_capabilities,"automaton_id=5, average_capabilities=2.000000, num_robots=10",40,6,6,yes,52.86,277,35.97,524,801
+average_capabilities,"automaton_id=4, average_capabilities=2.500000, num_robots=6",70,6,6,yes,52.76,153,37.07,290,443
+transition_system_regions,"automaton_id=8, num_ts_regions=6",100,6,6,yes,52.74,702,35.42,1331,2033
+number_robots,"automaton_id=8, num_robots=6",70,6,6,yes,52.51,293,40.26,558,851
+average_capabilities,"automaton_id=6, average_capabilities=4.000000, num_robots=10",5,6,2,no,52.48,74,19.15,141,215
+average_capabilities,"automaton_id=6, average_capabilities=3.500000, num_robots=16",20,6,1,no,52.48,74,8.98,141,215
+average_capabilities,"automaton_id=5, average_capabilities=2.500000, num_robots=10",5,6,6,yes,52.33,270,30.49,516,786
+transition_system_regions,"automaton_id=6, num_ts_regions=30",5,6,5,no,52.17,120,35.51,230,350
+average_capabilities,"automaton_id=6, average_capabilities=2.500000, num_robots=10",40,6,1,no,52.11,74,9.15,142,216
+average_capabilities,"automaton_id=6, average_capabilities=3.000000, num_robots=10",20,6,1,no,52.11,74,10.45,142,216
+average_capabilities,"automaton_id=5, average_capabilities=3.000000, num_robots=10",70,6,6,yes,51.39,204,39.97,397,601
+average_capabilities,"automaton_id=6, average_capabilities=4.000000, num_robots=6",100,6,4,no,51.05,73,32.28,143,216
+automaton_states,"automaton_id=3, num_robots=15",70,6,6,yes,50.87,88,41.43,173,261
+average_capabilities,"automaton_id=5, average_capabilities=1.000000, num_robots=16",40,6,6,yes,50.58,304,43.29,601,905
+average_capabilities,"automaton_id=4, average_capabilities=2.500000, num_robots=10",70,6,5,no,50.35,145,32.47,288,433
+transition_system_regions,"automaton_id=4, num_ts_regions=24",40,6,5,no,50.32,78,24.84,155,233
+average_capabilities,"automaton_id=3, average_capabilities=4.000000, num_robots=6",5,6,5,no,49.88,202,18.68,405,607
+average_capabilities,"automaton_id=3, average_capabilities=3.000000, num_robots=10",70,6,6,yes,49.75,99,44.72,199,298
+number_robots,"automaton_id=3, num_robots=12",100,6,6,yes,49.75,99,36.60,199,298
+average_capabilities,"automaton_id=4, average_capabilities=2.000000, num_robots=10",70,6,6,yes,49.48,144,36.66,291,435
+number_robots,"automaton_id=8, num_robots=6",100,6,6,yes,49.46,276,40.74,558,834
+average_capabilities,"automaton_id=3, average_capabilities=3.000000, num_robots=16",100,6,5,no,49.43,86,22.13,174,260
+transition_system_regions,"automaton_id=7, num_ts_regions=30",20,6,6,yes,49.37,117,29.89,237,354
+transition_system_regions,"automaton_id=6, num_ts_regions=12",20,6,6,yes,49.34,187,27.35,379,566
+average_capabilities,"automaton_id=5, average_capabilities=3.000000, num_robots=10",40,6,6,yes,48.87,194,34.89,397,591
+robot_homogeneity,"automaton_id=3, num_robots=10, robot_homogeneity=1.000000",5,6,5,no,48.83,104,26.60,213,317
+transition_system_regions,"automaton_id=3, num_ts_regions=6",5,6,6,yes,48.51,587,23.13,1210,1797
+average_capabilities,"automaton_id=5, average_capabilities=1.000000, num_robots=16",70,6,6,yes,48.42,291,42.85,601,892
+average_capabilities,"automaton_id=4, average_capabilities=3.500000, num_robots=16",40,6,2,no,48.26,83,15.99,172,255
+transition_system_regions,"automaton_id=4, num_ts_regions=30",20,6,4,no,48.12,64,28.82,133,197
+average_capabilities,"automaton_id=3, average_capabilities=4.000000, num_robots=10",40,6,6,yes,47.98,95,39.90,198,293
+transition_system_regions,"automaton_id=7, num_ts_regions=36",5,6,6,yes,47.71,104,36.39,218,322
+transition_system_regions,"automaton_id=7, num_ts_regions=12",70,6,6,yes,47.66,214,32.59,449,663
+average_capabilities,"automaton_id=5, average_capabilities=4.000000, num_robots=10",40,6,6,yes,47.60,149,40.20,313,462
+transition_system_regions,"automaton_id=4, num_ts_regions=18",20,6,6,yes,47.40,91,39.84,192,283
+automaton_states,"automaton_id=11, num_robots=45",100,6,5,no,47.09,81,35.17,172,253
+automaton_states,"automaton_id=4, num_robots=6",20,6,6,yes,47.06,136,36.33,289,425
+average_capabilities,"automaton_id=3, average_capabilities=3.000000, num_robots=10",20,6,6,yes,46.73,93,35.43,199,292
+average_capabilities,"automaton_id=3, average_capabilities=3.000000, num_robots=10",40,6,6,yes,46.73,93,35.51,199,292
+average_capabilities,"automaton_id=3, average_capabilities=3.500000, num_robots=10",70,6,6,yes,46.73,93,30.82,199,292
+transition_system_regions,"automaton_id=6, num_ts_regions=40",5,6,6,yes,46.60,96,33.33,206,302
+robot_homogeneity,"automaton_id=3, num_robots=6, robot_homogeneity=1.000000",5,6,6,yes,46.58,177,22.94,380,557
+transition_system_regions,"automaton_id=3, num_ts_regions=36",5,6,5,no,46.44,111,30.06,239,350
+transition_system_regions,"automaton_id=6, num_ts_regions=38",5,6,6,yes,45.93,96,34.53,209,305
+average_capabilities,"automaton_id=5, average_capabilities=3.000000, num_robots=10",100,6,6,yes,45.84,182,36.86,397,579
+transition_system_regions,"automaton_id=8, num_ts_regions=24",100,6,6,yes,45.74,215,17.87,470,685
+average_capabilities,"automaton_id=3, average_capabilities=1.500000, num_robots=16",5,6,6,yes,45.63,193,34.00,423,616
+automaton_states,"automaton_id=3, num_robots=6",5,6,5,no,45.51,223,22.86,490,713
+number_robots,"automaton_id=7, num_robots=6",40,6,6,yes,45.50,172,29.50,378,550
+transition_system_regions,"automaton_id=6, num_ts_regions=38",20,6,5,no,45.45,95,22.17,209,304
+average_capabilities,"automaton_id=4, average_capabilities=4.000000, num_robots=6",20,6,6,yes,45.33,131,32.47,289,420
+automaton_states,"automaton_id=8, num_robots=6",20,6,6,yes,45.23,109,28.56,241,350
+transition_system_regions,"automaton_id=7, num_ts_regions=24",20,6,6,yes,44.81,121,33.77,270,391
+average_capabilities,"automaton_id=4, average_capabilities=2.000000, num_robots=10",100,6,6,yes,44.33,129,29.32,291,420
+average_capabilities,"automaton_id=5, average_capabilities=2.000000, num_robots=10",70,6,6,yes,44.27,232,36.29,524,756
+average_capabilities,"automaton_id=5, average_capabilities=4.000000, num_robots=6",20,6,6,yes,44.25,200,32.26,452,652
+average_capabilities,"automaton_id=5, average_capabilities=4.000000, num_robots=10",100,6,6,yes,44.09,138,34.66,313,451
+number_robots,"automaton_id=3, num_robots=6",5,6,5,no,43.88,215,24.39,490,705
+average_capabilities,"automaton_id=5, average_capabilities=4.000000, num_robots=10",70,6,6,yes,43.13,135,37.33,313,448
+automaton_states,"automaton_id=7, num_robots=6",20,6,6,yes,43.06,369,35.86,857,1226
+transition_system_regions,"automaton_id=8, num_ts_regions=18",40,6,5,no,42.80,303,20.03,708,1011
+average_capabilities,"automaton_id=3, average_capabilities=3.000000, num_robots=10",100,6,6,yes,42.71,85,20.69,199,284
+automaton_states,"automaton_id=11, num_robots=6",40,6,6,yes,42.55,260,24.52,611,871
+automaton_states,"automaton_id=7, num_robots=6",40,6,6,yes,42.47,364,29.54,857,1221
+transition_system_regions,"automaton_id=3, num_ts_regions=40",5,6,6,yes,42.36,97,29.99,229,326
+average_capabilities,"automaton_id=4, average_capabilities=3.000000, num_robots=6",20,6,5,no,42.21,122,14.13,289,411
+average_capabilities,"automaton_id=6, average_capabilities=2.500000, num_robots=6",20,6,2,no,42.18,124,2.44,294,418
+average_capabilities,"automaton_id=3, average_capabilities=2.500000, num_robots=6",20,6,4,no,41.96,201,19.31,479,680
+transition_system_regions,"automaton_id=4, num_ts_regions=12",70,6,6,yes,41.94,117,31.00,279,396
+average_capabilities,"automaton_id=2, average_capabilities=3.500000, num_robots=16",5,6,3,no,41.86,72,13.47,172,244
+automaton_states,"automaton_id=11, num_robots=3",5,6,5,no,41.79,496,21.52,1187,1683
+average_capabilities,"automaton_id=2, average_capabilities=3.500000, num_robots=6",5,6,5,no,41.73,111,23.93,266,377
+number_robots,"automaton_id=3, num_robots=36",20,6,4,no,41.62,72,18.98,173,245
+average_capabilities,"automaton_id=5, average_capabilities=1.500000, num_robots=16",5,6,6,yes,41.61,248,35.65,596,844
+average_capabilities,"automaton_id=2, average_capabilities=3.500000, num_robots=10",20,6,4,no,41.28,71,18.60,172,243
+average_capabilities,"automaton_id=2, average_capabilities=3.500000, num_robots=10",40,6,2,no,41.28,71,11.05,172,243
+average_capabilities,"automaton_id=4, average_capabilities=3.500000, num_robots=10",40,6,5,no,41.28,71,19.67,172,243
+average_capabilities,"automaton_id=4, average_capabilities=3.000000, num_robots=16",20,6,6,yes,41.28,71,24.52,172,243
+transition_system_regions,"automaton_id=4, num_ts_regions=18",70,6,6,yes,41.15,79,34.46,192,271
+automaton_states,"automaton_id=5, num_robots=45",100,6,4,no,41.04,71,21.00,173,244
+average_capabilities,"automaton_id=2, average_capabilities=2.500000, num_robots=16",20,6,4,no,41.04,71,14.93,173,244
+average_capabilities,"automaton_id=4, average_capabilities=2.500000, num_robots=16",40,6,1,no,41.04,71,7.32,173,244
+number_robots,"automaton_id=3, num_robots=18",70,6,6,yes,41.04,71,26.59,173,244
+robot_homogeneity,"automaton_id=3, num_robots=16, robot_homogeneity=0.375000",40,6,5,no,41.04,71,23.60,173,244
+average_capabilities,"automaton_id=3, average_capabilities=4.000000, num_robots=10",70,6,6,yes,40.91,81,26.43,198,279
+average_capabilities,"automaton_id=3, average_capabilities=3.500000, num_robots=16",70,6,6,yes,40.80,71,25.48,174,245
+robot_homogeneity,"automaton_id=2, num_robots=6, robot_homogeneity=1.000000",5,6,1,no,40.70,70,6.88,172,242
+robot_homogeneity,"automaton_id=4, num_robots=10, robot_homogeneity=1.000000",20,6,6,yes,40.70,70,27.13,172,242
+robot_homogeneity,"automaton_id=4, num_robots=10, robot_homogeneity=1.000000",70,6,2,no,40.70,70,10.76,172,242
+robot_homogeneity,"automaton_id=4, num_robots=16, robot_homogeneity=0.750000",5,6,3,no,40.70,70,14.63,172,242
+average_capabilities,"automaton_id=5, average_capabilities=2.000000, num_robots=10",100,6,6,yes,40.65,213,31.17,524,737
+average_capabilities,"automaton_id=3, average_capabilities=2.000000, num_robots=10",5,6,5,no,40.52,218,16.14,538,756
+average_capabilities,"automaton_id=3, average_capabilities=4.000000, num_robots=16",100,6,6,yes,40.46,70,26.69,173,243
+number_robots,"automaton_id=3, num_robots=18",100,6,5,no,40.46,70,19.75,173,243
+robot_homogeneity,"automaton_id=3, num_robots=10, robot_homogeneity=0.600000",100,6,6,yes,40.46,70,34.20,173,243
+average_capabilities,"automaton_id=2, average_capabilities=1.000000, num_robots=16",70,6,6,yes,40.37,109,40.12,270,379
+average_capabilities,"automaton_id=2, average_capabilities=1.000000, num_robots=16",100,6,6,yes,40.37,109,34.14,270,379
+average_capabilities,"automaton_id=5, average_capabilities=3.500000, num_robots=10",70,6,6,yes,40.30,160,29.43,397,557
+automaton_states,"automaton_id=12, num_robots=6",40,6,5,no,40.26,277,26.77,688,965
+average_capabilities,"automaton_id=3, average_capabilities=3.500000, num_robots=10",100,6,6,yes,40.20,80,30.15,199,279
+average_capabilities,"automaton_id=4, average_capabilities=3.000000, num_robots=10",40,6,5,no,40.12,69,18.22,172,241
+average_capabilities,"automaton_id=4, average_capabilities=3.500000, num_robots=10",70,6,5,no,40.12,69,17.25,172,241
+average_capabilities,"automaton_id=4, average_capabilities=4.000000, num_robots=16",20,6,3,no,40.12,69,12.50,172,241
+average_capabilities,"automaton_id=5, average_capabilities=2.500000, num_robots=10",20,6,6,yes,40.12,207,23.87,516,723
+transition_system_regions,"automaton_id=4, num_ts_regions=18",100,6,6,yes,40.10,77,26.13,192,269
+transition_system_regions,"automaton_id=3, num_ts_regions=30",5,6,3,no,39.94,129,12.13,323,452
+average_capabilities,"automaton_id=2, average_capabilities=2.500000, num_robots=16",70,6,2,no,39.88,69,10.89,173,242
+average_capabilities,"automaton_id=4, average_capabilities=2.500000, num_robots=16",100,6,3,no,39.88,69,13.01,173,242
+robot_homogeneity,"automaton_id=3, num_robots=10, robot_homogeneity=0.800000",20,6,4,no,39.88,69,20.71,173,242
+robot_homogeneity,"automaton_id=3, num_robots=16, robot_homogeneity=0.625000",20,6,3,no,39.88,69,12.81,173,242
+transition_system_regions,"automaton_id=7, num_ts_regions=12",40,6,4,no,39.87,179,15.11,449,628
+average_capabilities,"automaton_id=2, average_capabilities=2.500000, num_robots=6",40,6,3,no,39.78,107,15.61,269,376
+average_capabilities,"automaton_id=2, average_capabilities=2.000000, num_robots=10",40,6,6,yes,39.63,107,30.86,270,377
+robot_homogeneity,"automaton_id=4, num_robots=10, robot_homogeneity=0.800000",20,6,3,no,39.53,68,14.24,172,240
+average_capabilities,"automaton_id=5, average_capabilities=1.000000, num_robots=10",5,6,6,yes,39.43,444,22.19,1126,1570
+number_robots,"automaton_id=2, num_robots=12",5,6,5,no,39.31,68,18.02,173,241
+number_robots,"automaton_id=4, num_robots=24",5,6,4,no,39.31,68,18.21,173,241
+average_capabilities,"automaton_id=5, average_capabilities=3.500000, num_robots=10",100,6,6,yes,39.29,156,31.99,397,553
+average_capabilities,"automaton_id=6, average_capabilities=1.500000, num_robots=16",100,6,3,no,39.05,82,18.02,210,292
+average_capabilities,"automaton_id=4, average_capabilities=2.500000, num_robots=10",100,6,6,yes,38.89,112,30.56,288,400
+transition_system_regions,"automaton_id=4, num_ts_regions=38",20,6,5,no,38.81,52,26.74,134,186
+transition_system_regions,"automaton_id=6, num_ts_regions=12",40,6,6,yes,38.79,147,29.33,379,526
+average_capabilities,"automaton_id=3, average_capabilities=4.000000, num_robots=10",100,6,6,yes,38.38,76,28.20,198,274
+transition_system_regions,"automaton_id=4, num_ts_regions=6",40,6,6,yes,37.79,260,29.53,688,948
+average_capabilities,"automaton_id=5, average_capabilities=1.000000, num_robots=16",100,6,6,yes,37.77,227,34.25,601,828
+average_capabilities,"automaton_id=4, average_capabilities=3.500000, num_robots=6",20,6,4,no,37.72,109,12.63,289,398
+transition_system_regions,"automaton_id=5, num_ts_regions=38",5,6,6,yes,37.43,64,23.20,171,235
+transition_system_regions,"automaton_id=6, num_ts_regions=12",70,6,6,yes,36.94,140,18.51,379,519
+transition_system_regions,"automaton_id=5, num_ts_regions=12",5,6,2,no,36.85,220,-3.07,597,817
+transition_system_regions,"automaton_id=8, num_ts_regions=18",70,6,5,no,36.58,259,18.86,708,967
+automaton_states,"automaton_id=9, num_robots=6",20,6,6,yes,36.44,137,24.91,376,513
+automaton_states,"automaton_id=13, num_robots=6",5,6,6,yes,36.24,79,26.91,218,297
+automaton_states,"automaton_id=13, num_robots=6",40,6,6,yes,36.24,79,18.58,218,297
+automaton_states,"automaton_id=13, num_robots=6",70,6,6,yes,36.24,79,29.59,218,297
+average_capabilities,"automaton_id=5, average_capabilities=4.000000, num_robots=6",100,6,6,yes,35.84,162,29.57,452,614
+transition_system_regions,"automaton_id=3, num_ts_regions=12",20,6,6,yes,35.33,236,26.22,668,904
+transition_system_regions,"automaton_id=7, num_ts_regions=6",20,6,5,no,35.02,333,18.70,951,1284
+average_capabilities,"automaton_id=6, average_capabilities=1.500000, num_robots=10",5,6,1,no,34.65,149,5.66,430,579
+robot_homogeneity,"automaton_id=3, num_robots=6, robot_homogeneity=2.000000",5,6,3,no,34.47,131,-4.65,380,511
+automaton_states,"automaton_id=16, num_robots=6",5,6,6,yes,34.27,73,26.21,213,286
+transition_system_regions,"automaton_id=8, num_ts_regions=12",40,6,5,no,34.26,358,24.08,1045,1403
+average_capabilities,"automaton_id=5, average_capabilities=1.500000, num_robots=16",70,6,6,yes,34.23,204,23.38,596,800
+robot_homogeneity,"automaton_id=6, num_robots=6, robot_homogeneity=2.000000",5,6,1,no,34.13,71,-15.62,208,279
+average_capabilities,"automaton_id=3, average_capabilities=1.500000, num_robots=16",20,6,4,no,34.04,144,16.98,423,567
+automaton_states,"automaton_id=7, num_robots=6",70,6,6,yes,33.96,291,24.19,857,1148
+average_capabilities,"automaton_id=6, average_capabilities=1.000000, num_robots=10",5,6,1,no,33.95,147,4.93,433,580
+transition_system_regions,"automaton_id=3, num_ts_regions=38",20,6,6,yes,33.91,79,17.74,233,312
+transition_system_regions,"automaton_id=3, num_ts_regions=36",20,6,6,yes,33.89,81,15.06,239,320
+average_capabilities,"automaton_id=5, average_capabilities=4.000000, num_robots=6",40,6,6,yes,33.85,153,26.55,452,605
+average_capabilities,"automaton_id=6, average_capabilities=1.500000, num_robots=6",5,6,1,no,33.72,146,4.85,433,579
+average_capabilities,"automaton_id=6, average_capabilities=3.000000, num_robots=6",20,6,2,no,33.65,70,11.94,208,278
+average_capabilities,"automaton_id=6, average_capabilities=3.500000, num_robots=6",20,6,1,no,33.65,70,-10.02,208,278
+transition_system_regions,"automaton_id=3, num_ts_regions=24",5,6,6,yes,33.42,125,23.66,374,499
+transition_system_regions,"automaton_id=6, num_ts_regions=18",70,6,5,no,33.33,99,21.10,297,396
+automaton_states,"automaton_id=4, num_robots=6",40,6,5,no,33.22,96,15.63,289,385
+average_capabilities,"automaton_id=6, average_capabilities=1.500000, num_robots=16",70,6,3,no,32.86,69,17.54,210,279
+automaton_states,"automaton_id=12, num_robots=6",70,6,6,yes,32.56,224,27.28,688,912
+average_capabilities,"automaton_id=5, average_capabilities=1.500000, num_robots=16",20,6,6,yes,32.38,193,25.28,596,789
+number_robots,"automaton_id=7, num_robots=6",70,6,6,yes,32.28,122,22.84,378,500
+automaton_states,"automaton_id=8, num_robots=3",5,6,6,yes,32.06,168,23.66,524,692
+automaton_states,"automaton_id=16, num_robots=6",20,6,6,yes,31.92,68,31.92,213,281
+average_capabilities,"automaton_id=3, average_capabilities=2.500000, num_robots=10",5,6,5,no,31.29,143,12.98,457,600
+average_capabilities,"automaton_id=3, average_capabilities=3.500000, num_robots=6",5,6,3,no,31.16,148,6.63,475,623
+transition_system_regions,"automaton_id=4, num_ts_regions=6",70,6,6,yes,31.10,214,12.14,688,902
+robot_homogeneity,"automaton_id=3, num_robots=6, robot_homogeneity=1.000000",20,6,3,no,31.05,118,7.19,380,498
+automaton_states,"automaton_id=7, num_robots=6",100,6,6,yes,31.04,266,25.20,857,1123
+transition_system_regions,"automaton_id=6, num_ts_regions=18",40,6,6,yes,30.98,92,27.05,297,389
+average_capabilities,"automaton_id=5, average_capabilities=4.000000, num_robots=6",70,6,6,yes,30.97,140,26.33,452,592
+transition_system_regions,"automaton_id=8, num_ts_regions=12",70,6,5,no,30.91,323,9.65,1045,1368
+average_capabilities,"automaton_id=4, average_capabilities=4.000000, num_robots=6",100,6,2,no,30.10,87,4.73,289,376
+number_robots,"automaton_id=4, num_robots=6",70,6,5,no,30.10,87,19.15,289,376
+transition_system_regions,"automaton_id=4, num_ts_regions=30",70,6,6,yes,30.08,40,23.06,133,173
+average_capabilities,"automaton_id=3, average_capabilities=1.000000, num_robots=16",20,6,6,yes,30.07,138,25.53,459,597
+average_capabilities,"automaton_id=3, average_capabilities=1.000000, num_robots=16",40,6,6,yes,30.07,138,22.62,459,597
+average_capabilities,"automaton_id=3, average_capabilities=1.000000, num_robots=16",70,6,6,yes,30.07,138,21.13,459,597
+number_robots,"automaton_id=4, num_robots=6",40,6,5,no,29.76,86,17.82,289,375
+transition_system_regions,"automaton_id=4, num_ts_regions=12",100,6,6,yes,29.75,83,29.03,279,362
+transition_system_regions,"automaton_id=4, num_ts_regions=36",20,6,5,no,29.63,40,24.20,135,175
+automaton_states,"automaton_id=11, num_robots=6",70,6,5,no,29.62,181,19.39,611,792
+transition_system_regions,"automaton_id=6, num_ts_regions=24",20,6,6,yes,29.41,75,23.92,255,330
+transition_system_regions,"automaton_id=4, num_ts_regions=30",100,6,3,no,29.32,39,13.66,133,172
+average_capabilities,"automaton_id=5, average_capabilities=2.500000, num_robots=10",40,6,6,yes,29.26,151,21.25,516,667
+transition_system_regions,"automaton_id=7, num_ts_regions=18",70,6,5,no,29.25,98,19.00,335,433
+number_robots,"automaton_id=8, num_robots=3",5,6,4,no,29.21,406,11.79,1390,1796
+average_capabilities,"automaton_id=2, average_capabilities=2.500000, num_robots=10",70,6,4,no,29.11,62,16.51,213,275
+transition_system_regions,"automaton_id=6, num_ts_regions=24",40,6,6,yes,29.02,74,23.33,255,329
+transition_system_regions,"automaton_id=6, num_ts_regions=24",70,6,6,yes,29.02,74,22.48,255,329
+transition_system_regions,"automaton_id=3, num_ts_regions=18",20,6,6,yes,28.97,124,21.73,428,552
+average_capabilities,"automaton_id=2, average_capabilities=3.500000, num_robots=6",20,6,4,no,28.95,77,17.73,266,343
+automaton_states,"automaton_id=13, num_robots=6",20,6,6,yes,28.90,63,19.19,218,281
+transition_system_regions,"automaton_id=7, num_ts_regions=24",40,6,6,yes,28.89,78,22.65,270,348
+average_capabilities,"automaton_id=2, average_capabilities=4.000000, num_robots=6",5,6,5,no,28.84,77,22.22,267,344
+number_robots,"automaton_id=2, num_robots=6",5,6,2,no,28.84,77,9.55,267,344
+average_capabilities,"automaton_id=2, average_capabilities=2.500000, num_robots=10",100,6,5,no,28.64,61,20.81,213,274
+robot_homogeneity,"automaton_id=3, num_robots=10, robot_homogeneity=1.000000",20,6,4,no,28.64,61,13.54,213,274
+number_robots,"automaton_id=6, num_robots=6",20,6,6,yes,28.63,69,19.50,241,310
+average_capabilities,"automaton_id=2, average_capabilities=3.500000, num_robots=6",40,6,2,no,28.57,76,3.76,266,342
+automaton_states,"automaton_id=2, num_robots=6",5,6,2,no,28.46,76,9.49,267,343
+average_capabilities,"automaton_id=2, average_capabilities=4.000000, num_robots=6",20,6,5,no,28.46,76,13.36,267,343
+average_capabilities,"automaton_id=2, average_capabilities=4.000000, num_robots=6",40,6,4,no,28.46,76,12.17,267,343
+transition_system_regions,"automaton_id=8, num_ts_regions=18",100,6,5,no,28.25,200,18.03,708,908
+average_capabilities,"automaton_id=2, average_capabilities=1.500000, num_robots=16",40,6,6,yes,28.15,76,24.88,270,346
+average_capabilities,"automaton_id=2, average_capabilities=1.500000, num_robots=16",70,6,5,no,28.15,76,22.78,270,346
+transition_system_regions,"automaton_id=2, num_ts_regions=40",5,6,6,yes,28.14,47,12.08,167,214
+average_capabilities,"automaton_id=2, average_capabilities=4.000000, num_robots=6",100,6,1,no,28.09,75,-2.12,267,342
+automaton_states,"automaton_id=9, num_robots=6",40,6,6,yes,27.93,105,18.66,376,481
+average_capabilities,"automaton_id=2, average_capabilities=2.500000, num_robots=6",5,6,5,no,27.88,75,22.99,269,344
+average_capabilities,"automaton_id=2, average_capabilities=2.500000, num_robots=6",20,6,4,no,27.88,75,18.22,269,344
+average_capabilities,"automaton_id=2, average_capabilities=2.500000, num_robots=6",70,6,4,no,27.88,75,14.93,269,344
+average_capabilities,"automaton_id=2, average_capabilities=2.500000, num_robots=6",100,6,5,no,27.88,75,22.86,269,344
+average_capabilities,"automaton_id=2, average_capabilities=3.000000, num_robots=6",5,6,3,no,27.88,75,-0.50,269,344
+average_capabilities,"automaton_id=2, average_capabilities=3.000000, num_robots=6",20,6,3,no,27.88,75,14.37,269,344
+average_capabilities,"automaton_id=5, average_capabilities=1.500000, num_robots=16",100,6,6,yes,27.85,166,18.32,596,762
+transition_system_regions,"automaton_id=7, num_ts_regions=12",100,6,6,yes,27.84,125,17.07,449,574
+number_robots,"automaton_id=7, num_robots=6",100,6,4,no,27.78,105,13.05,378,483
+transition_system_regions,"automaton_id=7, num_ts_regions=18",40,6,6,yes,27.76,93,24.58,335,428
+transition_system_regions,"automaton_id=5, num_ts_regions=30",20,6,1,no,27.54,57,2.74,207,264
+average_capabilities,"automaton_id=2, average_capabilities=3.000000, num_robots=6",40,6,5,no,27.51,74,14.19,269,343
+average_capabilities,"automaton_id=2, average_capabilities=2.000000, num_robots=10",100,6,4,no,27.41,74,12.72,270,344
+average_capabilities,"automaton_id=2, average_capabilities=1.500000, num_robots=16",100,6,4,no,27.41,74,15.62,270,344
+average_capabilities,"automaton_id=5, average_capabilities=1.500000, num_robots=16",40,6,6,yes,27.18,162,23.85,596,758
+automaton_states,"automaton_id=3, num_robots=45",40,6,1,no,27.17,47,7.32,173,220
+transition_system_regions,"automaton_id=5, num_ts_regions=36",20,6,6,yes,27.12,48,9.70,177,225
+average_capabilities,"automaton_id=2, average_capabilities=2.000000, num_robots=10",70,6,3,no,27.04,73,3.64,270,343
+transition_system_regions,"automaton_id=6, num_ts_regions=18",100,6,4,no,26.94,80,10.04,297,377
+transition_system_regions,"automaton_id=4, num_ts_regions=38",40,6,5,no,26.87,36,13.81,134,170
+transition_system_regions,"automaton_id=7, num_ts_regions=18",100,6,5,no,26.87,90,15.02,335,425
+number_robots,"automaton_id=6, num_robots=45",5,6,6,yes,26.76,38,23.94,142,180
+number_robots,"automaton_id=7, num_robots=30",20,6,2,no,26.74,46,10.17,172,218
+automaton_states,"automaton_id=4, num_robots=6",70,6,3,no,26.64,77,10.03,289,366
+transition_system_regions,"automaton_id=6, num_ts_regions=24",100,6,4,no,26.27,67,13.33,255,322
+transition_system_regions,"automaton_id=3, num_ts_regions=18",40,6,6,yes,26.17,112,22.59,428,540
+transition_system_regions,"automaton_id=7, num_ts_regions=30",40,6,5,no,26.16,62,19.69,237,299
+transition_system_regions,"automaton_id=4, num_ts_regions=38",100,6,3,no,26.12,35,8.58,134,169
+transition_system_regions,"automaton_id=5, num_ts_regions=24",5,6,3,no,26.12,70,1.62,268,338
+transition_system_regions,"automaton_id=5, num_ts_regions=24",20,6,2,no,26.12,70,-3.11,268,338
+transition_system_regions,"automaton_id=6, num_ts_regions=30",40,6,4,no,26.09,60,17.54,230,290
+number_robots,"automaton_id=6, num_robots=30",5,6,6,yes,26.06,37,23.94,142,179
+transition_system_regions,"automaton_id=5, num_ts_regions=40",20,6,6,yes,26.06,43,12.73,165,208
+transition_system_regions,"automaton_id=7, num_ts_regions=6",40,6,6,yes,25.87,246,18.75,951,1197
+transition_system_regions,"automaton_id=7, num_ts_regions=6",100,6,5,no,25.87,246,15.91,951,1197
+transition_system_regions,"automaton_id=5, num_ts_regions=38",20,6,6,yes,25.73,44,10.92,171,215
+robot_homogeneity,"automaton_id=4, num_robots=10, robot_homogeneity=1.200000",40,6,4,no,25.58,44,16.18,172,216
+average_capabilities,"automaton_id=3, average_capabilities=1.000000, num_robots=16",100,6,5,no,25.49,117,9.19,459,576
+average_capabilities,"automaton_id=3, average_capabilities=4.000000, num_robots=16",70,6,5,no,25.43,44,18.59,173,217
+number_robots,"automaton_id=7, num_robots=24",70,6,1,no,25.43,44,4.91,173,217
+robot_homogeneity,"automaton_id=3, num_robots=16, robot_homogeneity=0.375000",70,6,4,no,25.43,44,15.22,173,217
+transition_system_regions,"automaton_id=3, num_ts_regions=6",20,6,6,yes,25.29,306,14.35,1210,1516
+average_capabilities,"automaton_id=3, average_capabilities=2.500000, num_robots=6",40,6,6,yes,25.26,121,17.57,479,600
+transition_system_regions,"automaton_id=6, num_ts_regions=30",70,6,3,no,25.22,58,13.77,230,288
+transition_system_regions,"automaton_id=6, num_ts_regions=30",100,6,4,no,25.22,58,16.52,230,288
+transition_system_regions,"automaton_id=4, num_ts_regions=24",70,6,5,no,25.16,39,20.32,155,194
+average_capabilities,"automaton_id=2, average_capabilities=4.000000, num_robots=16",40,6,1,no,25.00,43,5.04,172,215
+robot_homogeneity,"automaton_id=4, num_robots=10, robot_homogeneity=1.200000",100,6,1,no,25.00,43,4.46,172,215
+number_robots,"automaton_id=3, num_robots=24",40,6,4,no,24.86,43,14.07,173,216
+number_robots,"automaton_id=3, num_robots=24",70,6,3,no,24.86,43,12.24,173,216
+number_robots,"automaton_id=3, num_robots=30",100,6,1,no,24.86,43,5.30,173,216
+transition_system_regions,"automaton_id=3, num_ts_regions=12",40,6,6,yes,24.70,165,16.29,668,833
+transition_system_regions,"automaton_id=7, num_ts_regions=38",20,6,6,yes,24.65,53,20.85,215,268
+transition_system_regions,"automaton_id=4, num_ts_regions=40",40,6,5,no,24.63,33,17.41,134,167
+transition_system_regions,"automaton_id=4, num_ts_regions=24",100,6,2,no,24.52,38,7.53,155,193
+automaton_states,"automaton_id=8, num_robots=6",40,6,6,yes,24.48,59,20.26,241,300
+number_robots,"automaton_id=6, num_robots=6",40,6,6,yes,24.48,59,18.81,241,300
+number_robots,"automaton_id=6, num_robots=6",70,6,6,yes,24.48,59,17.29,241,300
+number_robots,"automaton_id=6, num_robots=6",100,6,6,yes,24.48,59,17.01,241,300
+average_capabilities,"automaton_id=2, average_capabilities=4.000000, num_robots=16",20,6,1,no,24.42,42,5.14,172,214
+transition_system_regions,"automaton_id=2, num_ts_regions=6",5,6,1,no,24.38,168,4.06,689,857
+robot_homogeneity,"automaton_id=3, num_robots=10, robot_homogeneity=0.800000",70,6,4,no,24.28,42,13.87,173,215
+number_robots,"automaton_id=6, num_robots=24",5,6,6,yes,23.94,34,22.65,142,176
+number_robots,"automaton_id=6, num_robots=45",20,6,4,no,23.94,34,15.96,142,176
+transition_system_regions,"automaton_id=4, num_ts_regions=40",20,6,5,no,23.88,32,17.66,134,166
+automaton_states,"automaton_id=12, num_robots=6",100,6,6,yes,23.84,164,15.29,688,852
+average_capabilities,"automaton_id=2, average_capabilities=4.000000, num_robots=16",5,6,1,no,23.84,41,4.84,172,213
+number_robots,"automaton_id=3, num_robots=45",20,6,2,no,23.70,41,9.25,173,214
+number_robots,"automaton_id=7, num_robots=18",20,6,4,no,23.70,41,12.62,173,214
+number_robots,"automaton_id=7, num_robots=18",100,6,4,no,23.70,41,13.39,173,214
+number_robots,"automaton_id=7, num_robots=24",40,6,1,no,23.70,41,5.01,173,214
+average_capabilities,"automaton_id=3, average_capabilities=3.500000, num_robots=16",100,6,5,no,23.56,41,17.24,174,215
+transition_system_regions,"automaton_id=3, num_ts_regions=36",40,6,5,no,23.43,56,8.44,239,295
+transition_system_regions,"automaton_id=7, num_ts_regions=24",70,6,4,no,23.33,63,11.91,270,333
+average_capabilities,"automaton_id=2, average_capabilities=3.000000, num_robots=10",70,6,2,no,23.26,40,8.04,172,212
+average_capabilities,"automaton_id=2, average_capabilities=3.500000, num_robots=10",70,6,4,no,23.26,40,13.08,172,212
+average_capabilities,"automaton_id=2, average_capabilities=4.000000, num_robots=10",70,6,3,no,23.26,40,9.21,172,212
+average_capabilities,"automaton_id=2, average_capabilities=3.500000, num_robots=16",20,6,2,no,23.26,40,8.24,172,212
+average_capabilities,"automaton_id=2, average_capabilities=3.500000, num_robots=16",40,6,1,no,23.26,40,4.46,172,212
+number_robots,"automaton_id=6, num_robots=36",20,6,5,no,23.24,33,18.43,142,175
+number_robots,"automaton_id=6, num_robots=36",40,6,5,no,23.24,33,19.25,142,175
+automaton_states,"automaton_id=4, num_robots=15",20,6,3,no,23.12,40,9.25,173,213
+average_capabilities,"automaton_id=4, average_capabilities=2.500000, num_robots=16",70,6,4,no,23.12,40,11.75,173,213
+number_robots,"automaton_id=3, num_robots=30",40,6,3,no,23.12,40,11.75,173,213
+number_robots,"automaton_id=4, num_robots=12",40,6,3,no,23.12,40,10.02,173,213
+transition_system_regions,"automaton_id=7, num_ts_regions=24",100,6,5,no,22.96,62,14.88,270,332
+transition_system_regions,"automaton_id=7, num_ts_regions=36",40,6,5,no,22.94,50,15.83,218,268
+transition_system_regions,"automaton_id=3, num_ts_regions=18",100,6,6,yes,22.90,98,13.98,428,526
+transition_system_regions,"automaton_id=7, num_ts_regions=30",100,6,5,no,22.78,54,9.07,237,291
+average_capabilities,"automaton_id=5, average_capabilities=3.500000, num_robots=6",5,6,4,no,22.69,179,6.76,789,968
+average_capabilities,"automaton_id=2, average_capabilities=3.000000, num_robots=10",100,6,3,no,22.67,39,10.17,172,211
+average_capabilities,"automaton_id=4, average_capabilities=3.000000, num_robots=10",70,6,1,no,22.67,39,3.68,172,211
+average_capabilities,"automaton_id=4, average_capabilities=3.000000, num_robots=16",40,6,1,no,22.67,39,4.46,172,211
+number_robots,"automaton_id=6, num_robots=12",20,6,1,no,22.67,39,4.36,172,211
+robot_homogeneity,"automaton_id=2, num_robots=6, robot_homogeneity=1.000000",20,6,2,no,22.67,39,7.56,172,211
+robot_homogeneity,"automaton_id=2, num_robots=6, robot_homogeneity=1.600000",5,6,2,no,22.67,39,7.46,172,211
+robot_homogeneity,"automaton_id=2, num_robots=6, robot_homogeneity=1.600000",20,6,2,no,22.67,39,6.10,172,211
+robot_homogeneity,"automaton_id=4, num_robots=10, robot_homogeneity=1.000000",40,6,3,no,22.67,39,11.34,172,211
+robot_homogeneity,"automaton_id=4, num_robots=10, robot_homogeneity=1.000000",100,6,1,no,22.67,39,4.26,172,211
+robot_homogeneity,"automaton_id=4, num_robots=10, robot_homogeneity=1.200000",70,6,2,no,22.67,39,7.36,172,211
+average_capabilities,"automaton_id=5, average_capabilities=1.500000, num_robots=10",5,6,5,no,22.55,248,12.98,1100,1348
+automaton_states,"automaton_id=8, num_robots=45",20,6,5,no,22.54,32,17.37,142,174
+automaton_states,"automaton_id=8, num_robots=45",40,6,4,no,22.54,32,16.08,142,174
+automaton_states,"automaton_id=8, num_robots=45",70,6,5,no,22.54,32,15.49,142,174
+number_robots,"automaton_id=2, num_robots=12",40,6,2,no,22.54,39,7.51,173,212
+number_robots,"automaton_id=3, num_robots=36",40,6,1,no,22.54,39,6.17,173,212
+number_robots,"automaton_id=6, num_robots=30",20,6,6,yes,22.54,32,21.71,142,174
+number_robots,"automaton_id=6, num_robots=30",40,6,6,yes,22.54,32,21.71,142,174
+number_robots,"automaton_id=7, num_robots=18",70,6,4,no,22.54,39,12.91,173,212
+robot_homogeneity,"automaton_id=3, num_robots=16, robot_homogeneity=0.500000",20,6,4,no,22.54,39,14.84,173,212
+robot_homogeneity,"automaton_id=3, num_robots=16, robot_homogeneity=0.500000",40,6,1,no,22.54,39,4.14,173,212
+robot_homogeneity,"automaton_id=3, num_robots=16, robot_homogeneity=0.750000",20,6,2,no,22.54,39,6.45,173,212
+transition_system_regions,"automaton_id=6, num_ts_regions=38",40,6,5,no,22.49,47,18.50,209,256
+transition_system_regions,"automaton_id=6, num_ts_regions=38",70,6,5,no,22.49,47,18.58,209,256
+transition_system_regions,"automaton_id=7, num_ts_regions=36",70,6,3,no,22.48,49,5.35,218,267
+transition_system_regions,"automaton_id=3, num_ts_regions=18",70,6,5,no,22.43,96,12.62,428,524
+transition_system_regions,"automaton_id=7, num_ts_regions=30",70,6,5,no,22.36,53,13.64,237,290
+transition_system_regions,"automaton_id=6, num_ts_regions=36",20,6,3,no,22.33,48,11.24,215,263
+transition_system_regions,"automaton_id=6, num_ts_regions=36",40,6,2,no,22.33,48,7.60,215,263
+transition_system_regions,"automaton_id=6, num_ts_regions=36",70,6,5,no,22.33,48,16.05,215,263
+number_robots,"automaton_id=3, num_robots=6",20,6,3,no,22.24,109,5.58,490,599
+average_capabilities,"automaton_id=4, average_capabilities=3.000000, num_robots=6",40,6,3,no,22.15,64,7.21,289,353
+robot_homogeneity,"automaton_id=2, num_robots=6, robot_homogeneity=1.600000",40,6,1,no,22.09,38,3.49,172,210
+robot_homogeneity,"automaton_id=2, num_robots=6, robot_homogeneity=1.800000",5,6,1,no,22.09,38,3.59,172,210
+robot_homogeneity,"automaton_id=2, num_robots=6, robot_homogeneity=1.800000",20,6,1,no,22.09,38,3.49,172,210
+robot_homogeneity,"automaton_id=2, num_robots=6, robot_homogeneity=1.800000",40,6,1,no,22.09,38,3.39,172,210
+robot_homogeneity,"automaton_id=2, num_robots=6, robot_homogeneity=2.000000",20,6,3,no,22.09,38,9.88,172,210
+transition_system_regions,"automaton_id=7, num_ts_regions=36",20,6,4,no,22.02,48,15.60,218,266
+transition_system_regions,"automaton_id=6, num_ts_regions=38",100,6,3,no,22.01,46,11.24,209,255
+transition_system_regions,"automaton_id=7, num_ts_regions=40",20,6,4,no,22.01,46,14.43,209,255
+number_robots,"automaton_id=3, num_robots=45",70,6,1,no,21.97,38,5.30,173,211
+number_robots,"automaton_id=4, num_robots=18",20,6,3,no,21.97,38,10.50,173,211
+robot_homogeneity,"automaton_id=3, num_robots=10, robot_homogeneity=0.800000",40,6,2,no,21.97,38,7.32,173,211
+transition_system_regions,"automaton_id=3, num_ts_regions=24",20,6,3,no,21.93,82,9.89,374,456
+transition_system_regions,"automaton_id=7, num_ts_regions=38",70,6,4,no,21.86,47,13.95,215,262
+automaton_states,"automaton_id=3, num_robots=6",40,6,5,no,21.84,107,7.41,490,597
+transition_system_regions,"automaton_id=6, num_ts_regions=40",20,6,6,yes,21.84,45,21.36,206,251
+automaton_states,"automaton_id=8, num_robots=45",100,6,2,no,21.83,31,9.15,142,173
+number_robots,"automaton_id=6, num_robots=24",20,6,6,yes,21.83,31,21.36,142,173
+number_robots,"automaton_id=6, num_robots=24",40,6,6,yes,21.83,31,21.36,142,173
+number_robots,"automaton_id=6, num_robots=30",70,6,6,yes,21.83,31,19.60,142,173
+number_robots,"automaton_id=6, num_robots=36",70,6,3,no,21.83,31,10.56,142,173
+number_robots,"automaton_id=6, num_robots=45",40,6,6,yes,21.83,31,18.66,142,173
+robot_homogeneity,"automaton_id=3, num_robots=10, robot_homogeneity=1.200000",20,6,3,no,21.60,46,10.95,213,259
+robot_homogeneity,"automaton_id=4, num_robots=16, robot_homogeneity=0.500000",40,6,1,no,21.51,37,4.55,172,209
+transition_system_regions,"automaton_id=6, num_ts_regions=36",100,6,3,no,21.40,46,11.09,215,261
+robot_homogeneity,"automaton_id=3, num_robots=10, robot_homogeneity=0.800000",100,6,2,no,21.39,37,6.94,173,210
+transition_system_regions,"automaton_id=6, num_ts_regions=40",40,6,3,no,21.36,44,10.44,206,250
+number_robots,"automaton_id=6, num_robots=24",70,6,6,yes,21.13,30,19.84,142,172
+number_robots,"automaton_id=6, num_robots=24",100,6,5,no,21.13,30,17.84,142,172
+number_robots,"automaton_id=6, num_robots=30",100,6,3,no,21.13,30,11.62,142,172
+number_robots,"automaton_id=6, num_robots=45",70,6,1,no,21.13,30,6.69,142,172
+transition_system_regions,"automaton_id=7, num_ts_regions=36",100,6,4,no,21.10,46,15.14,218,264
+transition_system_regions,"automaton_id=2, num_ts_regions=38",20,6,6,yes,21.05,36,17.35,171,207
+transition_system_regions,"automaton_id=7, num_ts_regions=40",40,6,5,no,21.05,44,16.51,209,253
+transition_system_regions,"automaton_id=3, num_ts_regions=38",40,6,4,no,21.03,49,10.66,233,282
+transition_system_regions,"automaton_id=2, num_ts_regions=40",20,6,4,no,20.96,35,9.18,167,202
+transition_system_regions,"automaton_id=6, num_ts_regions=40",70,6,2,no,20.87,43,6.80,206,249
+transition_system_regions,"automaton_id=6, num_ts_regions=40",100,6,1,no,20.87,43,3.56,206,249
+average_capabilities,"automaton_id=3, average_capabilities=4.000000, num_robots=6",40,6,6,yes,20.74,84,11.15,405,489
+transition_system_regions,"automaton_id=2, num_ts_regions=36",20,6,3,no,20.57,36,12.48,175,211
+average_capabilities,"automaton_id=5, average_capabilities=2.500000, num_robots=10",100,6,5,no,20.54,106,10.89,516,622
+average_capabilities,"automaton_id=3, average_capabilities=4.000000, num_robots=6",20,6,4,no,20.49,83,8.07,405,488
+robot_homogeneity,"automaton_id=4, num_robots=6, robot_homogeneity=1.600000",40,6,2,no,20.35,35,7.17,172,207
+robot_homogeneity,"automaton_id=4, num_robots=6, robot_homogeneity=1.600000",70,6,3,no,20.35,35,10.47,172,207
+robot_homogeneity,"automaton_id=4, num_robots=6, robot_homogeneity=1.800000",70,6,2,no,20.35,35,7.17,172,207
+robot_homogeneity,"automaton_id=4, num_robots=6, robot_homogeneity=1.800000",100,6,1,no,20.35,35,3.88,172,207
+robot_homogeneity,"automaton_id=4, num_robots=6, robot_homogeneity=2.000000",40,6,3,no,20.35,35,10.47,172,207
+robot_homogeneity,"automaton_id=4, num_robots=6, robot_homogeneity=2.000000",70,6,2,no,20.35,35,7.17,172,207
+transition_system_regions,"automaton_id=3, num_ts_regions=6",40,6,4,no,20.33,246,7.78,1210,1456
+average_capabilities,"automaton_id=5, average_capabilities=1.000000, num_robots=10",20,6,6,yes,20.25,228,15.81,1126,1354
+transition_system_regions,"automaton_id=2, num_ts_regions=36",5,6,2,no,20.00,35,10.00,175,210
+automaton_states,"automaton_id=8, num_robots=3",20,6,6,yes,19.85,104,19.85,524,628
+automaton_states,"automaton_id=8, num_robots=3",40,6,6,yes,19.85,104,19.85,524,628
+automaton_states,"automaton_id=8, num_robots=3",70,6,6,yes,19.85,104,19.85,524,628
+automaton_states,"automaton_id=8, num_robots=3",100,6,6,yes,19.85,104,19.85,524,628
+number_robots,"automaton_id=6, num_robots=3",5,6,6,yes,19.85,104,19.85,524,628
+number_robots,"automaton_id=6, num_robots=3",20,6,6,yes,19.85,104,19.85,524,628
+number_robots,"automaton_id=6, num_robots=3",40,6,6,yes,19.85,104,19.85,524,628
+number_robots,"automaton_id=6, num_robots=3",70,6,6,yes,19.85,104,19.85,524,628
+number_robots,"automaton_id=6, num_robots=3",100,6,6,yes,19.85,104,19.85,524,628
+automaton_states,"automaton_id=11, num_robots=6",100,6,5,no,19.80,121,11.95,611,732
+transition_system_regions,"automaton_id=7, num_ts_regions=40",70,6,3,no,19.62,41,10.93,209,250
+number_robots,"automaton_id=7, num_robots=30",40,6,2,no,19.19,33,7.56,172,205
+transition_system_regions,"automaton_id=7, num_ts_regions=40",100,6,1,no,19.14,40,5.42,209,249
+automaton_states,"automaton_id=3, num_robots=45",20,6,1,no,19.08,33,4.72,173,206
+transition_system_regions,"automaton_id=7, num_ts_regions=38",40,6,4,no,19.07,41,13.41,215,256
+transition_system_regions,"automaton_id=7, num_ts_regions=38",100,6,1,no,19.07,41,5.27,215,256
+transition_system_regions,"automaton_id=3, num_ts_regions=12",70,6,6,yes,19.01,127,13.57,668,795
+robot_homogeneity,"automaton_id=3, num_robots=6, robot_homogeneity=1.400000",5,6,2,no,19.00,72,-6.07,379,451
+automaton_states,"automaton_id=3, num_robots=6",20,6,5,no,18.98,93,7.62,490,583
+average_capabilities,"automaton_id=3, average_capabilities=3.000000, num_robots=6",20,6,4,no,18.68,71,5.04,380,451
+transition_system_regions,"automaton_id=4, num_ts_regions=40",100,6,3,no,18.66,25,8.83,134,159
+average_capabilities,"automaton_id=3, average_capabilities=2.500000, num_robots=6",100,6,5,no,18.58,89,11.31,479,568
+transition_system_regions,"automaton_id=4, num_ts_regions=36",40,6,6,yes,18.52,25,13.33,135,160
+average_capabilities,"automaton_id=5, average_capabilities=1.000000, num_robots=10",40,6,6,yes,18.47,208,14.80,1126,1334
+transition_system_regions,"automaton_id=4, num_ts_regions=6",100,6,6,yes,18.46,127,9.06,688,815
+automaton_states,"automaton_id=5, num_robots=6",5,6,5,no,18.38,202,8.80,1099,1301
+robot_homogeneity,"automaton_id=3, num_robots=6, robot_homogeneity=1.600000",5,6,4,no,18.16,69,8.25,380,449
+transition_system_regions,"automaton_id=4, num_ts_regions=38",70,6,4,no,17.91,24,9.83,134,158
+automaton_states,"automaton_id=13, num_robots=6",100,6,6,yes,17.89,39,11.39,218,257
+transition_system_regions,"automaton_id=6, num_ts_regions=12",100,6,4,no,17.68,67,9.15,379,446
+number_robots,"automaton_id=6, num_robots=45",100,6,2,no,17.61,25,6.81,142,167
+transition_system_regions,"automaton_id=7, num_ts_regions=6",70,6,6,yes,17.46,166,11.25,951,1117
+average_capabilities,"automaton_id=4, average_capabilities=4.000000, num_robots=16",40,6,1,no,17.44,30,4.07,172,202
+transition_system_regions,"automaton_id=4, num_ts_regions=36",100,6,4,no,17.04,23,7.90,135,158
+automaton_states,"automaton_id=9, num_robots=6",70,6,2,no,17.02,64,6.34,376,440
+transition_system_regions,"automaton_id=2, num_ts_regions=30",20,6,1,no,17.01,33,3.01,194,227
+transition_system_regions,"automaton_id=2, num_ts_regions=30",40,6,1,no,17.01,33,3.69,194,227
+average_capabilities,"automaton_id=5, average_capabilities=1.000000, num_robots=10",70,6,5,no,16.70,188,9.30,1126,1314
+transition_system_regions,"automaton_id=2, num_ts_regions=30",5,6,2,no,16.49,32,5.67,194,226
+robot_homogeneity,"automaton_id=5, num_robots=6, robot_homogeneity=1.800000",5,6,2,no,16.43,94,0.38,572,666
+number_robots,"automaton_id=3, num_robots=6",40,6,4,no,16.33,80,3.95,490,570
+robot_homogeneity,"automaton_id=3, num_robots=6, robot_homogeneity=1.800000",5,6,5,no,16.32,62,5.26,380,442
+average_capabilities,"automaton_id=4, average_capabilities=3.000000, num_robots=10",100,6,1,no,16.28,28,2.62,172,200
+average_capabilities,"automaton_id=4, average_capabilities=3.500000, num_robots=16",70,6,1,no,16.28,28,3.49,172,200
+average_capabilities,"automaton_id=4, average_capabilities=4.000000, num_robots=16",70,6,1,no,16.28,28,3.29,172,200
+automaton_states,"automaton_id=10, num_robots=6",5,6,3,no,16.20,99,0.33,611,710
+automaton_states,"automaton_id=8, num_robots=6",70,6,6,yes,16.18,39,15.91,241,280
+automaton_states,"automaton_id=8, num_robots=6",100,6,6,yes,16.18,39,15.49,241,280
+automaton_states,"automaton_id=4, num_robots=15",40,6,1,no,16.18,28,3.37,173,201
+average_capabilities,"automaton_id=5, average_capabilities=2.500000, num_robots=10",70,6,6,yes,16.09,83,11.11,516,599
+transition_system_regions,"automaton_id=8, num_ts_regions=12",100,6,6,yes,16.08,168,9.98,1045,1213
+average_capabilities,"automaton_id=3, average_capabilities=2.000000, num_robots=6",5,6,5,no,16.06,106,2.85,660,766
+average_capabilities,"automaton_id=3, average_capabilities=3.000000, num_robots=6",40,6,3,no,16.05,61,0.39,380,441
+average_capabilities,"automaton_id=2, average_capabilities=3.500000, num_robots=6",100,6,1,no,15.79,42,-10.84,266,308
+average_capabilities,"automaton_id=2, average_capabilities=3.500000, num_robots=10",100,6,2,no,15.70,27,5.52,172,199
+robot_homogeneity,"automaton_id=2, num_robots=6, robot_homogeneity=2.000000",40,6,1,no,15.70,27,2.52,172,199
+robot_homogeneity,"automaton_id=3, num_robots=16, robot_homogeneity=0.375000",100,6,2,no,15.61,27,5.30,173,200
+robot_homogeneity,"automaton_id=3, num_robots=16, robot_homogeneity=0.625000",70,6,1,no,15.61,27,2.50,173,200
+robot_homogeneity,"automaton_id=3, num_robots=6, robot_homogeneity=1.000000",40,6,3,no,15.26,58,2.15,380,438
+automaton_states,"automaton_id=4, num_robots=6",100,6,5,no,15.22,44,7.09,289,333
+number_robots,"automaton_id=4, num_robots=6",100,6,3,no,15.22,44,5.02,289,333
+average_capabilities,"automaton_id=3, average_capabilities=1.500000, num_robots=16",40,6,5,no,15.13,64,6.90,423,487
+average_capabilities,"automaton_id=4, average_capabilities=3.500000, num_robots=10",100,6,1,no,15.12,26,2.81,172,198
+number_robots,"automaton_id=2, num_robots=12",20,6,2,no,15.03,26,5.11,173,199
+number_robots,"automaton_id=2, num_robots=18",40,6,1,no,15.03,26,2.70,173,199
+number_robots,"automaton_id=4, num_robots=12",70,6,3,no,15.03,26,7.42,173,199
+number_robots,"automaton_id=4, num_robots=12",100,6,4,no,15.03,26,9.73,173,199
+average_capabilities,"automaton_id=4, average_capabilities=1.000000, num_robots=10",5,6,1,no,14.77,108,-0.05,731,839
+number_robots,"automaton_id=8, num_robots=3",20,6,2,no,14.53,202,2.69,1390,1592
+transition_system_regions,"automaton_id=2, num_ts_regions=38",5,6,4,no,14.04,24,5.36,171,195
+average_capabilities,"automaton_id=4, average_capabilities=1.500000, num_robots=6",5,6,2,no,13.84,101,1.48,730,831
+average_capabilities,"automaton_id=3, average_capabilities=2.500000, num_robots=6",70,6,6,yes,13.78,66,8.21,479,545
+automaton_states,"automaton_id=16, num_robots=6",40,6,6,yes,13.62,29,13.62,213,242
+automaton_states,"automaton_id=16, num_robots=6",70,6,6,yes,13.62,29,13.30,213,242
+automaton_states,"automaton_id=16, num_robots=6",100,6,6,yes,13.62,29,13.62,213,242
+robot_homogeneity,"automaton_id=3, num_robots=10, robot_homogeneity=1.000000",40,6,1,no,13.62,29,-5.32,213,242
+robot_homogeneity,"automaton_id=3, num_robots=10, robot_homogeneity=1.200000",40,6,1,no,13.62,29,-4.30,213,242
+automaton_states,"automaton_id=9, num_robots=3",5,6,6,yes,12.97,103,12.97,794,897
+automaton_states,"automaton_id=9, num_robots=3",20,6,6,yes,12.97,103,12.97,794,897
+automaton_states,"automaton_id=9, num_robots=3",40,6,6,yes,12.97,103,12.97,794,897
+automaton_states,"automaton_id=9, num_robots=3",70,6,6,yes,12.97,103,12.97,794,897
+automaton_states,"automaton_id=9, num_robots=3",100,6,6,yes,12.97,103,12.97,794,897
+transition_system_regions,"automaton_id=3, num_ts_regions=36",70,6,3,no,12.55,30,4.95,239,269
+transition_system_regions,"automaton_id=3, num_ts_regions=36",100,6,2,no,12.55,30,2.16,239,269
+transition_system_regions,"automaton_id=3, num_ts_regions=38",70,6,1,no,12.45,29,2.65,233,262
+number_robots,"automaton_id=7, num_robots=3",5,6,6,yes,12.34,105,12.24,851,956
+number_robots,"automaton_id=7, num_robots=3",20,6,6,yes,12.22,104,12.22,851,955
+number_robots,"automaton_id=7, num_robots=3",40,6,6,yes,12.22,104,12.22,851,955
+number_robots,"automaton_id=7, num_robots=3",70,6,6,yes,12.22,104,12.22,851,955
+number_robots,"automaton_id=7, num_robots=3",100,6,6,yes,12.22,104,12.22,851,955
+average_capabilities,"automaton_id=3, average_capabilities=1.500000, num_robots=10",5,6,2,no,12.10,118,3.90,975,1093
+automaton_states,"automaton_id=10, num_robots=3",5,6,6,yes,12.08,103,11.98,853,956
+transition_system_regions,"automaton_id=3, num_ts_regions=12",100,6,4,no,11.98,80,3.32,668,748
+robot_homogeneity,"automaton_id=3, num_robots=6, robot_homogeneity=1.200000",5,6,2,no,11.97,45,-8.02,376,421
+automaton_states,"automaton_id=10, num_robots=3",20,6,6,yes,11.96,102,11.96,853,955
+automaton_states,"automaton_id=10, num_robots=3",40,6,6,yes,11.96,102,11.96,853,955
+automaton_states,"automaton_id=10, num_robots=3",70,6,6,yes,11.96,102,11.96,853,955
+automaton_states,"automaton_id=10, num_robots=3",100,6,6,yes,11.96,102,11.96,853,955
+transition_system_regions,"automaton_id=3, num_ts_regions=40",20,6,3,no,11.79,27,6.33,229,256
+transition_system_regions,"automaton_id=3, num_ts_regions=40",40,6,3,no,11.79,27,3.06,229,256
+transition_system_regions,"automaton_id=5, num_ts_regions=40",40,6,6,yes,11.52,19,10.10,165,184
+automaton_states,"automaton_id=5, num_robots=6",20,6,3,no,11.37,125,2.15,1099,1224
+transition_system_regions,"automaton_id=3, num_ts_regions=40",70,6,1,no,11.35,26,2.98,229,255
+transition_system_regions,"automaton_id=3, num_ts_regions=40",100,6,1,no,11.35,26,-0.66,229,255
+number_robots,"automaton_id=3, num_robots=6",70,6,3,no,11.22,55,2.14,490,545
+average_capabilities,"automaton_id=5, average_capabilities=1.500000, num_robots=10",20,6,6,yes,11.00,121,8.14,1100,1221
+automaton_states,"automaton_id=12, num_robots=3",20,6,2,no,10.92,152,2.86,1392,1544
+average_capabilities,"automaton_id=3, average_capabilities=4.000000, num_robots=6",100,6,4,no,10.86,44,3.95,405,449
+average_capabilities,"automaton_id=5, average_capabilities=1.000000, num_robots=10",100,6,6,yes,10.83,122,6.19,1126,1248
+automaton_states,"automaton_id=11, num_robots=3",40,6,1,no,10.70,127,0.95,1187,1314
+transition_system_regions,"automaton_id=4, num_ts_regions=36",70,6,5,no,10.37,14,7.65,135,149
+transition_system_regions,"automaton_id=5, num_ts_regions=40",70,6,6,yes,10.30,17,9.80,165,182
+transition_system_regions,"automaton_id=5, num_ts_regions=40",100,6,6,yes,10.30,17,9.80,165,182
+robot_homogeneity,"automaton_id=3, num_robots=6, robot_homogeneity=1.000000",100,6,2,no,10.26,39,0.75,380,419
+automaton_states,"automaton_id=4, num_robots=3",5,6,1,no,10.18,74,-0.16,727,801
+automaton_states,"automaton_id=3, num_robots=6",70,6,3,no,10.00,49,3.06,490,539
+average_capabilities,"automaton_id=5, average_capabilities=1.500000, num_robots=10",40,6,5,no,9.82,108,3.73,1100,1208
+average_capabilities,"automaton_id=4, average_capabilities=3.500000, num_robots=6",40,6,2,no,9.34,27,-13.38,289,316
+average_capabilities,"automaton_id=4, average_capabilities=4.000000, num_robots=6",70,6,2,no,9.34,27,-3.11,289,316
+automaton_states,"automaton_id=11, num_robots=3",70,6,1,no,8.76,104,0.62,1187,1291
+automaton_states,"automaton_id=5, num_robots=6",40,6,4,no,8.55,94,2.49,1099,1193
+average_capabilities,"automaton_id=5, average_capabilities=3.000000, num_robots=6",5,6,3,no,8.55,71,0.68,830,901
+average_capabilities,"automaton_id=3, average_capabilities=3.000000, num_robots=6",100,6,1,no,8.42,32,-3.20,380,412
+average_capabilities,"automaton_id=4, average_capabilities=3.000000, num_robots=6",100,6,1,no,8.30,24,-2.83,289,313
+transition_system_regions,"automaton_id=4, num_ts_regions=40",70,6,2,no,8.21,11,4.35,134,145
+transition_system_regions,"automaton_id=5, num_ts_regions=38",40,6,6,yes,8.19,14,7.70,171,185
+number_robots,"automaton_id=6, num_robots=36",100,6,1,no,7.75,11,3.64,142,153
+transition_system_regions,"automaton_id=2, num_ts_regions=24",5,6,5,no,7.66,18,4.26,235,253
+transition_system_regions,"automaton_id=2, num_ts_regions=24",20,6,2,no,7.66,18,-4.11,235,253
+robot_homogeneity,"automaton_id=3, num_robots=6, robot_homogeneity=1.800000",20,6,1,no,7.63,29,-30.66,380,409
+average_capabilities,"automaton_id=4, average_capabilities=3.500000, num_robots=6",70,6,2,no,7.61,22,-4.96,289,311
+transition_system_regions,"automaton_id=5, num_ts_regions=38",70,6,6,yes,7.60,13,7.60,171,184
+transition_system_regions,"automaton_id=5, num_ts_regions=38",100,6,6,yes,7.60,13,7.60,171,184
+robot_homogeneity,"automaton_id=3, num_robots=6, robot_homogeneity=2.000000",20,6,1,no,7.37,28,-21.67,380,408
+average_capabilities,"automaton_id=4, average_capabilities=3.000000, num_robots=6",70,6,2,no,7.27,21,-4.61,289,310
+transition_system_regions,"automaton_id=2, num_ts_regions=40",40,6,5,no,7.19,12,5.79,167,179
+transition_system_regions,"automaton_id=2, num_ts_regions=40",70,6,5,no,7.19,12,5.69,167,179
+transition_system_regions,"automaton_id=2, num_ts_regions=40",100,6,4,no,7.19,12,3.29,167,179
+average_capabilities,"automaton_id=3, average_capabilities=1.500000, num_robots=16",70,6,3,no,6.62,28,3.07,423,451
+transition_system_regions,"automaton_id=2, num_ts_regions=38",40,6,6,yes,6.43,11,6.04,171,182
+average_capabilities,"automaton_id=4, average_capabilities=3.500000, num_robots=6",100,6,1,no,6.23,18,-9.63,289,307
+transition_system_regions,"automaton_id=5, num_ts_regions=36",40,6,6,yes,6.21,11,5.93,177,188
+transition_system_regions,"automaton_id=5, num_ts_regions=36",70,6,6,yes,6.21,11,5.74,177,188
+number_robots,"automaton_id=3, num_robots=6",100,6,2,no,6.12,30,-3.81,490,520
+automaton_states,"automaton_id=5, num_robots=6",70,6,1,no,6.10,67,-2.26,1099,1166
+automaton_states,"automaton_id=3, num_robots=6",100,6,2,no,5.92,29,-1.29,490,519
+transition_system_regions,"automaton_id=2, num_ts_regions=38",70,6,3,no,5.85,10,3.70,171,181
+transition_system_regions,"automaton_id=2, num_ts_regions=38",100,6,2,no,5.85,10,2.44,171,181
+transition_system_regions,"automaton_id=5, num_ts_regions=36",100,6,6,yes,5.65,10,5.65,177,187
+robot_homogeneity,"automaton_id=5, num_robots=6, robot_homogeneity=2.000000",5,6,2,no,5.43,31,-5.17,571,602
+automaton_states,"automaton_id=6, num_robots=6",40,6,1,no,5.26,11,0.48,209,220
+number_robots,"automaton_id=5, num_robots=6",20,6,1,no,5.26,11,3.03,209,220
+average_capabilities,"automaton_id=3, average_capabilities=2.500000, num_robots=10",20,6,2,no,5.25,24,-0.80,457,481
+average_capabilities,"automaton_id=3, average_capabilities=2.500000, num_robots=10",40,6,1,no,5.25,24,-5.36,457,481
+robot_homogeneity,"automaton_id=3, num_robots=6, robot_homogeneity=1.600000",20,6,1,no,4.47,17,-14.34,380,397
+transition_system_regions,"automaton_id=3, num_ts_regions=6",70,6,2,no,4.46,54,-2.51,1210,1264
+transition_system_regions,"automaton_id=3, num_ts_regions=6",100,6,4,no,4.38,53,0.36,1210,1263
+automaton_states,"automaton_id=5, num_robots=6",100,6,2,no,4.00,44,-2.49,1099,1143
+average_capabilities,"automaton_id=3, average_capabilities=4.000000, num_robots=6",70,6,1,no,3.95,16,-2.06,405,421
+automaton_states,"automaton_id=11, num_robots=3",20,6,2,no,3.79,45,0.58,1187,1232
+average_capabilities,"automaton_id=3, average_capabilities=1.500000, num_robots=16",100,6,1,no,3.55,15,-1.46,423,438
+average_capabilities,"automaton_id=5, average_capabilities=1.500000, num_robots=10",70,6,4,no,3.55,39,1.98,1100,1139
+average_capabilities,"automaton_id=5, average_capabilities=1.500000, num_robots=10",100,6,3,no,3.55,39,0.30,1100,1139
+average_capabilities,"automaton_id=3, average_capabilities=2.000000, num_robots=6",20,6,1,no,3.18,21,-13.89,660,681
+average_capabilities,"automaton_id=5, average_capabilities=3.500000, num_robots=6",20,6,1,no,1.52,12,-4.73,789,801

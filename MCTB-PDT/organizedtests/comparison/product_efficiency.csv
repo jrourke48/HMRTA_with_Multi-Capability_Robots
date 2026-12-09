@@ -1,0 +1,5 @@
+automaton_id,automaton_states,num_robots,product_nodes,product_edges,tree_nodes,tree_edges,product_time_ms,tree_time_ms,speedup,node_reduction_pct,edge_reduction_pct,measurements
+1,3,3,341,25091,6,5,1400.7850,0.4146,3378.3650,98.2405,99.9801,2
+2,6,3,584,8529,11,10,3088.4950,0.6518,4738.3581,98.1164,99.8828,2
+3,10,3,683,6793,19,18,3897.3350,1.5388,2532.7599,97.2182,99.7350,2
+4,16,3,620,6775,38,37,3638.5700,6.8067,534.5559,93.8710,99.4539,2

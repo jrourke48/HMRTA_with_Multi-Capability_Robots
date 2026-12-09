@@ -1,0 +1,19 @@
+automaton_states,runs,sampler_wins,ties,tree_wins,sampler_pct,tie_pct,tree_pct,sweeps,team_sizes
+3,1770,150,1620,0,8.5,91.5,0.0,automaton_states average_capabilities number_robots robot_homogeneity transition_system_regions,3 6 10 12 15 16 18 24 30 36 45
+6,1650,168,1120,362,10.2,67.9,21.9,automaton_states average_capabilities number_robots robot_homogeneity transition_system_regions,3 6 10 12 15 16 18 24 30 36 45
+10,1650,334,481,835,20.2,29.2,50.6,automaton_states average_capabilities number_robots robot_homogeneity transition_system_regions,3 6 10 12 15 16 18 24 30 36 45
+12,300,0,169,131,0.0,56.3,43.7,robot_homogeneity,6 10 16
+16,1230,266,289,675,21.6,23.5,54.9,automaton_states average_capabilities number_robots transition_system_regions,3 6 10 12 15 16 18 24 30 36 45
+20,960,205,110,645,21.4,11.5,67.2,automaton_states average_capabilities robot_homogeneity,3 6 10 15 16 45
+27,1230,203,746,281,16.5,60.7,22.8,automaton_states average_capabilities number_robots transition_system_regions,3 6 10 12 15 16 18 24 30 36 45
+29,90,28,60,2,31.1,66.7,2.2,robot_homogeneity,6 10 16
+38,120,0,30,90,0.0,25.0,75.0,automaton_states,3 6 15 45
+39,600,2,190,408,0.3,31.7,68.0,automaton_states number_robots transition_system_regions,3 6 12 15 18 24 30 36 45
+40,120,0,38,82,0.0,31.7,68.3,automaton_states,3 6 15 45
+43,600,28,164,408,4.7,27.3,68.0,automaton_states number_robots transition_system_regions,3 6 12 15 18 24 30 36 45
+55,120,21,3,96,17.5,2.5,80.0,automaton_states,3 6 15 45
+61,600,38,17,545,6.3,2.8,90.8,automaton_states number_robots transition_system_regions,3 6 12 15 18 24 30 36 45
+96,120,30,60,30,25.0,50.0,25.0,automaton_states,3 6 15 45
+128,120,60,60,0,50.0,50.0,0.0,automaton_states,3 6 15 45
+192,120,60,60,0,50.0,50.0,0.0,automaton_states,3 6 15 45
+256,120,30,60,30,25.0,50.0,25.0,automaton_states,3 6 15 45
