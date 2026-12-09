@@ -118,8 +118,8 @@ fig1.suptitle('Automaton Complexity vs Computation Time (3-Robot Team)', fontsiz
 
 ax1.plot(states_3robots, times_3robots, marker='o', markersize=8, 
          linewidth=2.5, color='#0072B2', label='3-Robot Team')
-ax1.set_xlabel('Number of Automaton States', fontsize=12)
-ax1.set_ylabel('Computation Time (ms)', fontsize=12)
+ax1.set_xlabel('Automaton states, $|S|$ [-]', fontsize=12)
+ax1.set_ylabel('Computation time, $t$ [ms]', fontsize=12)
 ax1.grid(True, alpha=0.3)
 
 # Add value labels on points
@@ -139,8 +139,8 @@ fig2.suptitle('Automaton Complexity vs Computation Time (6-Robot Team)', fontsiz
 
 ax2.plot(states_6robots, times_6robots, marker='s', markersize=8, 
          linewidth=2.5, color='#D55E00', label='6-Robot Team')
-ax2.set_xlabel('Number of Automaton States', fontsize=12)
-ax2.set_ylabel('Computation Time (ms)', fontsize=12)
+ax2.set_xlabel('Automaton states, $|S|$ [-]', fontsize=12)
+ax2.set_ylabel('Computation time, $t$ [ms]', fontsize=12)
 ax2.grid(True, alpha=0.3)
 
 # Add value labels on points
@@ -160,8 +160,8 @@ fig3.suptitle('Automaton Complexity vs Computation Time (15-Robot Team)', fontsi
 
 ax3.plot(states_15robots, times_15robots, marker='^', markersize=8, 
          linewidth=2.5, color='#009E73', label='15-Robot Team')
-ax3.set_xlabel('Number of Automaton States', fontsize=12)
-ax3.set_ylabel('Computation Time (ms)', fontsize=12)
+ax3.set_xlabel('Automaton states, $|S|$ [-]', fontsize=12)
+ax3.set_ylabel('Computation time, $t$ [ms]', fontsize=12)
 ax3.grid(True, alpha=0.3)
 
 # Add value labels on points
@@ -181,8 +181,8 @@ fig4.suptitle('Automaton Complexity vs Computation Time (45-Robot Team)', fontsi
 
 ax4.plot(states_45robots, times_45robots, marker='D', markersize=8, 
          linewidth=2.5, color='#CC79A7', label='45-Robot Team')
-ax4.set_xlabel('Number of Automaton States', fontsize=12)
-ax4.set_ylabel('Computation Time (ms)', fontsize=12)
+ax4.set_xlabel('Automaton states, $|S|$ [-]', fontsize=12)
+ax4.set_ylabel('Computation time, $t$ [ms]', fontsize=12)
 ax4.grid(True, alpha=0.3)
 
 # Add value labels on points
@@ -216,8 +216,8 @@ if any(makespans_3robots):
         ax5.plot(states_3robots, [sm if sm > 0 else None for sm in sampling_makespans_3robots],
                  marker='^', markersize=8, linewidth=2.5, color='#009E73', linestyle=':',
                  label='Random Sampling Makespan')
-    ax5.set_xlabel('Number of Automaton States', fontsize=12)
-    ax5.set_ylabel('Makespan (seconds)', fontsize=12)
+    ax5.set_xlabel('Automaton states, $|S|$ [-]', fontsize=12)
+    ax5.set_ylabel('Makespan, $T$ [s]', fontsize=12)
     ax5.grid(True, alpha=0.3)
     ax5.legend(fontsize=11, loc='best')
 
@@ -252,8 +252,8 @@ if any(makespans_6robots):
         ax6.plot(states_6robots, [sm if sm > 0 else None for sm in sampling_makespans_6robots],
                  marker='^', markersize=8, linewidth=2.5, color='#009E73', linestyle=':',
                  label='Random Sampling Makespan')
-    ax6.set_xlabel('Number of Automaton States', fontsize=12)
-    ax6.set_ylabel('Makespan (seconds)', fontsize=12)
+    ax6.set_xlabel('Automaton states, $|S|$ [-]', fontsize=12)
+    ax6.set_ylabel('Makespan, $T$ [s]', fontsize=12)
     ax6.grid(True, alpha=0.3)
     ax6.legend(fontsize=11, loc='best')
 
@@ -288,8 +288,8 @@ if any(makespans_15robots):
         ax7.plot(states_15robots, [sm if sm > 0 else None for sm in sampling_makespans_15robots],
                  marker='^', markersize=8, linewidth=2.5, color='#009E73', linestyle=':',
                  label='Random Sampling Makespan')
-    ax7.set_xlabel('Number of Automaton States', fontsize=12)
-    ax7.set_ylabel('Makespan (seconds)', fontsize=12)
+    ax7.set_xlabel('Automaton states, $|S|$ [-]', fontsize=12)
+    ax7.set_ylabel('Makespan, $T$ [s]', fontsize=12)
     ax7.grid(True, alpha=0.3)
     ax7.legend(fontsize=11, loc='best')
 
@@ -324,8 +324,8 @@ if any(makespans_45robots):
         ax8.plot(states_45robots, [sm if sm > 0 else None for sm in sampling_makespans_45robots],
                  marker='^', markersize=8, linewidth=2.5, color='#009E73', linestyle=':',
                  label='Random Sampling Makespan')
-    ax8.set_xlabel('Number of Automaton States', fontsize=12)
-    ax8.set_ylabel('Makespan (seconds)', fontsize=12)
+    ax8.set_xlabel('Automaton states, $|S|$ [-]', fontsize=12)
+    ax8.set_ylabel('Makespan, $T$ [s]', fontsize=12)
     ax8.grid(True, alpha=0.3)
     ax8.legend(fontsize=11, loc='best')
 
@@ -353,8 +353,8 @@ ax5.plot(states_15robots, times_15robots, marker='^', markersize=8,
 ax5.plot(states_45robots, times_45robots, marker='D', markersize=8, 
          linewidth=2.5, color='#CC79A7', label='45-Robot Team')
 
-ax5.set_xlabel('Number of Automaton States', fontsize=12)
-ax5.set_ylabel('Computation Time (ms)', fontsize=12)
+ax5.set_xlabel('Automaton states, $|S|$ [-]', fontsize=12)
+ax5.set_ylabel('Computation time, $t$ [ms]', fontsize=12)
 ax5.legend(fontsize=11, loc='best')
 ax5.grid(True, alpha=0.3)
 
@@ -413,8 +413,8 @@ if any(sm > 0 for sm in sampling_makespans_45robots):
     ax10.plot(states_45robots, [sm if sm > 0 else None for sm in sampling_makespans_45robots], marker='^',
              linewidth=2, color='#CC79A7', linestyle=':', label='45-Robot (Sampler)')
 
-ax10.set_xlabel('Number of Automaton States', fontsize=12)
-ax10.set_ylabel('Makespan (seconds)', fontsize=12)
+ax10.set_xlabel('Automaton states, $|S|$ [-]', fontsize=12)
+ax10.set_ylabel('Makespan, $T$ [s]', fontsize=12)
 ax10.legend(fontsize=10, loc='best')
 ax10.grid(True, alpha=0.3)
 

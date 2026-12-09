@@ -142,8 +142,8 @@ for automaton_id in sorted(automaton_data.keys()):
     for r, t in zip(data['robot_counts'], data['computation_times']):
         ax1.text(r, t, f'{t:.2f}ms', ha='center', va='bottom', fontsize=9)
 
-ax1.set_xlabel('Number of Robots', fontsize=12)
-ax1.set_ylabel('Computation Time (ms)', fontsize=12)
+ax1.set_xlabel('Robots, $n$ [-]', fontsize=12)
+ax1.set_ylabel('Computation time, $t$ [ms]', fontsize=12)
 ax1.grid(True, alpha=0.3)
 ax1.legend(loc='best', fontsize=10)
 
@@ -183,8 +183,8 @@ for automaton_id in sorted(automaton_data.keys()):
         if m > 0:
             ax2.text(r, m, f'{m:.0f}s', ha='center', va='bottom', fontsize=8)
 
-ax2.set_xlabel('Number of Robots', fontsize=12)
-ax2.set_ylabel('Makespan (seconds)', fontsize=12)
+ax2.set_xlabel('Robots, $n$ [-]', fontsize=12)
+ax2.set_ylabel('Makespan, $T$ [s]', fontsize=12)
 ax2.grid(True, alpha=0.3)
 ax2.legend(loc='best', fontsize=9)
 
@@ -205,8 +205,8 @@ for automaton_id in sorted(automaton_data.keys()):
     ax.plot(data['robot_counts'], data['computation_times'], 
             marker=markers[automaton_id-1], markersize=10, 
             linewidth=2.5, color=colors[automaton_id-1])
-    ax.set_xlabel('Number of Robots', fontsize=12)
-    ax.set_ylabel('Computation Time (ms)', fontsize=12)
+    ax.set_xlabel('Robots, $n$ [-]', fontsize=12)
+    ax.set_ylabel('Computation time, $t$ [ms]', fontsize=12)
     ax.grid(True, alpha=0.3)
     ax.legend(fontsize=10, loc='best')
     
@@ -246,8 +246,8 @@ for automaton_id in sorted(automaton_data.keys()):
                 marker='^', linewidth=2, color='#009E73', linestyle=':',
                 label='Random Sampling Makespan')
         
-        ax.set_xlabel('Number of Robots', fontsize=12)
-        ax.set_ylabel('Makespan (seconds)', fontsize=12)
+        ax.set_xlabel('Robots, $n$ [-]', fontsize=12)
+        ax.set_ylabel('Makespan, $T$ [s]', fontsize=12)
         ax.grid(True, alpha=0.3)
         ax.legend(fontsize=11, loc='best')
         

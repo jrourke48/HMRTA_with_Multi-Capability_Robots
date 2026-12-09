@@ -1415,19 +1415,94 @@ void TaskAllocationAlgorithms::visualizeOptimalPath(const std::string& filename)
         }
     }
     
-    // Path edges
+    // Path edges, wrapped like lines of text.
+    //
+    // A single column of steps left most of the canvas empty and grew taller than the tables
+    // beside it, so a long plan was unreadable at any sensible page width. The steps are instead
+    // placed in rows of kStepsPerRow: each row is one Graphviz rank, which dot draws
+    // horizontally, and every row reads left to right, wrapping to the next line at the end.
+    //
+    // Two mechanisms do the work. Within a row the edges carry constraint=false, so they order
+    // the nodes without asking dot for a new rank. Between rows invisible constrained edges run
+    // down each column to the next rank, and a dashed unconstrained edge draws the wrap itself.
+    const size_t kStepsPerRow = 6;
     file << "\n";
-    for (size_t i = 0; i < optimalPath.size() - 1; ++i) {
-        std::string fromId = "opt_" + std::to_string(i);
-        std::string toId = "opt_" + std::to_string(i + 1);
-        
-        Tree_Node* fromNode = optimalPath[i];
-        Tree_Node* toNode = optimalPath[i + 1];
-        
-        uint16_t costDelta = toNode->getMaxTime() - fromNode->getMaxTime();
-        
-        file << "    " << fromId << " -> " << toId 
-             << " [label=\"Δ=" << costDelta << "s\", penwidth=2, color=darkred];\n";
+
+    auto deltaLabel = [&](size_t from, size_t to) {
+        const uint16_t costDelta = optimalPath[to]->getMaxTime() - optimalPath[from]->getMaxTime();
+        return "label=\"Δ=" + std::to_string(costDelta) + "s\"";
+    };
+
+    // Keep the summary note on a rank of its own above the path, but do not let it pull on any
+    // one step. The three dashed edges from the context tables drag the note to the right of the
+    // figure, and anchoring a step to it mirrored the entire grid so the path ran right to left.
+    // Tying it to every column instead leaves the note above the path without biasing the order.
+    if (!optimalPath.empty()) {
+        for (size_t col = 0; col < kStepsPerRow && col < optimalPath.size(); ++col) {
+            file << "    path_summary -> opt_" << col << " [style=invis, weight=1];\n";
+        }
+    }
+
+    // Every row reads left to right, like text, and wraps to the next line.
+    //
+    // Getting dot to honour that order takes more than rank=same. Ordering within a rank is
+    // decided by crossing minimisation over *constrained* edges, and the edges along a row have
+    // to be unconstrained or each step would start its own rank. A step with no constrained edge
+    // is therefore free to be placed anywhere, which is what shuffled the first line into
+    // 5, 4, 3, 2, 0, 1. The fix is to give every column a constrained vertical chain: short rows
+    // are padded with invisible cells so that each column runs the full height of the grid.
+    const size_t rowCount = (optimalPath.size() + kStepsPerRow - 1) / kStepsPerRow;
+
+    auto cell = [&](size_t row, size_t col) {
+        const size_t index = row * kStepsPerRow + col;
+        return index < optimalPath.size()
+            ? "opt_" + std::to_string(index)
+            : "pad_" + std::to_string(row) + "_" + std::to_string(col);
+    };
+
+    for (size_t row = 0; row < rowCount; ++row) {
+        for (size_t col = 0; col < kStepsPerRow; ++col) {
+            if (row * kStepsPerRow + col >= optimalPath.size()) {
+                file << "    " << cell(row, col)
+                     << " [style=invis, shape=point, width=0.01, height=0.01, label=\"\"];\n";
+            }
+        }
+
+        file << "    { rank=same;";
+        for (size_t col = 0; col < kStepsPerRow; ++col) {
+            file << " " << cell(row, col) << ";";
+        }
+        file << " }\n";
+
+        // Along the row: unconstrained, so they order without creating ranks
+        for (size_t col = 0; col + 1 < kStepsPerRow; ++col) {
+            const size_t index = row * kStepsPerRow + col;
+            if (index + 1 < optimalPath.size() && (col + 1) < kStepsPerRow
+                && (index + 1) / kStepsPerRow == row) {
+                file << "    opt_" << index << " -> opt_" << (index + 1) << " ["
+                     << deltaLabel(index, index + 1)
+                     << ", penwidth=2, color=darkred, constraint=false];\n";
+            } else {
+                file << "    " << cell(row, col) << " -> " << cell(row, col + 1)
+                     << " [style=invis, constraint=false];\n";
+            }
+        }
+
+        // Down every column: constrained, and these are what fix the horizontal order
+        if (row + 1 < rowCount) {
+            for (size_t col = 0; col < kStepsPerRow; ++col) {
+                file << "    " << cell(row, col) << " -> " << cell(row + 1, col)
+                     << " [style=invis, weight=100];\n";
+            }
+            // The wrap itself, from the end of the line to the start of the next
+            const size_t last = std::min((row + 1) * kStepsPerRow, optimalPath.size()) - 1;
+            const size_t next = (row + 1) * kStepsPerRow;
+            if (next < optimalPath.size()) {
+                file << "    opt_" << last << " -> opt_" << next << " ["
+                     << deltaLabel(last, next)
+                     << ", penwidth=2, color=darkred, style=dashed, constraint=false];\n";
+            }
+        }
     }
     
     file << "  }\n\n";
@@ -1437,6 +1512,7 @@ void TaskAllocationAlgorithms::visualizeOptimalPath(const std::string& filename)
     file << "  env_info -> path_summary [style=dashed, color=gray, label=\"tasks\"];\n";
     file << "  team_info -> path_summary [style=dashed, color=gray, label=\"robots\"];\n";
     file << "  ltl_info -> path_summary [style=dashed, color=gray, label=\"constraints\"];\n\n";
+
     
     file << "}\n";
     file.close();

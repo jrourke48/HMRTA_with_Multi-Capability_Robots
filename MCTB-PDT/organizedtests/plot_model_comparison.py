@@ -97,8 +97,8 @@ def plot_cost_quality(rows):
     ax.annotate("best result on each instance", xy=(0.02, 1.0), xycoords=("axes fraction", "data"),
                 fontsize=8, color="grey", va="bottom")
     ax.set_xscale("log")
-    ax.set_xlabel("Computation time (s, log scale)")
-    ax.set_ylabel("Makespan relative to best on that instance")
+    ax.set_xlabel("Computation time, $t$ [s]")
+    ax.set_ylabel("Normalized makespan, $T/T_{best}$ [-]")
     ax.set_title("Cost against solution quality\nlower and further left is better")
     ax.legend(loc="upper right", fontsize=9)
     ax.grid(True, alpha=0.3, which="both")
@@ -141,7 +141,7 @@ def plot_scaling(rows):
         ax.set_yscale("log")
         ax.set_title(sweep)
         ax.set_xlabel(var)
-        ax.set_ylabel("Computation time (s, log)")
+        ax.set_ylabel("Computation time, $t$ [s]")
         ax.grid(True, alpha=0.3, which="both")
         ax.legend(fontsize=8)
 
@@ -190,12 +190,12 @@ def plot_gap_distribution(rows):
     ax.axhline(1.0, color="grey", linestyle="--", linewidth=1)
     ax.set_xticks(tick_pos)
     ax.set_xticklabels(ticks, rotation=20, ha="right")
-    ax.set_ylabel("Makespan relative to best on that instance")
+    ax.set_ylabel("Normalized makespan, $T/T_{best}$ [-]")
     ax.set_title("Distribution of the makespan gap", pad=28)
     handles = [plt.Line2D([0], [0], color=COLORS[m], linewidth=8, alpha=0.55, label=LABELS[m])
                for m in METHODS]
     ax.legend(handles=handles, fontsize=9, loc="lower center",
-              bbox_to_anchor=(0.5, 1.02), ncol=3, frameon=False)
+              bbox_to_anchor=(0.5, 1.02), ncol=3)
     ax.grid(True, axis="y", alpha=0.3)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT_DIR, "gap_distribution.png"), dpi=150)
@@ -224,11 +224,11 @@ def plot_coverage(rows):
 
     ax.set_xticks(range(len(sweeps)))
     ax.set_xticklabels(sweeps, rotation=20, ha="right")
-    ax.set_ylabel("Instances solved (%)")
+    ax.set_ylabel("Instances solved [%]")
     ax.set_ylim(0, 108)
     ax.set_title("Coverage: how many instances each planner could handle", pad=28)
     ax.legend(fontsize=9, loc="lower center", bbox_to_anchor=(0.5, 1.02),
-              ncol=3, frameon=False)
+              ncol=3)
     ax.grid(True, axis="y", alpha=0.3)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT_DIR, "coverage.png"), dpi=150)

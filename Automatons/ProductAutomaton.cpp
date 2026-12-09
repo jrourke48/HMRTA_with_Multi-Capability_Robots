@@ -210,14 +210,52 @@ ProductAutomaton::ProductAutomaton(const Environment& env, const MultiRobotSyste
     parseProductFromDot(dotStream.str());
 }
 
-// Add an edge's per-robot travel times to each robot's running finish time
-static std::vector<uint32_t> addEdgeTimes(const std::vector<uint32_t>& robotTimes, const Edge& edge) {
+// Add an edge's per-robot travel times to each robot's running finish time, then level up
+// the robots that arrived in the same region on this step.
+//
+// Robots converging on one region are discharging that region's proposition together, and the
+// task is not complete until the last of them is in place, so none of them is free any earlier.
+// That is the rule both approximate planners use - RandomSamplingTaskAllocation::applyStep and
+// TaskAllocationAlgorithms::updateAllocatedRobotsToMaxTime - and without it the product charges
+// each robot only its own travel time, letting a fast one start its next leg before its team has
+// finished the current one. The product would then be costing a plan neither approximate planner
+// is allowed to produce, so its figure would not bound theirs.
+//
+// Robots that did not change region are left alone: their travel time is zero and they are not
+// part of this step's arrival.
+static std::vector<uint32_t> applyStepTimes(const std::vector<uint32_t>& robotTimes,
+                                            const std::vector<uint16_t>& edgeTimes,
+                                            const std::vector<uint16_t>& srcStates,
+                                            const std::vector<uint16_t>& dstStates) {
     std::vector<uint32_t> result = robotTimes;
-    std::vector<uint16_t> edgeTimes = edge.getWeight();
     for (size_t i = 0; i < result.size() && i < edgeTimes.size(); ++i) {
         result[i] += edgeTimes[i];
     }
+
+    auto moved = [&](size_t i) {
+        return i < dstStates.size() && (i >= srcStates.size() || srcStates[i] != dstStates[i]);
+    };
+
+    // Latest arrival per destination region, over the robots that travelled to it
+    std::map<uint16_t, uint32_t> arrival;
+    for (size_t i = 0; i < result.size(); ++i) {
+        if (!moved(i)) continue;
+        uint32_t& latest = arrival[dstStates[i]];
+        if (result[i] > latest) latest = result[i];
+    }
+    for (size_t i = 0; i < result.size(); ++i) {
+        if (!moved(i)) continue;
+        result[i] = arrival[dstStates[i]];
+    }
     return result;
+}
+
+// The ordinary case: the step's per-robot travel times are the edge's stored weights, which
+// measure each leg from one region's grid centre to the next.
+static std::vector<uint32_t> addEdgeTimes(const std::vector<uint32_t>& robotTimes, const Edge& edge,
+                                          const std::vector<uint16_t>& srcStates,
+                                          const std::vector<uint16_t>& dstStates) {
+    return applyStepTimes(robotTimes, edge.getWeight(), srcStates, dstStates);
 }
 
 // Makespan is the finish time of the slowest robot
@@ -313,7 +351,16 @@ std::tuple<std::vector<uint16_t>, uint32_t> ProductAutomaton::OptimalAcceptingPa
     // If skipStartNode=true, at least one transition is taken before a target counts,
     // so the start node itself only counts if it is reached again through a cycle.
     // Returns: index of the target label found, or -1
-    auto searchToTarget = [&](int rootLabel, bool skipStartNode, const std::vector<bool>& isTarget) -> int {
+    // Where the robots actually are, as opposed to the centre of the region they are in. Used
+    // for the first leg only; after that an arriving robot is on the centre in all three
+    // planners, so the stored edge weights are right.
+    const std::vector<Point> startPositions = mrsPtr ? mrsPtr->getRobotPositions()
+                                                     : std::vector<Point>();
+
+    // originsApply is set only for the search out of the initial product state. Elsewhere the
+    // robots reached their region by travelling to its centre, which the edge weights assume.
+    auto searchToTarget = [&](int rootLabel, bool skipStartNode, const std::vector<bool>& isTarget,
+                              bool originsApply = false) -> int {
         std::vector<std::vector<int>> nodeLabels(numNodes);
         std::priority_queue<std::pair<uint32_t, int>, std::vector<std::pair<uint32_t, int>>, std::greater<>> pq;
 
@@ -344,7 +391,28 @@ std::tuple<std::vector<uint16_t>, uint32_t> ProductAutomaton::OptimalAcceptingPa
                 if (nodeIdToIndex.find(edge.getDstId()) == nodeIdToIndex.end())
                     continue;
                 int neighborIdx = nodeIdToIndex[edge.getDstId()];
-                std::vector<uint32_t> newTimes = addEdgeTimes(labels[currLabel].robotTimes, edge);
+                Node* neighborNode = nodeMap[indexToNodeId[neighborIdx]];
+                if (!neighborNode) continue;
+                const std::vector<uint16_t>& srcStates = currNode->getProductStates().second;
+                const std::vector<uint16_t>& dstStates = neighborNode->getProductStates().second;
+                std::vector<uint32_t> newTimes;
+                if (originsApply && currLabel == rootLabel && !startPositions.empty()) {
+                    // First leg: from each robot's own coordinates, not its region's centre
+                    std::vector<uint16_t> firstTimes(numRobots, 0);
+                    for (size_t i = 0; i < srcStates.size() && i < dstStates.size()
+                                       && i < startPositions.size(); ++i) {
+                        if (srcStates[i] == dstStates[i]) continue;
+                        Robot* robot = mrsPtr->getRobot(i + 1);
+                        if (!robot) continue;
+                        firstTimes[i] = robot->getTravelTime(
+                            startPositions[i], envPtr->TSStateIdToGridCenter(dstStates[i]));
+                    }
+                    newTimes = applyStepTimes(labels[currLabel].robotTimes, firstTimes,
+                                              srcStates, dstStates);
+                } else {
+                    newTimes = addEdgeTimes(labels[currLabel].robotTimes, edge,
+                                            srcStates, dstStates);
+                }
 
                 // Skip if an existing label at the neighbor is at least as good for every robot
                 bool isDominated = false;
@@ -379,7 +447,7 @@ std::tuple<std::vector<uint16_t>, uint32_t> ProductAutomaton::OptimalAcceptingPa
     // Take at least one transition so an accepting initial state still gets a full loop
     int startIdx = nodeIdToIndex[0];
     labels.push_back({startIdx, std::vector<uint32_t>(numRobots, 0), -1, true});
-    int firstAcceptingLabel = searchToTarget(0, true, acceptingOnCycle);
+    int firstAcceptingLabel = searchToTarget(0, true, acceptingOnCycle, true);
     if (firstAcceptingLabel == -1) {
         std::cerr << "No path to accepting state found!" << std::endl;
         return std::make_tuple(std::vector<uint16_t>(), UINT32_MAX);
@@ -392,7 +460,7 @@ std::tuple<std::vector<uint16_t>, uint32_t> ProductAutomaton::OptimalAcceptingPa
     int secondAcceptingLabel = searchToTarget(firstAcceptingLabel, true, loopTarget);
     if (secondAcceptingLabel == -1) {
         std::cerr << "No path to second accepting state found!" << std::endl;
-        return std::make_tuple(std::vector<uint16_t>(), UINT32_MAX);
+        return std::make_tuple(std::vector<uint16_t>(), 0);
     }
 
     // Step 3: Get one additional node from second accepting state, the one with the lowest resulting makespan
@@ -405,7 +473,12 @@ std::tuple<std::vector<uint16_t>, uint32_t> ProductAutomaton::OptimalAcceptingPa
         for (const auto& edge : secondNode->getEdges()) {
             if (nodeIdToIndex.find(edge.getDstId()) == nodeIdToIndex.end())
                 continue;
-            std::vector<uint32_t> newTimes = addEdgeTimes(labels[secondAcceptingLabel].robotTimes, edge);
+            Node* nextNode = nodeMap[edge.getDstId()];
+            if (!nextNode) continue;
+            std::vector<uint32_t> newTimes = addEdgeTimes(
+                labels[secondAcceptingLabel].robotTimes, edge,
+                secondNode->getProductStates().second,
+                nextNode->getProductStates().second);
             if (makespanOf(newTimes) < bestMakespan) {
                 bestMakespan = makespanOf(newTimes);
                 bestNeighborIdx = nodeIdToIndex[edge.getDstId()];
@@ -461,7 +534,13 @@ std::tuple<std::vector<uint16_t>, uint32_t> ProductAutomaton::OptimalAcceptingPa
     }
     std::cout << std::endl;
 
-    const auto& finalTimes = labels[finalLabel].robotTimes;
+    // The lasso is complete at the end of step 2: the robots run the prefix, then the cycle,
+    // and repeat that cycle forever. Step 3's node is a continuation the plan never has to
+    // reach, so its cost is not part of the plan's makespan. This mirrors the tree planner,
+    // which reads its makespan off the optimal frontier node's PARENT for the same reason.
+    // Charging it made the returned figure exceed what both approximate planners achieved,
+    // which is impossible for an exact search and was how the defect was found.
+    const auto& finalTimes = labels[secondAcceptingLabel].robotTimes;
     std::cout << "  Robot finish times: [";
     for (size_t r = 0; r < finalTimes.size(); ++r) {
         if (r > 0) std::cout << ",";

@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{Transition-system resolution, the resulting geometry, and the median makespan. The workspace is $420\times420$ at every resolution, so increasing the number of regions reduces the distance between them. Distance is the mean pairwise separation of the six regions the atomic propositions map onto, read from the environment builders used in the experiments. Across the sweep this distance falls by 79\% while the median C-IIRTS makespan falls by 73\%.}
+\label{tab:region-geometry}
+\small
+\begin{tabular}{rlrrr}
+\toprule
+Regions & Layout & Mean region & C-IIRTS & PRRAH \\
+ & & separation & makespan (s) & makespan (s) \\
+\midrule
+6 & manual & 271 & 698 & 720 \\
+12 & ring & 173 & 452 & 422 \\
+18 & ring & 122 & 316 & 305 \\
+24 & ring & 92 & 262 & 258 \\
+30 & ring & 74 & 218 & 230 \\
+36 & ring & 62 & 196 & 213 \\
+38 & ring & 59 & 190 & 205 \\
+40 & ring & 56 & 186 & 197 \\
+\bottomrule
+\end{tabular}
+\end{table}

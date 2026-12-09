@@ -832,7 +832,7 @@ BuchiAutomaton* createTestInfiniteBuchiAutomaton10() {
     vector<BatchAtomicProposition> batchAPs;
     for (int i = 0; i < 18; i++) {
         uint16_t tsState = i % 6;
-        vector<bool> caps(13, false);2
+        vector<bool> caps(13, false);
         caps[5] = true;  // All have GPS
         if (i % 3 == 0) caps[0] = true;  // Some have movement
         if (i % 4 == 0) caps[3] = true;  // Some have camera

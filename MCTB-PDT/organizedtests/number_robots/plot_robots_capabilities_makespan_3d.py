@@ -62,8 +62,8 @@ def plot_surface(points, makespan_label, output_filename):
     ax.scatter(xs, ys, zs, color='#0b0b0b', s=12, depthshade=False)
 
     ax.set_title(f'Number of Robots vs Required Capabilities vs {makespan_label}', fontsize=16)
-    ax.set_xlabel('Number of Robots', fontsize=12, labelpad=10)
-    ax.set_ylabel('Total Required Capabilities', fontsize=12, labelpad=10)
+    ax.set_xlabel('Robots, $n$ [-]', fontsize=12, labelpad=10)
+    ax.set_ylabel('Required capability, $C_{req}$ [-]', fontsize=12, labelpad=10)
     ax.set_zlabel(f'{makespan_label} Makespan (s)', fontsize=12, labelpad=12)
     ax.set_xticks(robot_counts)
     ax.set_yticks(capability_counts)
@@ -72,7 +72,7 @@ def plot_surface(points, makespan_label, output_filename):
     ax.set_box_aspect(None, zoom=0.88)
 
     colorbar = fig.colorbar(surface, ax=ax, shrink=0.6, pad=0.1)
-    colorbar.set_label('Makespan (s)', fontsize=11)
+    colorbar.set_label('Makespan, $T$ [s]', fontsize=11)
 
     plt.tight_layout()
     plt.savefig(output_filename, dpi=300, bbox_inches='tight')

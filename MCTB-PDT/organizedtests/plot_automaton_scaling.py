@@ -43,14 +43,14 @@ MARKERS = ["o", "s", "^", "D"]
 PANELS = [
     {
         "sweep": "automaton_states",
-        "xlabel": "Automaton states squared",
+        "xlabel": "Automaton states squared, $|S|^2$ [-]",
         "group": "num_robots",
         "labels": {"3": "3 robots", "6": "6 robots", "15": "15 robots", "45": "45 robots"},
         "order": ["3", "6", "15", "45"],
     },
     {
         "sweep": "automaton_states_batch",
-        "xlabel": "Automaton states squared",
+        "xlabel": "Automaton states squared, $|S|^2$ [-]",
         "group": "Batch_Configuration",
         "labels": {"1": "US (unrelated)", "2": "CS (compatible)",
                    "3": "ES (exclusive)", "4": "ES+CS (mixed)"},
@@ -93,6 +93,7 @@ def main():
     for ax, panel in zip(axes, PANELS):
         rows = load(panel["sweep"])
         peak_x = peak_y = 0.0
+        fit_x, fit_y = [], []
         for n, key in enumerate(panel["order"]):
             states, squared, millis = curve(rows, panel["group"], key)
             if squared.size < 2:
@@ -102,11 +103,28 @@ def main():
                     label=panel["labels"].get(key, key))
             peak_x = max(peak_x, squared.max())
             peak_y = max(peak_y, millis.max())
+            fit_x.extend(squared)
+            fit_y.extend(millis)
+
+        # One fit across all four series rather than one per series. The series are nearly
+        # coincident, so separate fits would draw four indistinguishable lines, and the claim
+        # being tested is about the growth of the planner rather than about any one robot count.
+        if len(fit_x) >= 3:
+            fit_x = np.asarray(fit_x, dtype=float)
+            fit_y = np.asarray(fit_y, dtype=float)
+            slope, intercept = np.polyfit(fit_x, fit_y, 1)
+            r = float(np.corrcoef(fit_x, fit_y)[0, 1])
+            span = np.linspace(0, peak_x * 1.04, 100)
+            ax.plot(span, slope * span + intercept, linestyle="--", color=thesis_style.INK_MUTED,
+                    linewidth=1.5, zorder=1,
+                    label="Least-squares fit, $R^2=%.3f$" % (r * r))
+            print("  %-26s slope %.4f ms per unit, intercept %.1f ms, r = %.4f, R2 = %.4f"
+                  % (panel["sweep"], slope, intercept, r, r * r))
 
         ax.set_xlim(0, peak_x * 1.04)
         ax.set_ylim(0, peak_y * 1.12)
         ax.set_xlabel(panel["xlabel"])
-        ax.set_ylabel("Computation time (ms)")
+        ax.set_ylabel("Computation time, $t$ [ms]")
         ax.grid(True, alpha=0.35)
         ax.set_axisbelow(True)
         ax.legend(fontsize=9.5, loc="upper left")
@@ -114,7 +132,7 @@ def main():
         # The untransformed state count on top, so the squared axis stays readable
         top = ax.secondary_xaxis("top", functions=(lambda v: np.sqrt(np.maximum(v, 0)),
                                                    lambda v: np.square(v)))
-        top.set_xlabel("Automaton states")
+        top.set_xlabel("Automaton states, $|S|$ [-]")
 
     fig.tight_layout()
     path = os.path.join(OUT_DIR, "automaton_scaling.png")

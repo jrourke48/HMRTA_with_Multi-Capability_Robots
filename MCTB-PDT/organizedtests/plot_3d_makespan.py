@@ -34,16 +34,16 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # test folder -> (CSV glob, x-axis label, function row, filename -> x value)
 TESTS = {
-    'number_robots': ('num_robots_automaton_id_*.csv', 'Number of Robots',
+    'number_robots': ('num_robots_automaton_id_*.csv', 'Robots, $n$ [-]',
                       lambda row, fname: int(row['num_robots'])),
-    'automaton_states': ('automaton_states_num_robots_*.csv', 'Number of Robots',
+    'automaton_states': ('automaton_states_num_robots_*.csv', 'Robots, $n$ [-]',
                          lambda row, fname: int(row['num_robots'])),
-    'average_capabilities': (('avg_capabilities_automaton_id_*.csv', 'automaton_states_automaton_id_*.csv'), 'Number of Robots',
+    'average_capabilities': (('avg_capabilities_automaton_id_*.csv', 'automaton_states_automaton_id_*.csv'), 'Robots, $n$ [-]',
                              lambda row, fname: int(row['num_robots'])),
-    'robot_homogeneity': (('robot_homogeneity_automaton_id_*.csv', 'automaton_states_automaton_id_*.csv'), 'Number of Robots',
+    'robot_homogeneity': (('robot_homogeneity_automaton_id_*.csv', 'automaton_states_automaton_id_*.csv'), 'Robots, $n$ [-]',
                           lambda row, fname: int(row['num_robots'])),
     # Robot count is fixed at 6 in this test
-    'transition_system_regions': ('ts_regions_automaton_id_*.csv', 'Number of TS Regions',
+    'transition_system_regions': ('ts_regions_automaton_id_*.csv', 'Transition-system regions, $|Q|$ [-]',
                                   lambda row, fname: int(row['num_ts_regions'])),
     # Robot count is fixed at 45 in this test
     'automaton_states_batch': ('automaton_states_batch_Batch_Configuration_*.csv', 'Batch Configuration',
@@ -145,7 +145,7 @@ def plot_3d(points, x_label, y_label, z_label, title, out_path):
     ax.set_box_aspect(None, zoom=0.88)
 
     colorbar = fig.colorbar(surface if surface is not None else dots, ax=ax, shrink=0.6, pad=0.1)
-    colorbar.set_label('Makespan (s)', fontsize=11)
+    colorbar.set_label('Makespan, $T$ [s]', fontsize=11)
 
     plt.tight_layout()
     plt.savefig(out_path, dpi=300, bbox_inches='tight')

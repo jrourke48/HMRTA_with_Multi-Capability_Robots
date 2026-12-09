@@ -43,11 +43,11 @@ INK, INK_MUTED, SURFACE = "#000000", "#444444", "#ffffff"
 # half-millisecond wobble into a visible slope. These four are the fleet and environment
 # variables, and the point of the figure is that none of them moves the runtime at all.
 SWEEPS = [
-    ("number_robots", "num_robots", "Robots", "Number of robots"),
-    ("transition_system_regions", "num_ts_regions", "Transition-system regions", "TS regions"),
-    ("average_capabilities", "average_capabilities", "Capabilities per robot",
+    ("number_robots", "num_robots", "Robots, $n$ [-]", "Number of robots"),
+    ("transition_system_regions", "num_ts_regions", "Transition-system regions, $|Q|$ [-]", "TS regions"),
+    ("average_capabilities", "average_capabilities", "Capabilities per robot, $\\bar{c}$ [-]",
      "Average capabilities"),
-    ("robot_homogeneity", "robot_homogeneity", "Robot homogeneity", "Robot homogeneity"),
+    ("robot_homogeneity", "robot_homogeneity", "Robot homogeneity, $h$ [-]", "Robot homogeneity, $h$ [-]"),
 ]
 
 # Four automata per panel rather than one averaged line. A single median curve cannot show
@@ -82,7 +82,11 @@ plt.rcParams.update({
     "grid.linewidth": 0.5,
     "axes.spines.top": False,
     "axes.spines.right": False,
-    "legend.frameon": False,
+    "legend.frameon": True,
+    "legend.edgecolor": "#000000",
+    "legend.facecolor": "#ffffff",
+    "legend.framealpha": 1.0,
+    "legend.fancybox": False,
 })
 
 
@@ -146,7 +150,7 @@ def main():
         # reads as a trend; against zero it reads as the flat line it is, which is the result.
         ax.set_ylim(0, peak * 1.35 if peak else 1.0)
         ax.set_xlabel(xlabel)
-        ax.set_ylabel("Computation time (ms)")
+        ax.set_ylabel("Computation time, $t$ [ms]")
         ax.set_title(title)
         ax.grid(True, which="both", alpha=0.35)
         ax.set_axisbelow(True)

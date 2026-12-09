@@ -40,12 +40,12 @@ CONFIG_MARKERS = ["o", "s", "^", "D"]
 
 # sweep -> (swept column, axis label, output filename)
 SWEEPS = [
-    ("number_robots", "num_robots", "Robots", "makespan_number_robots.png"),
-    ("transition_system_regions", "num_ts_regions", "Transition-system regions",
+    ("number_robots", "num_robots", "Robots, $n$ [-]", "makespan_number_robots.png"),
+    ("transition_system_regions", "num_ts_regions", "Transition-system regions, $|Q|$ [-]",
      "makespan_ts_regions.png"),
-    ("average_capabilities", "average_capabilities", "Capabilities per robot",
+    ("average_capabilities", "average_capabilities", "Capabilities per robot, $\\bar{c}$ [-]",
      "makespan_average_capabilities.png"),
-    ("robot_homogeneity", "robot_homogeneity", "Robot homogeneity",
+    ("robot_homogeneity", "robot_homogeneity", "Robot homogeneity, $h$ [-]",
      "makespan_robot_homogeneity.png"),
 ]
 
@@ -122,7 +122,7 @@ def main():
 
         ax.set_ylim(0, peak * 1.15 if peak else 1.0)
         ax.set_xlabel(xlabel)
-        ax.set_ylabel("Makespan (s)")
+        ax.set_ylabel("Makespan, $T$ [s]")
         ax.grid(True, alpha=0.35)
         ax.set_axisbelow(True)
 

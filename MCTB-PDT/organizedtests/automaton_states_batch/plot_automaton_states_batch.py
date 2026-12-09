@@ -114,8 +114,8 @@ if data_us:
 
     ax1.plot(states_us, times_us, marker='o', markersize=8, 
              linewidth=2.5, color='#0072B2', label='US Configuration')
-    ax1.set_xlabel('Number of Automaton States', fontsize=12)
-    ax1.set_ylabel('Computation Time (ms)', fontsize=12)
+    ax1.set_xlabel('Automaton states, $|S|$ [-]', fontsize=12)
+    ax1.set_ylabel('Computation time, $t$ [ms]', fontsize=12)
     ax1.grid(True, alpha=0.3)
 
     # Add value labels on points
@@ -136,8 +136,8 @@ if data_cs:
 
     ax2.plot(states_cs, times_cs, marker='s', markersize=8, 
              linewidth=2.5, color='#D55E00', label='CS Configuration')
-    ax2.set_xlabel('Number of Automaton States', fontsize=12)
-    ax2.set_ylabel('Computation Time (ms)', fontsize=12)
+    ax2.set_xlabel('Automaton states, $|S|$ [-]', fontsize=12)
+    ax2.set_ylabel('Computation time, $t$ [ms]', fontsize=12)
     ax2.grid(True, alpha=0.3)
 
     # Add value labels on points
@@ -158,8 +158,8 @@ if data_es:
 
     ax3.plot(states_es, times_es, marker='^', markersize=8, 
              linewidth=2.5, color='#009E73', label='ES Configuration')
-    ax3.set_xlabel('Number of Automaton States', fontsize=12)
-    ax3.set_ylabel('Computation Time (ms)', fontsize=12)
+    ax3.set_xlabel('Automaton states, $|S|$ [-]', fontsize=12)
+    ax3.set_ylabel('Computation time, $t$ [ms]', fontsize=12)
     ax3.grid(True, alpha=0.3)
 
     # Add value labels on points
@@ -180,8 +180,8 @@ if data_es_cs:
 
     ax4.plot(states_es_cs, times_es_cs, marker='D', markersize=8, 
              linewidth=2.5, color='#CC79A7', label='ES+CS Configuration')
-    ax4.set_xlabel('Number of Automaton States', fontsize=12)
-    ax4.set_ylabel('Computation Time (ms)', fontsize=12)
+    ax4.set_xlabel('Automaton states, $|S|$ [-]', fontsize=12)
+    ax4.set_ylabel('Computation time, $t$ [ms]', fontsize=12)
     ax4.grid(True, alpha=0.3)
 
     # Add value labels on points
@@ -202,7 +202,7 @@ if data_us and any(makespans_us):
 
     ax5.plot(states_us, makespans_us, marker='o', markersize=8, 
              linewidth=2.5, color='#0072B2', label='US Configuration')
-    ax5.set_xlabel('Number of Automaton States', fontsize=12)
+    ax5.set_xlabel('Automaton states, $|S|$ [-]', fontsize=12)
     ax5.set_ylabel('Makespan', fontsize=12)
     ax5.grid(True, alpha=0.3)
 
@@ -224,7 +224,7 @@ if data_cs and any(makespans_cs):
 
     ax6.plot(states_cs, makespans_cs, marker='s', markersize=8, 
              linewidth=2.5, color='#D55E00', label='CS Configuration')
-    ax6.set_xlabel('Number of Automaton States', fontsize=12)
+    ax6.set_xlabel('Automaton states, $|S|$ [-]', fontsize=12)
     ax6.set_ylabel('Makespan', fontsize=12)
     ax6.grid(True, alpha=0.3)
 
@@ -246,7 +246,7 @@ if data_es and any(makespans_es):
 
     ax7.plot(states_es, makespans_es, marker='^', markersize=8, 
              linewidth=2.5, color='#009E73', label='ES Configuration')
-    ax7.set_xlabel('Number of Automaton States', fontsize=12)
+    ax7.set_xlabel('Automaton states, $|S|$ [-]', fontsize=12)
     ax7.set_ylabel('Makespan', fontsize=12)
     ax7.grid(True, alpha=0.3)
 
@@ -268,7 +268,7 @@ if data_es_cs and any(makespans_es_cs):
 
     ax8.plot(states_es_cs, makespans_es_cs, marker='D', markersize=8, 
              linewidth=2.5, color='#CC79A7', label='ES+CS Configuration')
-    ax8.set_xlabel('Number of Automaton States', fontsize=12)
+    ax8.set_xlabel('Automaton states, $|S|$ [-]', fontsize=12)
     ax8.set_ylabel('Makespan', fontsize=12)
     ax8.grid(True, alpha=0.3)
 
@@ -300,8 +300,8 @@ if data_es_cs:
     ax5.plot(states_es_cs, times_es_cs, marker='D', markersize=8, 
              linewidth=2.5, color='#CC79A7', label='ES+CS (Mixed)')
 
-ax5.set_xlabel('Number of Automaton States', fontsize=12)
-ax5.set_ylabel('Computation Time (ms)', fontsize=12)
+ax5.set_xlabel('Automaton states, $|S|$ [-]', fontsize=12)
+ax5.set_ylabel('Computation time, $t$ [ms]', fontsize=12)
 ax5.legend(fontsize=11, loc='best')
 ax5.grid(True, alpha=0.3)
 
@@ -329,7 +329,7 @@ if data_es_cs and any(makespans_es_cs):
     ax9.plot(states_es_cs, makespans_es_cs, marker='D', markersize=8, 
              linewidth=2.5, color='#CC79A7', label='ES+CS (Mixed)')
 
-ax9.set_xlabel('Number of Automaton States', fontsize=12)
+ax9.set_xlabel('Automaton states, $|S|$ [-]', fontsize=12)
 ax9.set_ylabel('Makespan', fontsize=12)
 ax9.legend(fontsize=11, loc='best')
 ax9.grid(True, alpha=0.3)

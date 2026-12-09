@@ -3,18 +3,20 @@ digraph PlanningTree {
   node [shape=box, style=filled, fontname=Arial, fontsize=10];
   edge [fontname=Arial, fontsize=9];
 
-  node_0 [label="Node 0\nNBA: 6, TS: 1\nProgress: PRE\nMax Time: 26\nBatch: 0\nRobots: [0,1,0,0,0,1]", fillcolor="#FFE6E6"];
-  node_1 [label="Node 1\nNBA: 7, TS: 3\nProgress: PRE\nMax Time: 17\nBatch: 0\nRobots: [0,0,1,0,0,0]", fillcolor="#FFE6E6"];
-  node_2 [label="Node 2\nNBA: 3, TS: 4\nProgress: PRE\nMax Time: 13\nBatch: 0\nRobots: [1,0,0,0,0,1]", fillcolor="#FFE6E6"];
-  node_3 [label="Node 3\nNBA: 2, TS: 0\nProgress: PRE\nMax Time: 0\nBatch: 0\nRobots: [0,0,0,0,0,0]", fillcolor="#FFE6E6"];
-  node_4 [label="Node 4\nNBA: 8, TS: 2\nProgress: PRE\nMax Time: 17\nBatch: 0\nRobots: [0,0,0,1,0,1]", fillcolor="#FFE6E6"];
+  node_0 [label="Node 0\nNBA: 2, TS: 0\nProgress: PRE\nMax Time: 0\nBatch: 0\nRobots: [0,0,0,0,0,0]", fillcolor="#FFE6E6"];
+  node_1 [label="Node 1\nNBA: 3, TS: 4\nProgress: PRE\nMax Time: 13\nBatch: 0\nRobots: [1,0,0,0,0,1]", fillcolor="#FFE6E6"];
+  node_2 [label="Node 2\nNBA: 3, TS: 4\nProgress: PRE\nMax Time: 14\nBatch: 0\nRobots: [0,0,1,1,0,0]", fillcolor="#FFE6E6"];
+  node_3 [label="Node 3\nNBA: 7, TS: 3\nProgress: PRE\nMax Time: 17\nBatch: 0\nRobots: [0,0,1,0,0,0]", fillcolor="#FFE6E6"];
+  node_4 [label="Node 4\nNBA: 6, TS: 1\nProgress: PRE\nMax Time: 26\nBatch: 0\nRobots: [0,1,0,0,0,1]", fillcolor="#FFE6E6"];
   node_5 [label="Node 5\nNBA: 0, TS: 2\nProgress: TRA\nMax Time: 26\nBatch: 0\nRobots: [0,0,1,1,0,0]", fillcolor="#FF6B6B", penwidth=3, color=red];
-  node_6 [label="Node 6\nNBA: 0, TS: 1\nProgress: TRA\nMax Time: 26\nBatch: 0\nRobots: [0,1,0,0,0,1]", fillcolor="#FFFFCC"];
+  node_6 [label="Node 6\nNBA: 8, TS: 2\nProgress: PRE\nMax Time: 17\nBatch: 0\nRobots: [0,0,0,1,0,1]", fillcolor="#FFE6E6"];
+  node_7 [label="Node 7\nNBA: 0, TS: 1\nProgress: TRA\nMax Time: 26\nBatch: 0\nRobots: [0,1,0,0,0,1]", fillcolor="#FFFFCC"];
 
-  node_0 -> node_5 [label="cost=26"];
-  node_1 -> node_0 [label="cost=26"];
-  node_1 -> node_4 [label="cost=17"];
-  node_2 -> node_1 [label="cost=17"];
-  node_3 -> node_2 [label="cost=13"];
-  node_4 -> node_6 [label="cost=26"];
+  node_0 -> node_1 [label="cost=13"];
+  node_1 -> node_2 [label="cost=14"];
+  node_1 -> node_3 [label="cost=17"];
+  node_3 -> node_4 [label="cost=26"];
+  node_3 -> node_6 [label="cost=17"];
+  node_4 -> node_5 [label="cost=26"];
+  node_6 -> node_7 [label="cost=26"];
 }

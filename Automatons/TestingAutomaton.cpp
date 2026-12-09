@@ -27,6 +27,7 @@
 #include "LTLFormula/LTLFormula.h"
 #include "LTLFormula/BatchAtomicProposition.h"
 #include "../MCTB-PDT/include/TaskAllocationAlgorithms.h"
+#include "../MCTB-PDT/include/RandomSamplingAlgo/RandomSamplingTaskAllocation.h"
 #include <chrono>
 #include <sys/resource.h>
 
@@ -44,7 +45,13 @@ int main()
         
         // Open CSV file for results
         std::ofstream csvFile("output/product_automaton_scaling.csv");
-        csvFile << "num_robots,product_states,product_edges,accepting_states,state_ratio\n";
+        // nba_states and ts_states are recorded so the theoretical bound |Q| * |S|^n can be
+        // derived from the actual automaton rather than hard-coded in the plotting script.
+        csvFile << "num_robots,product_states,product_edges,accepting_states,state_ratio,"
+                   "product_time_ms,product_memory_MB,nba_states,ts_states,"
+                   "product_makespan,tree_makespan,tree_time_ms,"
+                   "sampler_budget_s,sampler_makespan_mean,sampler_makespan_best,"
+                   "sampler_iterations_mean,sampler_trials\n";
         
         // Constant setup
         GridWorld* grid = new GridWorld(210, 210);
@@ -200,12 +207,96 @@ int main()
             std::cout << numStates << " states, " << acceptingStates << " accepting ("
                     << std::fixed << std::setprecision(1) << stateRatio << "%)" << std::endl;
         
+            // The product has just solved this instance exactly, so run the two
+            // approximate planners on it as well. These four configurations are the only
+            // ones in the thesis where the optimal makespan is known, which makes them the
+            // only place C-IIRTS's optimality gap can be measured rather than bounded.
+            uint32_t productMakespan = std::get<1>(result);
+
+            // Every robot here carries exactly one capability, so a team smaller than the
+            // specification's capability demand cannot serve it at all. The exact search
+            // reports that as no accepting path and the two approximate planners throw, so
+            // there is no optimum to compare against and nothing to measure. The row is
+            // still written, with its makespans left blank, and the mismatch between the
+            // two feasibility verdicts is itself worth seeing if it ever appears
+            bool feasible = !path.empty();
+            const int samplerTrials = 6;
+            double treeMakespan = 0.0;
+            double treeTimeMs = 0.0;
+            double samplerBudget = 0.0;
+            double samplerMean = 0.0;
+            double samplerBest = 0.0;
+            double samplerIterMean = 0.0;
+            TaskAllocationAlgorithms* allocAlg = nullptr;
+
+            if (feasible) {
+                try {
+                    // mrs2 shares its Robot objects with mrs1, so a planner that leaves the
+                    // team at its plan's destinations would have the next planner start from
+                    // there and be charged nothing for work already done
+                    mrs2->resetRobotPositions();
+                    allocAlg = new TaskAllocationAlgorithms(buchi, env, mrs2);
+                    double memBeforeTree = getMemoryUsageMB();
+                    allocAlg->intensiveInterTaskRelationshipTreeSearch(buchi, env, mrs2);
+                    allocAlg->getMetrics().setTaskMemoryUsageMB(getMemoryUsageMB() - memBeforeTree);
+                    treeMakespan = allocAlg->getMetrics().getSolutionQuality().tree_makespan_seconds;
+                    treeTimeMs = allocAlg->getMetrics().total_computation_time_ms;
+
+                    // PRRAH on the budget study's own terms: a wall-clock budget of 100x the
+                    // time C-IIRTS took, the largest budget that study grants, with the same
+                    // floor and the same six trials. Fewer trials would report a single draw
+                    // from a stochastic planner as if it were the planner's answer
+                    samplerBudget = 100.0 * treeTimeMs / 1000.0;
+                    if (samplerBudget < 0.01) samplerBudget = 0.01;  // budget_common kMinSeconds
+                    double samplerSum = 0.0;
+                    double samplerIterSum = 0.0;
+                    for (int trial = 0; trial < samplerTrials; trial++) {
+                        // Must stay a double: an integral type selects the iteration-cap overload
+                        RandomSamplingTaskAllocation sampler(buchi, env, mrs2, samplerBudget);
+                        sampler.run();
+                        double span = static_cast<double>(sampler.getOptimalMakespan());
+                        samplerSum += span;
+                        samplerIterSum += static_cast<double>(sampler.getIterations());
+                        if (trial == 0 || span < samplerBest) samplerBest = span;
+                    }
+                    samplerMean = samplerSum / samplerTrials;
+                    samplerIterMean = samplerIterSum / samplerTrials;
+
+                    std::cout << "  makespan  product " << productMakespan
+                              << "   C-IIRTS " << treeMakespan
+                              << "   PRRAH " << samplerMean << " (best " << samplerBest << ")"
+                              << std::endl;
+                } catch (const std::exception& e) {
+                    // The exact search found an accepting run but a planner refused the
+                    // instance. That is a disagreement between two feasibility tests, not a
+                    // property of the configuration, so say so rather than swallow it
+                    std::cout << "  planner declined a solvable instance: " << e.what()
+                              << std::endl;
+                    feasible = false;
+                }
+            } else {
+                std::cout << "  no accepting run exists for " << numRobots
+                          << " robot(s); no optimum to compare against" << std::endl;
+            }
             // Write to CSV
             csvFile << numRobots << ","
-                    << numStates << "," 
-                    << numEdges << "," 
-                    << acceptingStates << "," 
-                    << stateRatio << "\n";
+                    << numStates << ","
+                    << numEdges << ","
+                    << acceptingStates << ","
+                    << stateRatio << ","
+                    << ((endTimeProduct - startTimeProduct) / 1e6) << ","  // ns -> ms
+                    << memUsedProduct << ","
+                    << buchi->getNumStates() << ","
+                    << ts->getNumStates() << ","
+                    << (feasible ? std::to_string(productMakespan) : "") << ","
+                    << (feasible ? std::to_string(treeMakespan) : "") << ","
+                    << (feasible ? std::to_string(treeTimeMs) : "") << ","
+                    << (feasible ? std::to_string(samplerBudget) : "") << ","
+                    << (feasible ? std::to_string(samplerMean) : "") << ","
+                    << (feasible ? std::to_string(samplerBest) : "") << ","
+                    << (feasible ? std::to_string(samplerIterMean) : "") << ","
+                    << (feasible ? std::to_string(samplerTrials) : "") << "\n";
+            csvFile.flush();   // a later iteration may exhaust memory; keep what we have
 
             if (!path.empty()) {
                 std::cout << "✓ Found path of length " << path.size() << ": ";
@@ -226,33 +317,26 @@ int main()
                         break;
                     }
                 }
-                if (numRobots == 4) {
+                if (numRobots == 4 && allocAlg != nullptr) {
+                    // The largest team gets the figures and the full summary. The planner
+                    // itself already ran above, for every team size
                     std::cout << "  Note: Testing with 4 robots." << std::endl;
-                    // Create TaskAllocationAlgorithms
-                    TaskAllocationAlgorithms* allocAlg = new TaskAllocationAlgorithms(buchi, env, mrs2);
-                    
-                    // Measure memory 
-                    double memBefore = getMemoryUsageMB();
-                    //build the planning decision tree
-                    allocAlg->intensiveInterTaskRelationshipTreeSearch(buchi, env, mrs2);
                     allocAlg->visualizeTree("planning_decision_tree");
                     allocAlg->visualizeOptimalPath("optimal_path");
-                    double memAfter = getMemoryUsageMB();
-                    double memUsed = memAfter - memBefore;
-                    allocAlg->getMetrics().setTaskMemoryUsageMB(memUsed);
 
                     //add the full product automaton metrics to the algorithm metrics
                     allocAlg->getMetrics().setFullProductAutomatonMetrics(
                         productAutomaton.getNumStates(),
                         productAutomaton.getNumEdges(),
-                        std::get<1>(result),
-                        (endTimeProduct - startTimeProduct) / 1e6,  // convert from nanoseconds to milliseconds
+                        productMakespan,
+                        (endTimeProduct - startTimeProduct) / 1e6,  // nanoseconds -> milliseconds
                         memUsedProduct
                     );
-                
+                    allocAlg->getMetrics().setRandomSamplingMetrics(
+                        static_cast<uint32_t>(samplerIterMean), samplerMean, samplerBudget, 0.0);
+
                     allocAlg->getMetrics().computeDerivedMetrics();
                     allocAlg->getMetrics().printSummary();
-                    delete allocAlg;                    
                 }
                 
                 if (visitsAccepting) {
@@ -263,6 +347,8 @@ int main()
             } else {
                 std::cout << "✗ No accepting path found" << std::endl;
             }
+
+            delete allocAlg;
         }
         
         csvFile.close();

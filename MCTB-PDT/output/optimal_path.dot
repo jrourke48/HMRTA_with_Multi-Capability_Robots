@@ -88,15 +88,33 @@ digraph ComprehensiveOptimalPath {
     opt_8 [shape=box, label="Step 8\nNBA: 0 | TS: 1\nCost: 41s | Total: 186s\n-----\nAllocated Robots:\n  R1: 29s\n  R3: 29s\n", fillcolor="#B3E5FC", penwidth=1.5];
     opt_9 [shape=box, label="Step 9\nNBA: 2 | TS: 4\nCost: 41s | Total: 204s\n-----\nAllocated Robots:\n  R4: 37s\n  R5: 37s\n", fillcolor="#FF6B6B", penwidth=3, color=darkred, fontweight=bold, fontsize=11];
 
-    opt_0 -> opt_1 [label="Δ=14s", penwidth=2, color=darkred];
-    opt_1 -> opt_2 [label="Δ=5s", penwidth=2, color=darkred];
-    opt_2 -> opt_3 [label="Δ=0s", penwidth=2, color=darkred];
-    opt_3 -> opt_4 [label="Δ=9s", penwidth=2, color=darkred];
-    opt_4 -> opt_5 [label="Δ=0s", penwidth=2, color=darkred];
-    opt_5 -> opt_6 [label="Δ=3s", penwidth=2, color=darkred];
-    opt_6 -> opt_7 [label="Δ=10s", penwidth=2, color=darkred];
-    opt_7 -> opt_8 [label="Δ=0s", penwidth=2, color=darkred];
-    opt_8 -> opt_9 [label="Δ=0s", penwidth=2, color=darkred];
+    path_summary -> opt_0 [style=invis, weight=1];
+    path_summary -> opt_1 [style=invis, weight=1];
+    path_summary -> opt_2 [style=invis, weight=1];
+    path_summary -> opt_3 [style=invis, weight=1];
+    path_summary -> opt_4 [style=invis, weight=1];
+    path_summary -> opt_5 [style=invis, weight=1];
+    { rank=same; opt_0; opt_1; opt_2; opt_3; opt_4; opt_5; }
+    opt_0 -> opt_1 [label="Δ=14s", penwidth=2, color=darkred, constraint=false];
+    opt_1 -> opt_2 [label="Δ=5s", penwidth=2, color=darkred, constraint=false];
+    opt_2 -> opt_3 [label="Δ=0s", penwidth=2, color=darkred, constraint=false];
+    opt_3 -> opt_4 [label="Δ=9s", penwidth=2, color=darkred, constraint=false];
+    opt_4 -> opt_5 [label="Δ=0s", penwidth=2, color=darkred, constraint=false];
+    opt_0 -> opt_6 [style=invis, weight=100];
+    opt_1 -> opt_7 [style=invis, weight=100];
+    opt_2 -> opt_8 [style=invis, weight=100];
+    opt_3 -> opt_9 [style=invis, weight=100];
+    opt_4 -> pad_1_4 [style=invis, weight=100];
+    opt_5 -> pad_1_5 [style=invis, weight=100];
+    opt_5 -> opt_6 [label="Δ=3s", penwidth=2, color=darkred, style=dashed, constraint=false];
+    pad_1_4 [style=invis, shape=point, width=0.01, height=0.01, label=""];
+    pad_1_5 [style=invis, shape=point, width=0.01, height=0.01, label=""];
+    { rank=same; opt_6; opt_7; opt_8; opt_9; pad_1_4; pad_1_5; }
+    opt_6 -> opt_7 [label="Δ=10s", penwidth=2, color=darkred, constraint=false];
+    opt_7 -> opt_8 [label="Δ=0s", penwidth=2, color=darkred, constraint=false];
+    opt_8 -> opt_9 [label="Δ=0s", penwidth=2, color=darkred, constraint=false];
+    opt_9 -> pad_1_4 [style=invis, constraint=false];
+    pad_1_4 -> pad_1_5 [style=invis, constraint=false];
   }
 
   // Connections between clusters

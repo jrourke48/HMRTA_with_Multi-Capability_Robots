@@ -145,8 +145,8 @@ for (automaton_id, robot_count) in sorted(config_data.keys()):
              marker=robot_markers[robot_count], markersize=8, 
              linewidth=2.5, label=label)
 
-ax1.set_xlabel('Average Capabilities per Robot', fontsize=12)
-ax1.set_ylabel('Computation Time (ms)', fontsize=12)
+ax1.set_xlabel('Capabilities per robot, $\\bar{c}$ [-]', fontsize=12)
+ax1.set_ylabel('Computation time, $t$ [ms]', fontsize=12)
 ax1.grid(True, alpha=0.3)
 ax1.legend(loc='best', fontsize=9)
 
@@ -186,8 +186,8 @@ for (automaton_id, robot_count) in sorted(config_data.keys()):
         if m > 0:
             ax2.text(cap, m, f'{m:.0f}s', ha='center', va='bottom', fontsize=7)
 
-ax2.set_xlabel('Average Capabilities per Robot', fontsize=12)
-ax2.set_ylabel('Makespan (seconds)', fontsize=12)
+ax2.set_xlabel('Capabilities per robot, $\\bar{c}$ [-]', fontsize=12)
+ax2.set_ylabel('Makespan, $T$ [s]', fontsize=12)
 ax2.grid(True, alpha=0.3)
 ax2.legend(loc='best', fontsize=9)
 
@@ -214,8 +214,8 @@ for automaton_id in range(1, max_automaton_id + 1):
                     linewidth=2.5, color=robot_colors[robot_count],
                     label=f'{robot_count} Robots')
     
-    ax.set_xlabel('Average Capabilities per Robot', fontsize=12)
-    ax.set_ylabel('Computation Time (ms)', fontsize=12)
+    ax.set_xlabel('Capabilities per robot, $\\bar{c}$ [-]', fontsize=12)
+    ax.set_ylabel('Computation time, $t$ [ms]', fontsize=12)
     ax.grid(True, alpha=0.3)
     ax.legend(loc='best', fontsize=10)
     
@@ -253,8 +253,8 @@ for automaton_id in range(1, max_automaton_id + 1):
                         marker=robot_markers[robot_count], linewidth=2, color=robot_colors[robot_count],
                         linestyle=':', label=f'{robot_count} Robots (Sampler)')
     
-    ax.set_xlabel('Average Capabilities per Robot', fontsize=12)
-    ax.set_ylabel('Makespan (seconds)', fontsize=12)
+    ax.set_xlabel('Capabilities per robot, $\\bar{c}$ [-]', fontsize=12)
+    ax.set_ylabel('Makespan, $T$ [s]', fontsize=12)
     ax.grid(True, alpha=0.3)
     ax.legend(loc='best', fontsize=9)
     

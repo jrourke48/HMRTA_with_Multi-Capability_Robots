@@ -62,7 +62,11 @@ plt.rcParams.update({
     "grid.linewidth": 0.5,
     "axes.spines.top": False,
     "axes.spines.right": False,
-    "legend.frameon": False,
+    "legend.frameon": True,
+    "legend.edgecolor": "#000000",
+    "legend.facecolor": "#ffffff",
+    "legend.framealpha": 1.0,
+    "legend.fancybox": False,
 })
 
 
@@ -144,9 +148,9 @@ def plot_specification(rows):
     Separating under-provisioned fleets from provisioned ones makes the interaction visible -
     complexity costs makespan only while there is too little capability to absorb it.
     """
-    measures = [("num_atomic_propositions", "Atomic propositions"),
-                ("independent_required_capabilities", "Required capabilities (distinct)"),
-                ("total_required_capabilities", "Required capabilities (total)"),
+    measures = [("num_atomic_propositions", "Atomic propositions, $|AP|$ [-]"),
+                ("independent_required_capabilities", "Distinct required capability, $C_{req}^{d}$ [-]"),
+                ("total_required_capabilities", "Required capability, $C_{req}$ [-]"),
                 ("num_automaton_states", "Büchi states")]
     regimes = [("starved", lambda r: r["supply_demand"] < 1.0, "#8c2d04", "o",
                 "Fleet under-provisioned ($<1\\times$)"),

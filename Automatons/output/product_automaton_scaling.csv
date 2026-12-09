@@ -1,5 +1,5 @@
-num_robots,product_states,product_edges,accepting_states,state_ratio
-1,17,14,2,11.7647
-2,87,421,12,13.7931
-3,467,11144,92,19.7002
-4,2547,483440,672,26.384
+num_robots,product_states,product_edges,accepting_states,state_ratio,product_time_ms,product_memory_MB,nba_states,ts_states,product_makespan,tree_makespan,tree_time_ms,sampler_budget_s,sampler_makespan_mean,sampler_makespan_best,sampler_iterations_mean,sampler_trials
+1,17,55,2,11.7647,4.97152,0.3125,4,6,,,,,,,,
+2,87,1176,12,13.7931,58.8303,0.9375,4,6,,,,,,,,
+3,467,23671,92,19.7002,2182.77,28.8984,4,6,694,695.000000,1.442000,0.144200,695.000000,695.000000,837.666667,6
+4,2547,689503,672,26.384,159957,954.566,4,6,345,308.000000,0.461000,0.046100,274.000000,274.000000,352.333333,6

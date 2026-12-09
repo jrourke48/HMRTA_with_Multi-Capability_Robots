@@ -54,18 +54,18 @@ digraph ComprehensiveOptimalPath {
     fillcolor="#F8F0F0";
     color=black;
 
-    ltl_info [shape=box, label="LTL Formula Details:\nAutomaton States: 36\nAccepting States: 1\n", fillcolor="#F8E8E8"];
+    ltl_info [shape=box, label="LTL Formula Details:\nAutomaton States: 36\nAccepting States: 1\n\n--- LTL FORMULA ---\nFp2 & Fp10 & (!p10 U p0) & (!p11 U p3) & Fp11 & Fp4", fillcolor="#F8E8E8"];
 
     ltl_tasks [shape=plaintext, label=<
       <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0">
-        <TR><TD COLSPAN="3"><B>Task Requirements (LTL APs)</B></TD></TR>
-        <TR><TD><B>AP ID</B></TD><TD><B>Batch Value</B></TD><TD><B>Required Capabilities</B></TD></TR>
-        <TR><TD>AP0</TD><TD>0 (Unrelated)</TD><TD>Movement_Ground</TD></TR>
-        <TR><TD>AP10</TD><TD>0 (Unrelated)</TD><TD>Movement_Ground, Sensor_GPS</TD></TR>
-        <TR><TD>AP2</TD><TD>0 (Unrelated)</TD><TD>Sensor_Camera, Sensor_GPS</TD></TR>
-        <TR><TD>AP3</TD><TD>0 (Unrelated)</TD><TD>Movement_Ground, Sensor_Camera, Sensor_GPS</TD></TR>
-        <TR><TD>AP11</TD><TD>0 (Unrelated)</TD><TD>Movement_Ground, Sensor_Camera, Sensor_GPS</TD></TR>
-        <TR><TD>AP4</TD><TD>0 (Unrelated)</TD><TD>Movement_Ground, Sensor_Camera, Sensor_GPS</TD></TR>
+        <TR><TD COLSPAN="5"><B>Task Requirements (LTL APs)</B></TD></TR>
+        <TR><TD><B>AP ID</B></TD><TD><B>TS Region</B></TD><TD><B>Batch Value</B></TD><TD><B>Type</B></TD><TD><B>Required Capabilities</B></TD></TR>
+        <TR><TD>AP0</TD><TD>TS0</TD><TD>0</TD><TD>Unrelated</TD><TD>Movement_Ground</TD></TR>
+        <TR><TD>AP10</TD><TD>TS1</TD><TD>0</TD><TD>Unrelated</TD><TD>Movement_Ground, Sensor_GPS</TD></TR>
+        <TR><TD>AP2</TD><TD>TS2</TD><TD>0</TD><TD>Unrelated</TD><TD>Sensor_Camera, Sensor_GPS</TD></TR>
+        <TR><TD>AP3</TD><TD>TS3</TD><TD>0</TD><TD>Unrelated</TD><TD>Movement_Ground, Sensor_Camera, Sensor_GPS</TD></TR>
+        <TR><TD>AP11</TD><TD>TS1</TD><TD>0</TD><TD>Unrelated</TD><TD>Movement_Ground, Sensor_Camera, Sensor_GPS</TD></TR>
+        <TR><TD>AP4</TD><TD>TS4</TD><TD>0</TD><TD>Unrelated</TD><TD>Movement_Ground, Sensor_Camera, Sensor_GPS</TD></TR>
       </TABLE>
     >];
   }
@@ -77,22 +77,46 @@ digraph ComprehensiveOptimalPath {
     color=darkred;
     penwidth=2;
 
-    path_summary [shape=note, label="Optimal Path Summary\nTotal Steps: 7\nFinal Cost: 20\nTotal Execution Time: 92s\n", fillcolor="#FFFFCC", penwidth=2];
+    path_summary [shape=note, label="Optimal Path Summary\nTotal Steps: 7\nFinal Cost: 25\nTotal Execution Time: 126s\n", fillcolor="#FFFFCC", penwidth=2];
 
     opt_0 [shape=box, label="Step 0\nNBA: 4 | TS: 0\nCost: 0s | Total: 0s\n-----\nAllocated Robots:\n", fillcolor="#B3E5FC", penwidth=1.5];
-    opt_1 [shape=box, label="Step 1\nNBA: 3 | TS: 2\nCost: 1s | Total: 2s\n-----\nAllocated Robots:\n  R4: 1s\n  R6: 1s\n", fillcolor="#B3E5FC", penwidth=1.5];
-    opt_2 [shape=box, label="Step 2\nNBA: 8 | TS: 0\nCost: 10s | Total: 12s\n-----\nAllocated Robots:\n  R5: 10s\n", fillcolor="#B3E5FC", penwidth=1.5];
-    opt_3 [shape=box, label="Step 3\nNBA: 22 | TS: 4\nCost: 10s | Total: 24s\n-----\nAllocated Robots:\n  R2: 1s\n  R4: 6s\n  R6: 7s\n", fillcolor="#B3E5FC", penwidth=1.5];
-    opt_4 [shape=box, label="Step 4\nNBA: 26 | TS: 3\nCost: 13s | Total: 44s\n-----\nAllocated Robots:\n  R1: 13s\n  R2: 7s\n  R3: 1s\n", fillcolor="#B3E5FC", penwidth=1.5];
-    opt_5 [shape=box, label="Step 5\nNBA: 6 | TS: 1\nCost: 19s | Total: 82s\n-----\nAllocated Robots:\n  R2: 19s\n  R3: 14s\n  R4: 19s\n", fillcolor="#B3E5FC", penwidth=1.5];
-    opt_6 [shape=box, label="Step 6\nNBA: 0 | TS: 1\nCost: 20s | Total: 92s\n-----\nAllocated Robots:\n  R4: 20s\n  R5: 19s\n", fillcolor="#FF6B6B", penwidth=3, color=darkred, fontweight=bold, fontsize=11];
+    opt_1 [shape=box, label="Step 1\nNBA: 3 | TS: 2\nCost: 8s | Total: 16s\n-----\nAllocated Robots:\n  R1: 8s\n  R6: 8s\n", fillcolor="#B3E5FC", penwidth=1.5];
+    opt_2 [shape=box, label="Step 2\nNBA: 8 | TS: 0\nCost: 8s | Total: 17s\n-----\nAllocated Robots:\n  R2: 1s\n", fillcolor="#B3E5FC", penwidth=1.5];
+    opt_3 [shape=box, label="Step 3\nNBA: 2 | TS: 1\nCost: 10s | Total: 36s\n-----\nAllocated Robots:\n  R2: 10s\n  R4: 10s\n", fillcolor="#B3E5FC", penwidth=1.5];
+    opt_4 [shape=box, label="Step 4\nNBA: 10 | TS: 3\nCost: 17s | Total: 79s\n-----\nAllocated Robots:\n  R1: 17s\n  R3: 17s\n  R5: 17s\n", fillcolor="#B3E5FC", penwidth=1.5];
+    opt_5 [shape=box, label="Step 5\nNBA: 1 | TS: 1\nCost: 17s | Total: 102s\n-----\nAllocated Robots:\n  R2: 17s\n  R4: 17s\n  R6: 17s\n", fillcolor="#B3E5FC", penwidth=1.5];
+    opt_6 [shape=box, label="Step 6\nNBA: 0 | TS: 4\nCost: 25s | Total: 126s\n-----\nAllocated Robots:\n  R1: 25s\n  R3: 25s\n  R5: 25s\n", fillcolor="#FF6B6B", penwidth=3, color=darkred, fontweight=bold, fontsize=11];
 
-    opt_0 -> opt_1 [label="Δ=1s", penwidth=2, color=darkred];
-    opt_1 -> opt_2 [label="Δ=9s", penwidth=2, color=darkred];
-    opt_2 -> opt_3 [label="Δ=0s", penwidth=2, color=darkred];
-    opt_3 -> opt_4 [label="Δ=3s", penwidth=2, color=darkred];
-    opt_4 -> opt_5 [label="Δ=6s", penwidth=2, color=darkred];
-    opt_5 -> opt_6 [label="Δ=1s", penwidth=2, color=darkred];
+    path_summary -> opt_0 [style=invis, weight=1];
+    path_summary -> opt_1 [style=invis, weight=1];
+    path_summary -> opt_2 [style=invis, weight=1];
+    path_summary -> opt_3 [style=invis, weight=1];
+    path_summary -> opt_4 [style=invis, weight=1];
+    path_summary -> opt_5 [style=invis, weight=1];
+    { rank=same; opt_0; opt_1; opt_2; opt_3; opt_4; opt_5; }
+    opt_0 -> opt_1 [label="Δ=8s", penwidth=2, color=darkred, constraint=false];
+    opt_1 -> opt_2 [label="Δ=0s", penwidth=2, color=darkred, constraint=false];
+    opt_2 -> opt_3 [label="Δ=2s", penwidth=2, color=darkred, constraint=false];
+    opt_3 -> opt_4 [label="Δ=7s", penwidth=2, color=darkred, constraint=false];
+    opt_4 -> opt_5 [label="Δ=0s", penwidth=2, color=darkred, constraint=false];
+    opt_0 -> opt_6 [style=invis, weight=100];
+    opt_1 -> pad_1_1 [style=invis, weight=100];
+    opt_2 -> pad_1_2 [style=invis, weight=100];
+    opt_3 -> pad_1_3 [style=invis, weight=100];
+    opt_4 -> pad_1_4 [style=invis, weight=100];
+    opt_5 -> pad_1_5 [style=invis, weight=100];
+    opt_5 -> opt_6 [label="Δ=8s", penwidth=2, color=darkred, style=dashed, constraint=false];
+    pad_1_1 [style=invis, shape=point, width=0.01, height=0.01, label=""];
+    pad_1_2 [style=invis, shape=point, width=0.01, height=0.01, label=""];
+    pad_1_3 [style=invis, shape=point, width=0.01, height=0.01, label=""];
+    pad_1_4 [style=invis, shape=point, width=0.01, height=0.01, label=""];
+    pad_1_5 [style=invis, shape=point, width=0.01, height=0.01, label=""];
+    { rank=same; opt_6; pad_1_1; pad_1_2; pad_1_3; pad_1_4; pad_1_5; }
+    opt_6 -> pad_1_1 [style=invis, constraint=false];
+    pad_1_1 -> pad_1_2 [style=invis, constraint=false];
+    pad_1_2 -> pad_1_3 [style=invis, constraint=false];
+    pad_1_3 -> pad_1_4 [style=invis, constraint=false];
+    pad_1_4 -> pad_1_5 [style=invis, constraint=false];
   }
 
   // Connections between clusters
