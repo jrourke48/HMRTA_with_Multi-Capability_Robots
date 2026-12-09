@@ -132,7 +132,7 @@ TASK_ALLOC_OBJS = $(TASK_ALLOC_SRCS:.cpp=.o)
 ALL_OBJS = $(TEST_OBJ) $(TREE_TEST_OBJ) $(TASK_ALLOC_OBJ) $(PLANNING_TREE_TEST_OBJ) $(OPTIMAL_PATH_OBJ) $(DSTAR_OBJ) $(VIS_OBJ) $(INTERTASK_OBJ) $(MULTICAP_OBJ) $(AUTOMATON_STATES_OBJ) $(AUTOMATON_STATES_BATCH_OBJ) $(NUMBER_ROBOTS_OBJ) $(TS_REGIONS_OBJ) $(AVG_CAPS_OBJ) $(ROBOT_HOMOGENEITY_OBJ) $(SAMPLING_TASK_ALLOC_OBJ) $(SAMPLING_TASK_ALLOC_IMPL_OBJS) $(BUDGET_COMMON_OBJS) $(BS_AUTOMATON_STATES_OBJS) $(BS_NUMBER_ROBOTS_OBJS) $(BS_TS_REGIONS_OBJS) $(BS_AVG_CAPS_OBJS) $(BS_ROBOT_HOMOGENEITY_OBJS) $(REPLAY_COMMON_OBJS) $(RP_AUTOMATON_STATES_OBJS) $(RP_NUMBER_ROBOTS_OBJS) $(RP_TS_REGIONS_OBJS) $(RP_AVG_CAPS_OBJS) $(RP_ROBOT_HOMOGENEITY_OBJS) $(GRIDVIS_OBJ) $(COMMON_OBJS) $(TASK_ALLOC_OBJS)
 
 # Targets
-.PHONY: all clean run rebuild help test compare test-tree test-task test-planning-tree test-optimal-path test-dstar test-intertask test-multicap test-automaton-states test-automaton-states-batch test-number-robots test-ts-regions test-average-capabilities test-robot-homogeneity test-sampling-task-alloc test-all tree-only task-only planning-tree-only optimal-path-only dstar-only intertask-only multicap-only automaton-states-only automaton-states-batch-only number-robots-only ts-regions-only average-capabilities-only robot-homogeneity-only sampling-task-alloc-only vis vis-only budget-automaton-states budget-number-robots budget-ts-regions budget-average-capabilities budget-robot-homogeneity budget-study replay-automaton-states replay-number-robots replay-ts-regions replay-average-capabilities replay-robot-homogeneity showcase
+.PHONY: all clean run rebuild help test compare test-tree test-task test-planning-tree test-optimal-path test-dstar test-intertask test-multicap test-automaton-states test-automaton-states-batch test-number-robots test-ts-regions test-average-capabilities test-robot-homogeneity test-sampling-task-alloc test-all tree-only task-only planning-tree-only optimal-path-only dstar-only intertask-only multicap-only automaton-states-only automaton-states-batch-only number-robots-only ts-regions-only average-capabilities-only robot-homogeneity-only sampling-task-alloc-only vis vis-only budget-automaton-states budget-number-robots budget-ts-regions budget-average-capabilities budget-robot-homogeneity budget-study replay-automaton-states replay-number-robots replay-ts-regions replay-average-capabilities replay-robot-homogeneity showcase export-plans recompute-product
 
 all: $(OUT_BIN) $(TREE_BIN) $(TASK_ALLOC_BIN) $(PLANNING_TREE_BIN) $(OPTIMAL_PATH_BIN) $(DSTAR_BIN) $(INTERTASK_BIN) $(MULTICAP_BIN) $(AUTOMATON_STATES_BIN) $(AUTOMATON_STATES_BATCH_BIN) $(NUMBER_ROBOTS_BIN) $(TS_REGIONS_BIN) $(AVG_CAPS_BIN) $(ROBOT_HOMOGENEITY_BIN) $(SAMPLING_TASK_ALLOC_BIN) $(VIS_BIN) $(BS_AUTOMATON_STATES_BIN) $(BS_NUMBER_ROBOTS_BIN) $(BS_TS_REGIONS_BIN) $(BS_AVG_CAPS_BIN) $(BS_ROBOT_HOMOGENEITY_BIN) $(RP_AUTOMATON_STATES_BIN) $(RP_NUMBER_ROBOTS_BIN) $(RP_TS_REGIONS_BIN) $(RP_AVG_CAPS_BIN) $(RP_ROBOT_HOMOGENEITY_BIN)
 
@@ -490,6 +490,32 @@ replay-robot-homogeneity: $(RP_ROBOT_HOMOGENEITY_BIN)
 
 showcase: replay-automaton-states replay-number-robots replay-ts-regions replay-average-capabilities replay-robot-homogeneity
 	@cd budget_study && python3 plot_win_regimes.py && python3 build_showcase.py
+
+# ---------------------------------------------------------------------------
+# One-off tools behind thesis tables. Both rebuild configurations from
+# budget_study/configs_automaton_states.cpp, the same builders the sweep used.
+#   export-plans       writes organizedtests/comparison/appendix_c_plans.csv (the plan for each task specification)
+#   recompute-product  prints the corrected product makespans for product_archive.csv
+# ---------------------------------------------------------------------------
+
+EXPORT_PLANS_BIN = $(OUT_DIR)/ExportPlans
+EXPORT_PLANS_OBJS = budget_study/export_plans.o budget_study/configs_automaton_states.o
+RECOMPUTE_PRODUCT_BIN = $(OUT_DIR)/RecomputeProduct
+RECOMPUTE_PRODUCT_OBJS = budget_study/recompute_product.o budget_study/configs_automaton_states.o
+
+$(EXPORT_PLANS_BIN): $(EXPORT_PLANS_OBJS) $(COMMON_OBJS) $(TASK_ALLOC_OBJS)
+	@mkdir -p $(OUT_DIR)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $^ -o $@ $(LIBS)
+
+export-plans: $(EXPORT_PLANS_BIN)
+	@$(EXPORT_PLANS_BIN)
+
+$(RECOMPUTE_PRODUCT_BIN): $(RECOMPUTE_PRODUCT_OBJS) $(COMMON_OBJS) $(TASK_ALLOC_OBJS)
+	@mkdir -p $(OUT_DIR)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $^ -o $@ $(LIBS)
+
+recompute-product: $(RECOMPUTE_PRODUCT_BIN)
+	@$(RECOMPUTE_PRODUCT_BIN)
 
 clean:
 	@echo "Cleaning build artifacts..."

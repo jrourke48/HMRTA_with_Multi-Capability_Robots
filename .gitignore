@@ -11,6 +11,8 @@
 # file extension, so the patterns above miss them: keep the folder, not its contents.
 MCTB-PDT/Testing/*
 !MCTB-PDT/Testing/.gitkeep
+# A stray Linux binary once built next to its source
+MCTB-PDT/src/MultiRobotSystem/TestMultiRobotSystem
 
 # ---- Python -----------------------------------------------------------------
 __pycache__/
