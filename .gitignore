@@ -54,6 +54,9 @@ data/
 # These rules must come after the patterns above; Git cannot re-include a file
 # whose parent directory is still excluded, so each directory is re-included first.
 
+# Figures used by the READMEs
+!docs/images/*.png
+
 # Raw results of every parameter sweep (hours of compute to regenerate)
 !MCTB-PDT/organizedtests/*/data/
 !MCTB-PDT/organizedtests/*/data/*.csv

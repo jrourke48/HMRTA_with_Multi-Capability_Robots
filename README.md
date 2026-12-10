@@ -19,6 +19,26 @@ whole team. It is compared against two baselines implemented here:
 - an exact-construction **product automaton** (PPA)
 - an anytime **pseudo-random sampler** (PRRAH)
 
+## How it works
+
+![The C-IIRTS pipeline: an LTL formula becomes a Büchi automaton; together with the environment and the robot team it drives the decision tree, whose cheapest completed branch is the output plan](docs/images/c-iirts-pipeline.jpg)
+
+1. Spot translates the LTL formula into a **Büchi automaton**.
+2. The **environment** splits the workspace into task regions laid over a grid.
+3. The **multi-robot system** lists each robot and its capabilities.
+4. **C-IIRTS** grows a decision tree over the automaton's transitions. Each node assigns a
+   coalition to one task and records every robot's clock. Node colours show the mission stage:
+   prefix (pink), searching for the cycle (yellow), cycle closed (blue), complete (green). The
+   red leaf is the cheapest completed run.
+5. Tracing that leaf back to the root gives the **output plan**: which robots serve which region,
+   in what order, and when.
+
+![Four frames of a C-IIRTS plan executed in the raylib grid-world simulation: (a) all six robots start in TS0, (b) they funnel through the corridor doors, (c) the allocated groups converge on TS3 and TS4, (d) the final configuration after the 10-step plan](docs/images/visual-simulation.png)
+
+The visual simulation (`make vis`, thesis §4.6) executes a plan on the grid. Each robot follows
+a D* Lite path to its assigned region, and coalitions wait for their last member before moving
+on.
+
 ## Results at a glance
 
 Numbers are from the committed data, which the code here regenerates; thesis section in brackets.
@@ -47,6 +67,7 @@ Numbers are from the committed data, which the code here regenerates; thesis sec
 ├── CONTINUING.md             start here if you are picking the project up: gotchas, known defects, future work
 ├── docs/
 │   ├── thesis.pdf            the thesis
+│   ├── images/               figures used in this README
 │   └── development_log.md    the author's working notes during development
 ├── MCTB-PDT/                 the main work: C-IIRTS, PRRAH, tests, experiments          → MCTB-PDT/README.md
 │   ├── src/, include/        the planning library                                       → src/README.md
