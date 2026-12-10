@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software or its data, please cite the thesis it was written for."
+title: "Capability-Based Heterogeneous Multi-Robot Task Allocation"
+type: software
+authors:
+  - family-names: "Rourke"
+    given-names: "John Francis"
+    name-suffix: "V"
+    affiliation: "California Polytechnic State University, San Luis Obispo"
+repository-code: "https://github.com/jrourke48/HMRTA_TS_GENERATION"
+license: MIT
+date-released: "2026-12-08"
+keywords:
+  - multi-robot task allocation
+  - heterogeneous robots
+  - linear temporal logic
+  - Büchi automata
+  - coalition formation
+preferred-citation:
+  type: thesis
+  thesis-type: "Master's thesis"
+  title: "Capability-Based Heterogeneous Multi-Robot Task Allocation"
+  authors:
+    - family-names: "Rourke"
+      given-names: "John Francis"
+      name-suffix: "V"
+  institution:
+    name: "California Polytechnic State University, San Luis Obispo"
+    city: "San Luis Obispo"
+    region: "CA"
+    country: "US"
+  year: 2026

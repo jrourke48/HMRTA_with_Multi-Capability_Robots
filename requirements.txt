@@ -1,0 +1,6 @@
+# Python packages for the analysis and plotting scripts in MCTB-PDT/ and Automatons/.
+# The versions are the ones the thesis figures were made with (Ubuntu 24.04, Python 3.12).
+# Install inside WSL/Linux:  pip install -r requirements.txt
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.6

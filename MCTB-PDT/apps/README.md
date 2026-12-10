@@ -1,515 +1,81 @@
-# Testing Module
+# apps/: unit tests, integration tests and demos
 
-## Overview
+## Purpose
 
-The Testing module provides comprehensive test coverage for the multi-robot task allocation system. Tests validate task allocation algorithms, automata handling, tree construction, and integration between components.
+Small standalone programs that check each class and algorithm on hand-built examples, plus the
+raylib visualisation used for thesis §4.6. They are development tools, not experiments. The
+experiments that produced the thesis numbers are in [`organizedtests/`](../organizedtests/README.md)
+and [`budget_study/`](../budget_study/README.md).
 
-### Key Responsibilities
+Every app is built by the [`MCTB-PDT/Makefile`](../Makefile) into `MCTB-PDT/Testing/` and run
+from `MCTB-PDT/`.
 
-1. **Algorithm Validation** - Verify correctness of task allocation
-2. **Automata Testing** - Test finite and infinite Büchi automata
-3. **Integration Testing** - Validate component interactions
-4. **Performance Testing** - Measure scalability and efficiency
-5. **Regression Testing** - Catch bugs in modifications
+## The apps
 
-## Test Files
+| Source | `make` target | Binary in `Testing/` | What it checks | Notes |
+|---|---|---|---|---|
+| `TestIntegration.cpp` | `run` | `TestIntegration` | Formula → Büchi automaton via Spot, environment region mapping, components wired together | Smoke test. Prints ✓ per step. |
+| `TestTaskAllocationAlgorithms.cpp` | **`test-tree`** | `TestTaskAllocation` | C-IIRTS unit tests: accessors, the US/CS/ES searches, greedy allocation, pruning, the full search | 73 `assert`s; aborts on the first failure |
+| `TreeBuildingTests.cpp` | **`test-task`** | `TreeBuildingTests` | One small tree built end to end from batch APs | Prints the tree |
+| `TestPlanningTreeComprehensive.cpp` | `test-planning-tree` | `TestPlanningTreeComprehensive` | `PlanningDecisionTree` / `Tree_Node`: insertion, frontier, paths, ID reassignment | 52 `assert`s |
+| `Optimal_Path_Test.cpp` | `test-optimal-path` | `OptimalPathTest` | Optimal plan extraction on finite and infinite specifications; writes tree and plan drawings to `output/` | **Reads stdin:** `1` finite, `2` infinite, `3` both |
+| `Inter_task_constraint_tests.cpp` | `test-intertask` | `InterTaskConstraintTests` | Compatible (`+b`/`+b`), exclusive (`+b`/`−b`) and unrelated tasks | **Opens a raylib window** per case |
+| `Multi_Capability_Robot_Test.cpp` | `test-multicap` | `MultiCapabilityRobotTest` | Tasks needing several capabilities, coalition formation | **Reads stdin:** `1` finite, `2` infinite, `3` both |
+| `Test_DStarGridWorld.cpp` | `test-dstar` | `Test_DStarGridWorld` | D* Lite: paths, obstacles, replanning, edge cases | Prints PASS/FAIL |
+| `TestingSamplingTaskAllocation.cpp` | `test-sampling-task-alloc` | `TestSamplingTaskAllocation` | PRRAH: 9 tests, from construction to the time limit, then a demo plan | Seeds `srand(12345)`; prints `N passed, M failed`; exits 1 on failure |
+| `VisualizationApp.cpp` | `vis` (`vis-only` just builds) | `Visualization` | Plans the warehouse specification of thesis Example 1 (batches 0, +1, −1, 0) and animates the robots' D* paths | **raylib window**; the visual simulation of thesis §4.6 |
+| `TestMultiRobotSystem.cpp` | none | – | `Robot` / `MultiRobotSystem` unit tests (16 `assert`s) | Orphan: no make target |
+| `TestPlanningTree.cpp` | none | – | An earlier, smaller version of the planning-tree tests (29 `assert`s) | Orphan: superseded by `TestPlanningTreeComprehensive.cpp` |
 
-### Optimal_Path_Test.cpp
+**The names `test-tree` and `test-task` are swapped.** `make test-tree` runs the task-allocation
+tests and `make test-task` runs the tree-building test. The echo messages in the Makefile match
+what actually runs. The names were left alone so existing notes and scripts keep working.
 
-**Purpose**: Main test suite for task allocation with different automata types
-
-**Status**: Infinite automata test 1 enabled; tests 2-4 commented
-
-#### Test Categories
-
-**Finite Automata Tests** (One-time missions):
-```cpp
-// F("p0") & F("p1") - Visit two locations
-// F("p0") & F("p1") & F("p2") & F("p3") - Visit four locations
-```
-
-**Infinite Automata Tests** (Cyclic missions):
-```cpp
-// Infinite Test 1: G(F("p0")) - Patrol one location forever
-// Infinite Test 2: G(F("p0") & F("p1")) - Patrol two locations forever
-// Infinite Test 3: G(F("p0") & F("p1") & F("p2")) - Patrol three locations
-// Infinite Test 4: Complex nesting with conditionals
-```
-
-#### Running Tests
+## Running them
 
 ```bash
-# Compile the test suite
-make test-optimal-path
-
-# Run all tests
-./output/OptimalPathTest
-
-# Run with debug output (requires recompilation with debug flags)
-./output/OptimalPathTest 2>&1 | tee test_output.log
+cd MCTB-PDT
+make all                         # builds every app, sweep, budget and replay binary
+make test-planning-tree          # build-if-needed, then run one app
+echo 3 | make test-optimal-path  # apps that ask a question can be fed on stdin
 ```
 
-#### Test Output Interpretation
-
-**Success Indicators**:
-- No segmentation faults
-- Tree construction completes
-- Solution path found and validated
-- Acceptance sets properly managed
-
-**Diagnostic Output**:
-```
-=== Test: Infinite Automaton - Simple Patrol ===
-Initial Automaton State: 0
-Initial TS State: 0
-Number of edges: 4
-Processing edges...
-  Edge 0: "p0" -> AP IDs: {0}, Acceptance: {}
-  Edge 1: "p1" -> AP IDs: {1}, Acceptance: {}
-  ...
-Tree expansion completed
-Nodes in frontier: 2
-Final path length: 8
-Test PASSED
-```
-
----
-
-### TestTaskAllocationAlgorithms.cpp
-
-**Purpose**: Unit tests for individual algorithm functions
-
-**Tests**:
-- `collectAPsFromEdgesByIndexWithAcceptance()` - Edge extraction
-- `unrelatedTaskSearch()` - Main search algorithm
-- `pruneSubtree()` - Pruning logic validation
-
-#### Running Tests
+`make test-all` (alias `make test`) runs seven of the apps (`test-tree` through `test-multicap`
+in the table) **and then all six parameter sweeps**. The sweeps take hours and overwrite the
+thesis data in `organizedtests/<sweep>/data/`. It also pauses for input at `test-optimal-path`
+and `test-multicap`, and opens windows at `test-intertask`. To run only the fast, non-interactive
+checks:
 
 ```bash
-make TestTaskAllocation
-./output/TestTaskAllocation
+make test-tree test-task test-planning-tree test-dstar test-sampling-task-alloc run
 ```
 
----
+**What "pass" looks like.** There is no common test framework.
 
-### TestPlanningTree.cpp
+- The `assert`-based apps abort with the failing line.
+- The others print ✓ / ✗ (or PASS / FAIL) per check and exit non-zero on failure.
 
-**Purpose**: Decision tree structure and operations testing
+Read the output; a clean exit is not proof everything was checked.
 
-**Tests**:
-- Tree insertion and deletion
-- Node traversal
-- Path extraction
-- Frontier management
-- Memory cleanup
+## Requirements
 
-#### Sample Test Structure
+- Spot (all apps), Graphviz `dot` (apps that write `.png` drawings) and an `output/` directory in
+  `MCTB-PDT/` for those drawings.
+- raylib and a display (WSLg on Windows 11) for `vis` and `test-intertask`. `OptimalPathTest`
+  and `MultiCapabilityRobotTest` also **link** raylib through `gridvis.cpp`, so `make all` fails
+  without it, even though they never open a window.
 
-```cpp
-void testTreeConstruction() {
-    PlanningDecisionTree* tree = new PlanningDecisionTree();
-    
-    // Add nodes
-    Tree_Node* root = new Tree_Node(0, 0, 0.0);
-    tree->insertNode(root);
-    
-    Tree_Node* child1 = new Tree_Node(1, 1, 5.0);
-    tree->insertNode(child1);
-    
-    // Verify
-    assert(tree->getNodeCount() == 2);
-    assert(tree->getFrontierSize() >= 1);
-    
-    // Cleanup
-    delete tree;
-}
-```
+## Adding a test app
 
----
+1. Put `apps/MyTest.cpp` here. Include headers as `../include/...`, as the other apps do.
+2. In the Makefile, add `MYTEST_BIN = $(OUT_DIR)/MyTest` and `MYTEST_SRC = apps/MyTest.cpp`, an
+   object rule linking `$(COMMON_OBJS) $(TASK_ALLOC_OBJS)` (add `$(GRIDVIS_OBJ)` and
+   `$(RAYLIB_FLAGS)` only if you draw), and a `test-mytest` run target. Add the binary to `all`,
+   the target to `.PHONY`, and the object to `ALL_OBJS` so `make clean` removes it.
+3. The Makefile has Windows (CRLF) line endings and recipes need a leading **tab**. Edit it in an
+   editor, not with a script; see [`CONTINUING.md`](../../CONTINUING.md#development-environment).
 
-### TestMultiRobotSystem.cpp
+## See also
 
-**Purpose**: Multi-robot coordination and capability testing
-
-**Tests**:
-- Robot creation and properties
-- Team capability queries
-- Robot-task assignment
-- Capability-based filtering
-
----
-
-### TestIntegration.cpp
-
-**Purpose**: End-to-end system testing
-
-**Tests**:
-- Full pipeline: LTL → Automaton → Planning
-- Multi-component interaction
-- Solution validation
-- Performance profiling
-
----
-
-## Test Data Preparation
-
-### Creating Test Environments
-
-```cpp
-// Helper: Create simple 3x3 TS
-TS* createSimpleTS() {
-    TS* ts = new TS();
-    ts->addState(0, "");              // Initial
-    ts->addState(1, "location_A");    // Goal 1
-    ts->addState(2, "location_B");    // Goal 2
-    
-    ts->addTransition(0, 1, "move_A", 5.0);
-    ts->addTransition(1, 2, "move_B", 8.0);
-    ts->addTransition(2, 0, "return", 10.0);
-    
-    return ts;
-}
-
-// Helper: Create simple robot
-Robot* createTestRobot(uint32_t id) {
-    Robot* robot = new Robot(id, "Robot_" + to_string(id), Point(0, 0));
-    robot->addCapability(ROBOT_CAPABILITY::MOVE);
-    robot->addCapability(ROBOT_CAPABILITY::SENSE);
-    return robot;
-}
-
-// Helper: Create simple environment
-Environment* createTestEnvironment() {
-    GridWorld* grid = new GridWorld(100, 100, 50);
-    TS* ts = createSimpleTS();
-    return new Environment(ts, grid);
-}
-```
-
-### Test Automata Library
-
-```cpp
-// Collection of pre-configured test automata
-struct TestAutomaton {
-    string ltl_formula;
-    bool is_finite;
-    int expected_states;
-    int expected_edges;
-};
-
-vector<TestAutomaton> getTestAutomata() {
-    return {
-        {"F(\"p0\") & F(\"p1\")", true, 5, 8},
-        {"G(F(\"p0\"))", false, 2, 3},
-        {"F(\"p0\" & X(\"p1\"))", true, 4, 6},
-        // ... more test cases ...
-    };
-}
-```
-
----
-
-## Running Specific Tests
-
-### By Category
-
-```bash
-# Only unit tests
-make TestTaskAllocation
-
-# Only tree tests
-make TestPlanningTree
-
-# Only multi-robot tests
-make TestMultiRobotSystem
-
-# Only integration tests
-make TestIntegration
-
-# All tests
-make test-all
-```
-
-### With Filtering
-
-```bash
-# Run tests matching pattern (if using gtest framework)
-./output/OptimalPathTest --gtest_filter=*Finite*
-
-# Run specific test
-./output/OptimalPathTest --gtest_filter=TestName
-```
-
-### With Coverage
-
-```bash
-# Compile with coverage flags
-g++ -std=c++20 --coverage -o test_coverage *.cpp
-
-# Run tests
-./test_coverage
-
-# Generate coverage report
-gcov *.cpp
-lcov --directory . --capture --output-file coverage.info
-```
-
----
-
-## Test Scenarios
-
-### Simple Finite Automaton
-
-```
-Task: Visit location A, then location B
-Formula: F("p0") & F("p1")
-TS: 0 --move--> 1(p0) --move--> 2(p1)
-Expected: Path [0,1,2] found within X iterations
-Success: Tree size < 20 nodes, no pruning errors
-```
-
-### Complex Finite Automaton
-
-```
-Task: Visit 4 locations in any order
-Formula: F("p0") & F("p1") & F("p2") & F("p3")
-TS: Star topology from center to 4 locations
-Expected: Any valid permutation of visiting all 4
-Success: Solution found, cost reasonable, tree bounded
-```
-
-### Simple Infinite Automaton
-
-```
-Task: Patrol location forever
-Formula: G(F("p0"))
-TS: Two states with cycle 0 <--> 1(p0)
-Expected: Cycles detected, infinite path recognized
-Success: Algorithm terminates with cycles identified
-```
-
-### Complex Infinite Automaton
-
-```
-Task: Patrol 3 locations forever
-Formula: G(F("p0") & F("p1") & F("p2"))
-TS: Triangle graph with each location distinct
-Expected: Visiting all 3 repeatedly
-Success: Visit count tracking works, revisits allowed
-```
-
----
-
-## Debugging Test Failures
-
-### Common Issues and Solutions
-
-**Issue**: Test hangs (infinite loop)
-```
-Likely cause: Pruning not removing nodes correctly
-Solution: Enable pruning debug output, verify removeFrontierNode() called
-Check: nodesToRemove vector populated, frontier decreasing
-```
-
-**Issue**: Segmentation fault during tree expansion
-```
-Likely cause: Null pointer or memory corruption
-Solution: Add bounds checks on edge access
-Check: Edge indices within range, automaton valid
-Verify: Parent pointers correct, no circular references
-```
-
-**Issue**: Acceptance sets not updating
-```
-Likely cause: Edge acceptance marks not parsed
-Solution: Verify edge label format "p0:{0,1}"
-Check: acceptingSets vector modifications in loop
-Debug: Print acceptance set before/after each edge
-```
-
-**Issue**: Tree grows unbounded despite pruning
-```
-Likely cause: Node removal code not executing
-Solution: Verify nodesToRemove not empty
-Check: removeFrontierNode() actually called
-Debug: Add assertion that frontier shrinks each iteration
-```
-
-### Debug Output Techniques
-
-**Enable Detailed Logging**:
-```cpp
-#define DEBUG_EDGE_PROCESSING 1
-#define DEBUG_ACCEPTANCE_SETS 1
-#define DEBUG_PRUNING 1
-
-// In algorithm code:
-#if DEBUG_EDGE_PROCESSING
-std::cerr << "Processing edge " << i << ": " << edges[i] << std::endl;
-#endif
-```
-
-**Checkpoint Validation**:
-```cpp
-// After each major step
-assert(!tree->getFrontier().empty() || isGoalReached);
-assert(tree->getNodeCount() > 0);
-assert(tree->getFrontierSize() <= tree->getNodeCount());
-```
-
-**Trace Execution**:
-```cpp
-// Add to key functions
-std::cerr << "TRACE: " << __FUNCTION__ << " at line " 
-          << __LINE__ << std::endl;
-```
-
----
-
-## Performance Benchmarking
-
-### Metrics to Track
-
-```cpp
-struct TestMetrics {
-    double compile_time;          // Build time
-    double run_time;              // Execution time
-    uint32_t tree_nodes;          // Total nodes created
-    uint32_t max_frontier_size;   // Peak frontier size
-    double memory_used;           // Memory consumption (MB)
-    uint32_t pruning_count;       // Nodes pruned
-};
-```
-
-### Benchmark Suite
-
-```cpp
-void benchmarkFiniteAutomata() {
-    for (int i = 1; i <= 5; i++) {
-        string formula = generateFiniteFormula(i);  // i tasks
-        
-        auto start = chrono::high_resolution_clock::now();
-        BuchiAutomaton* aut = new BuchiAutomaton();
-        aut->generateFromLTLString(formula);
-        auto end = chrono::high_resolution_clock::now();
-        
-        cout << "Formula with " << i << " tasks: "
-             << chrono::duration_cast<chrono::milliseconds>(end - start).count()
-             << " ms" << endl;
-    }
-}
-```
-
----
-
-## Continuous Integration
-
-### Test Automation
-
-```bash
-#!/bin/bash
-# run_all_tests.sh
-
-echo "Building all tests..."
-make clean
-make test-optimal-path
-make TestTaskAllocation
-make TestPlanningTree
-make TestMultiRobotSystem
-make TestIntegration
-
-echo "Running tests..."
-./output/OptimalPathTest
-./output/TestTaskAllocation
-./output/TestPlanningTree
-./output/TestMultiRobotSystem
-./output/TestIntegration
-
-echo "All tests completed!"
-```
-
-### Regression Test Suite
-
-```cpp
-// Keep historical test cases that found bugs
-struct RegressionTest {
-    string name;
-    string formula;
-    bool should_pass;
-    string reason;  // Why this test was added
-};
-
-vector<RegressionTest> getRegressionTests() {
-    return {
-        {"Bug: AND filtering", "F(\"p0\" & \"p1\")", true, 
-         "Ensure AND-connected APs excluded properly"},
-        {"Bug: Acceptance removal", "G(F(\"p0\"))", true,
-         "Verify acceptance sets removed correctly"},
-        // ... more regression tests ...
-    };
-}
-```
-
----
-
-## Adding New Tests
-
-### Test Template
-
-```cpp
-void testNewFeature() {
-    // Setup
-    Environment* env = createTestEnvironment();
-    BuchiAutomaton* aut = new BuchiAutomaton();
-    aut->generateFromLTLString("F(\"p0\") & F(\"p1\")");
-    Robot* robot = createTestRobot(0);
-    
-    // Execute
-    TaskAllocationAlgorithms allocator;
-    vector<uint16_t> accepting = aut->getAcceptingStates();
-    allocator.unrelatedTaskSearch(robot, env, aut, accepting);
-    
-    // Verify
-    assert(allocator.foundSolution());
-    assert(allocator.getSolutionCost() < MAX_EXPECTED_COST);
-    
-    // Cleanup
-    delete env;
-    delete aut;
-    delete robot;
-}
-```
-
-### Checklist for New Tests
-
-- [ ] Test name describes what is being tested
-- [ ] Clear setup with all required objects
-- [ ] One logical assertion per test
-- [ ] Proper cleanup/memory deallocation
-- [ ] Documentation of expected behavior
-- [ ] Edge cases covered
-- [ ] Both success and failure paths tested
-
----
-
-## Known Test Limitations
-
-1. **Small Workspace**: Tests use tiny TS/grids for speed; may not catch scalability bugs
-2. **Simple Automata**: Complex nested operators not thoroughly tested
-3. **Single Robot**: Multi-robot coordination minimal in tests
-4. **Manual Validation**: Some tests require manual inspection of output
-
----
-
-## See Also
-
-- [../README.md](../README.md) - Main module documentation
-- [../Optimal_Path_Test.cpp](../Optimal_Path_Test.cpp) - Main test implementation
-- [../../Automatons/README.md](../../Automatons/README.md) - Automata details
-- [Makefile](../Makefile) - Build configuration
-
----
-
-**Last Updated**: 2026-07-21  
-**Status**: Comprehensive test coverage with debugging utilities
+- [`MCTB-PDT/README.md`](../README.md): every make target
+- [`src/README.md`](../src/README.md): the classes these apps test
