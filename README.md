@@ -113,8 +113,8 @@ make install`). If you want the visual demo, build raylib by following its
 ### 2. Build and check
 
 ```bash
-git clone https://github.com/jrourke48/HMRTA_TS_GENERATION.git
-cd HMRTA_TS_GENERATION/MCTB-PDT
+git clone https://github.com/jrourke48/HMRTA_with_Multi-Capability_Robots.git
+cd HMRTA_with_Multi-Capability_Robots/MCTB-PDT
 make all                          # every binary except the raylib apps -> MCTB-PDT/Testing/
 make run                          # integration smoke test: formula -> automaton -> planner
 make test-planning-tree           # tree data-structure tests
