@@ -77,7 +77,7 @@ sweep files.
 
 ```bash
 cd MCTB-PDT
-make all                                      # 1. build (needs Spot; raylib for the visual apps)
+make all                                      # 1. build (needs Spot)
 
 make test-automaton-states                    # 2. the sweeps (hours in total; tree only)
 make test-automaton-states-batch

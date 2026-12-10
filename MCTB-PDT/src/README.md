@@ -189,11 +189,15 @@ MultiRobotSystem ──────────────┘          │     
 
 | Command (from `MCTB-PDT/`) | Exercises |
 |---|---|
-| `make test-tree` | `apps/TestTaskAllocationAlgorithms.cpp`: the main unit tests for this class (73 `assert`s). The target name is swapped with `test-task`. |
+| `make run` | `apps/TestIntegration.cpp`: formula → automaton → planner, end to end |
 | `make test-intertask` | Compatible, exclusive and unrelated batches end to end |
 | `make test-multicap` | Coalitions of multi-capability robots (asks on stdin) |
 | `make test-optimal-path` | Optimal-path extraction on finite and infinite specs (asks on stdin) |
 | `make test-automaton-states` (etc.) | The planner across a whole parameter sweep; see [organizedtests](../organizedtests/README.md) |
+
+The dedicated unit tests for this class (`apps/TestTaskAllocationAlgorithms.cpp`, 73 `assert`s)
+are stale and no longer compile; see [apps](../apps/README.md). Rewriting them against the
+interface below is the first thing to do before changing C-IIRTS.
 
 ## Known limitations
 

@@ -132,9 +132,9 @@ TASK_ALLOC_OBJS = $(TASK_ALLOC_SRCS:.cpp=.o)
 ALL_OBJS = $(TEST_OBJ) $(TREE_TEST_OBJ) $(TASK_ALLOC_OBJ) $(PLANNING_TREE_TEST_OBJ) $(OPTIMAL_PATH_OBJ) $(DSTAR_OBJ) $(VIS_OBJ) $(INTERTASK_OBJ) $(MULTICAP_OBJ) $(AUTOMATON_STATES_OBJ) $(AUTOMATON_STATES_BATCH_OBJ) $(NUMBER_ROBOTS_OBJ) $(TS_REGIONS_OBJ) $(AVG_CAPS_OBJ) $(ROBOT_HOMOGENEITY_OBJ) $(SAMPLING_TASK_ALLOC_OBJ) $(SAMPLING_TASK_ALLOC_IMPL_OBJS) $(BUDGET_COMMON_OBJS) $(BS_AUTOMATON_STATES_OBJS) $(BS_NUMBER_ROBOTS_OBJS) $(BS_TS_REGIONS_OBJS) $(BS_AVG_CAPS_OBJS) $(BS_ROBOT_HOMOGENEITY_OBJS) $(REPLAY_COMMON_OBJS) $(RP_AUTOMATON_STATES_OBJS) $(RP_NUMBER_ROBOTS_OBJS) $(RP_TS_REGIONS_OBJS) $(RP_AVG_CAPS_OBJS) $(RP_ROBOT_HOMOGENEITY_OBJS) $(GRIDVIS_OBJ) $(COMMON_OBJS) $(TASK_ALLOC_OBJS)
 
 # Targets
-.PHONY: all clean run rebuild help test compare test-tree test-task test-planning-tree test-optimal-path test-dstar test-intertask test-multicap test-automaton-states test-automaton-states-batch test-number-robots test-ts-regions test-average-capabilities test-robot-homogeneity test-sampling-task-alloc test-all tree-only task-only planning-tree-only optimal-path-only dstar-only intertask-only multicap-only automaton-states-only automaton-states-batch-only number-robots-only ts-regions-only average-capabilities-only robot-homogeneity-only sampling-task-alloc-only vis vis-only budget-automaton-states budget-number-robots budget-ts-regions budget-average-capabilities budget-robot-homogeneity budget-study replay-automaton-states replay-number-robots replay-ts-regions replay-average-capabilities replay-robot-homogeneity showcase export-plans recompute-product
+.PHONY: all clean run rebuild help compare test-tree test-task test-planning-tree test-optimal-path test-dstar test-intertask test-multicap test-automaton-states test-automaton-states-batch test-number-robots test-ts-regions test-average-capabilities test-robot-homogeneity test-sampling-task-alloc tree-only task-only planning-tree-only optimal-path-only dstar-only intertask-only multicap-only automaton-states-only automaton-states-batch-only number-robots-only ts-regions-only average-capabilities-only robot-homogeneity-only sampling-task-alloc-only vis vis-only budget-automaton-states budget-number-robots budget-ts-regions budget-average-capabilities budget-robot-homogeneity budget-study replay-automaton-states replay-number-robots replay-ts-regions replay-average-capabilities replay-robot-homogeneity showcase export-plans recompute-product
 
-all: $(OUT_BIN) $(TREE_BIN) $(TASK_ALLOC_BIN) $(PLANNING_TREE_BIN) $(OPTIMAL_PATH_BIN) $(DSTAR_BIN) $(INTERTASK_BIN) $(MULTICAP_BIN) $(AUTOMATON_STATES_BIN) $(AUTOMATON_STATES_BATCH_BIN) $(NUMBER_ROBOTS_BIN) $(TS_REGIONS_BIN) $(AVG_CAPS_BIN) $(ROBOT_HOMOGENEITY_BIN) $(SAMPLING_TASK_ALLOC_BIN) $(VIS_BIN) $(BS_AUTOMATON_STATES_BIN) $(BS_NUMBER_ROBOTS_BIN) $(BS_TS_REGIONS_BIN) $(BS_AVG_CAPS_BIN) $(BS_ROBOT_HOMOGENEITY_BIN) $(RP_AUTOMATON_STATES_BIN) $(RP_NUMBER_ROBOTS_BIN) $(RP_TS_REGIONS_BIN) $(RP_AVG_CAPS_BIN) $(RP_ROBOT_HOMOGENEITY_BIN)
+all: $(OUT_BIN) $(PLANNING_TREE_BIN) $(DSTAR_BIN) $(AUTOMATON_STATES_BIN) $(AUTOMATON_STATES_BATCH_BIN) $(NUMBER_ROBOTS_BIN) $(TS_REGIONS_BIN) $(AVG_CAPS_BIN) $(ROBOT_HOMOGENEITY_BIN) $(SAMPLING_TASK_ALLOC_BIN) $(BS_AUTOMATON_STATES_BIN) $(BS_NUMBER_ROBOTS_BIN) $(BS_TS_REGIONS_BIN) $(BS_AVG_CAPS_BIN) $(BS_ROBOT_HOMOGENEITY_BIN) $(RP_AUTOMATON_STATES_BIN) $(RP_NUMBER_ROBOTS_BIN) $(RP_TS_REGIONS_BIN) $(RP_AVG_CAPS_BIN) $(RP_ROBOT_HOMOGENEITY_BIN)
 
 # Build the test executable
 $(OUT_BIN): $(TEST_OBJ) $(COMMON_OBJS)
@@ -366,16 +366,10 @@ vis: $(VIS_BIN)
 vis-only: $(VIS_BIN)
 	@echo "✓ Visualization built. Run 'make vis' to execute."
 
-# Run all tests
-test-all: test-tree test-task test-planning-tree test-optimal-path test-dstar test-intertask test-multicap test-automaton-states test-automaton-states-batch test-number-robots test-ts-regions test-average-capabilities test-robot-homogeneity
-
 # Run every sweep, then build the cross-model comparison figures from their combined CSVs
 compare: test-automaton-states test-automaton-states-batch test-number-robots test-ts-regions test-average-capabilities test-robot-homogeneity
 	@echo "Building cross-model comparison..."
 	@cd organizedtests && python3 scripts/plot_model_comparison.py
-
-# Run tests and show output
-test: test-all
 
 # Rebuild from scratch
 rebuild: clean all
@@ -529,7 +523,7 @@ help:
 	@echo "Planning Tree Integration Test Makefile"
 	@echo "========================================"
 	@echo "Targets:"
-	@echo "  make all                 - Build all test executables (default)"
+	@echo "  make all                 - Build all but the raylib apps and stale tests (default)"
 	@echo "  make run                 - Build and run the integration test"
 	@echo "  make test-tree           - Build and run the tree building tests"
 	@echo "  make test-task           - Build and run the task allocation tests"
@@ -549,8 +543,6 @@ help:
 	@echo "  make automaton-states-only - Shortcut for 'make test-automaton-states'"
 	@echo "  make number-robots-only  - Shortcut for 'make test-number-robots'"
 	@echo "  make dstar-only          - Shortcut for 'make test-dstar'"
-	@echo "  make test                - Run all tests"
-	@echo "  make test-all            - Run all tests (explicit)"
 	@echo "  make rebuild             - Clean and rebuild all"
 	@echo "  make clean               - Remove build artifacts"
 	@echo "  make help                - Show this help message"
@@ -561,5 +553,4 @@ help:
 	@echo "  make test-tree              # Build and run tree tests"
 	@echo "  make vis                    # Build and run visualization (D* pathfinding)"
 	@echo "  make test-optimal-path      # Build and run optimal path tests"
-	@echo "  make test                   # Build and run all tests"
 	@echo "  make clean && make          # Rebuild from scratch"

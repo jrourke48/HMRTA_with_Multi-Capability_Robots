@@ -135,7 +135,7 @@ double makespan = planner.getMetrics().getSolutionQuality().tree_makespan_second
 | Command (from `MCTB-PDT/`) | Exercises |
 |---|---|
 | `make test-planning-tree` | `apps/TestPlanningTreeComprehensive.cpp`: construction, frontier, path recovery, ID reassignment (`assert`-based) |
-| `make test-task` | `apps/TreeBuildingTests.cpp`: a small end-to-end tree build (the target names are swapped; see [apps](../../apps/README.md)) |
+| `make run` | `apps/TestIntegration.cpp`: a small end-to-end tree build |
 
 ## Known limitations
 

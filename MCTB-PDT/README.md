@@ -68,13 +68,13 @@ Requirements (the versions the thesis used, Appendix C.2):
 - Ubuntu 24.04 (WSL2 on Windows is fine), GCC 13 with `-std=c++20`
 - [Spot](https://spot.lre.epita.fr/) 2.15, installed under `/usr/local` so `-lspot -lbddx` resolve
 - Graphviz (`dot`) for drawings
-- [raylib](https://www.raylib.com/) for `vis`. Three other test apps also link it, so **`make all`
-  needs raylib**. Without it, build individual targets instead.
+- [raylib](https://www.raylib.com/), only for `vis`, `test-intertask`, `test-optimal-path` and
+  `test-multicap`. `make all` does not build these four, so it works without raylib.
 - Python 3.12 with `numpy`, `scipy` and `matplotlib` for the analysis scripts
 
 ```bash
 cd MCTB-PDT
-make all          # everything: apps, sweeps, budget and replay binaries -> Testing/
+make all          # apps, sweeps, budget and replay binaries -> Testing/ (not the raylib apps)
 make help         # short built-in summary (not complete; the table below is)
 ```
 
@@ -91,8 +91,8 @@ Run from `MCTB-PDT/`. Each target builds what it needs first.
 | Target | Runs |
 |---|---|
 | `run` | `TestIntegration`: formula → NBA, environment, wiring |
-| `test-tree` | `TestTaskAllocation`: the C-IIRTS unit tests (**name swapped** with `test-task`) |
-| `test-task` | `TreeBuildingTests`: one small tree end to end |
+| `test-tree` | `TestTaskAllocation`: **does not compile**; written against an older C-IIRTS API |
+| `test-task` | `TreeBuildingTests`: **does not compile**, for the same reason |
 | `test-planning-tree` | `TestPlanningTreeComprehensive` |
 | `test-optimal-path` | `OptimalPathTest` (**reads stdin**: 1, 2 or 3) |
 | `test-dstar` | `Test_DStarGridWorld` |
@@ -125,10 +125,7 @@ Run from `MCTB-PDT/`. Each target builds what it needs first.
 - `BUDGET_APPEND=--append`: add to the budget CSVs instead of overwriting them.
 - The environment variable `TREE_TRIALS` sets tree trials per sweep configuration (default 6).
 
-**Housekeeping:**
-
-- `test-all` / `test`: seven apps, **then all six sweeps** (hours; overwrites the data)
-- `clean`, `rebuild`, `help`
+**Housekeeping:** `clean`, `rebuild`, `help`
 
 ## Where to start reading the code
 
@@ -137,7 +134,7 @@ Run from `MCTB-PDT/`. Each target builds what it needs first.
    loop, about 200 lines.
 3. `budget_study/configs_automaton_states.cpp`: a complete, real problem setup (environment, team
    and the 16 specifications) to copy from.
-4. `apps/TestTaskAllocationAlgorithms.cpp`: small examples of every public method.
+4. `apps/TestIntegration.cpp`: the smallest complete program that wires the inputs to the planner.
 
 ## See also
 

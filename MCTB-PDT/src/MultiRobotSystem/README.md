@@ -132,7 +132,7 @@ for (int i = 1; i <= 6; ++i) {           // three-wide block at unit spacing (th
 | Command (from `MCTB-PDT/`) | Exercises |
 |---|---|
 | `make test-multicap` | `apps/Multi_Capability_Robot_Test.cpp`: multi-capability coalitions (asks on stdin: `1` finite, `2` infinite, `3` both) |
-| `make test-task` | `apps/TreeBuildingTests.cpp`, which builds a small team (the target names are swapped; see [apps](../../apps/README.md)) |
+| `make test-sampling-task-alloc` | `apps/TestingSamplingTaskAllocation.cpp`: disjoint team assignment and travel-time updates through PRRAH |
 
 `apps/TestMultiRobotSystem.cpp` contains unit tests for this module but has no make target.
 

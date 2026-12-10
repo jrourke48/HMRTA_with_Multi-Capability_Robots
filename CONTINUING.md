@@ -33,10 +33,8 @@ side and is built from WSL through `/mnt/c/...`.
 | Gotcha | What to do |
 |---|---|
 | **Both Makefiles have Windows (CRLF) line endings** and recipes need a leading tab. On Windows, a script that reads and rewrites a file in text mode turns `\r\n` into `\r\r\n`, and `make` then fails with confusing errors. | Edit Makefiles in an editor. If you must script it, read and write in **binary** mode, and check with `file Makefile` afterwards. |
-| `make all` fails without **raylib**: `vis`, `test-intertask`, `test-optimal-path` and `test-multicap` link it through `gridvis.cpp`. | Install raylib, or build only the targets you need. |
-| `make test-all` (and `make test`) **runs all six sweeps** after the apps. That takes hours and overwrites the committed thesis data. | Run individual targets. See [`apps/README.md`](MCTB-PDT/apps/README.md#running-them). |
 | `test-optimal-path` and `test-multicap` **wait for stdin**. `test-intertask` and `vis` open windows. | `echo 3 \| make test-optimal-path`; use WSLg for windows. |
-| `make test-tree` and `make test-task` run each other's programs. | Check the table in [`apps/README.md`](MCTB-PDT/apps/README.md). |
+| **C-IIRTS has no working unit tests.** `make test-tree` and `make test-task` do not compile: their apps were written against an older `TaskAllocationAlgorithms` API. `make all` skips them. | Before changing C-IIRTS, rewrite `apps/TestTaskAllocationAlgorithms.cpp` against the current header, and use `make run` plus the sweeps as regression checks meanwhile. |
 | `make budget-*` defaults to `BUDGET_TRIALS=1` and **overwrites** `budget_study/data/<sweep>.csv`. | Thesis protocol: `make budget-study BUDGET_TRIALS=6`. Add trials with `BUDGET_APPEND=--append`. |
 | `Automatons/Makefile` names a Windows Spot 2.14.4 path; WSL ignores it and links the system Spot. A different Spot version can produce different automata. | Check `ltl2tgba --version`. Compare state counts with thesis Table B.2 after any Spot upgrade. |
 | `Automatons/`: plain `make` (the default `LTLtoBuchiAutomaton`) does not compile. | Use `make TestingAutomaton`. |
@@ -68,15 +66,12 @@ the affected experiments, and say so in anything you publish.
 | # | Defect | Where | Effect | Suggested fix |
 |---|---|---|---|---|
 | 1 | **Product automaton prefix/cycle split is greedy.** Step 1 commits to the accepting state with the cheapest prefix; step 2 optimises the cycle only from it. | `Automatons/ProductAutomaton.cpp`, `OptimalAcceptingPath()` | Not an optimum. On automaton 4 (3 robots) the product returns 892 s; C-IIRTS finds 727 s and PRRAH 704 s. No optimality gap can be measured against it. | Run the cycle search from *every* reachable accepting state and minimise prefix + cycle jointly. Or search one label-setting pass over (state, phase) with phase ∈ {prefix, cycle}. |
-| 2 | **Boundary Rule 3 is unreachable.** Rule 2 runs first and has already removed every second node with the same `(s, Prog)`. Rule 3 would also compare the *sum* of times, not `J = max`. | `TaskAllocationAlgorithms::pruneSubtree` | C-IIRTS keeps the *shallowest* node per `(s, Prog)` (FIFO order), not the cheapest. | Apply Rule 3 (with `getMaxTime()`) before marking states visited, or let Rule 2 replace a visited node when a cheaper one arrives. |
-| 3 | **Batch bookkeeping is tree-global.** `treebatchvals` and `getAllocationfromBatchValue` (depth-first over the whole tree) ignore which branch a node is on. | `GetCorrectSearchAlgorithm`, `PlanningDecisionTree::getAllocationfromBatchValue` | A compatible task can inherit a team from a *different* candidate plan, and the US/CS/ES choice depends on what other branches saw. | Walk the current node's ancestors instead of the whole tree. |
-| 4 | **Exclusive search looks up `abs(batch)`** as the opposite batch. *Suspected from reading; not yet confirmed by a test.* | `TaskAllocationAlgorithms::exclusiveTaskSearch`, `GetCorrectSearchAlgorithm` | Correct when the `+b` task is planned first. When the `−b` task comes first, every later `+b` task is routed to ES (only `−b` is ever recorded). It then looks up `abs(+b) = +b`, its *own* batch, and excludes the robots of earlier `+b` tasks (its compatible partners) instead of the `−b` team. | Look up `-currentBatch`, and record each batch value when first allocated, whichever search ran. Add a test where the `−b` task is reached first. |
-| 5 | **The optimal leaf is chosen by the leaf's own cost, but the makespan is read from its parent.** | `PlanningDecisionTree::getOptimalFrontierNode` vs the end of `intensiveInterTaskRelationshipTreeSearch` | The uncharged continuation step can decide which plan is chosen. | Rank completed leaves by `getParent()->getMaxTime()`. |
-| 6 | **PRRAH's `rand()` is never seeded.** | `RandomSamplingTaskAllocation.cpp`; the study `main`s | Whole-binary reruns reproduce exactly. Partial or reordered reruns do not, and the six trials are consecutive draws from one stream (thesis C.4.4). | Seed once per process from a recorded seed. Better, use one `std::mt19937` per sampler. |
-| 7 | **Finite-NBA makespan omits the last leg.** For a finite NBA the completed leaf is the `TRA` node that enters acceptance, and the makespan is read from its parent. | same as 5 | Unused in the thesis (all specifications are infinite). | For finite NBAs, read the leaf itself. |
-| 8 | **Spot parse errors are ignored.** Automata 5, 6 and 7 have unbalanced parentheses (20/19, 21/22, 23/24). | `LTLFormula` constructor (`spot::parse_infix_psl`, `pf.errors` unchecked); `configs_automaton_states.cpp` | The automata in the thesis are what Spot recovered from those strings. Correcting the strings changes automata 5–7. | Check `pf.format_errors(std::cerr)` and throw. Fix the strings only together with a rerun. |
-| 9 | **Robots are parked differently.** C-IIRTS puts coalition members on the cells around a region centre; PRRAH and the product put them on it. | `placeAllocatedRobotsAtAdjacentCells` vs `applyStep` / product weights | About a second of difference per later leg, absorbed by the 10 s tie threshold. | Put C-IIRTS robots on the centre too, or move the other two. |
-| 10 | `TestingAutomaton` seeds with `srand(time(0))`. | `Automatons/TestingAutomaton.cpp` | Its PRRAH columns don't repeat between runs. | Fixed seed. |
+| 2 | **The optimal leaf is chosen by the leaf's own cost, but the makespan is read from its parent.** | `PlanningDecisionTree::getOptimalFrontierNode` vs the end of `intensiveInterTaskRelationshipTreeSearch` | The uncharged continuation step can decide which plan is chosen. | Rank completed leaves by `getParent()->getMaxTime()`. |
+| 3 | **PRRAH's `rand()` is never seeded.** | `RandomSamplingTaskAllocation.cpp`; the study `main`s | Whole-binary reruns reproduce exactly. Partial or reordered reruns do not, and the six trials are consecutive draws from one stream (thesis C.4.4). | Seed once per process from a recorded seed. Better, use one `std::mt19937` per sampler. |
+| 4 | **Finite-NBA makespan omits the last leg.** For a finite NBA the completed leaf is the `TRA` node that enters acceptance, and the makespan is read from its parent. | same as 5 | Unused in the thesis (all specifications are infinite). | For finite NBAs, read the leaf itself. |
+| 5 | **Spot parse errors are ignored.** Automata 5, 6 and 7 have unbalanced parentheses (20/19, 21/22, 23/24). | `LTLFormula` constructor (`spot::parse_infix_psl`, `pf.errors` unchecked); `configs_automaton_states.cpp` | The automata in the thesis are what Spot recovered from those strings. Correcting the strings changes automata 5–7. | Check `pf.format_errors(std::cerr)` and throw. Fix the strings only together with a rerun. |
+| 6 | **Robots are parked differently.** C-IIRTS puts coalition members on the cells around a region centre; PRRAH and the product put them on it. | `placeAllocatedRobotsAtAdjacentCells` vs `applyStep` / product weights | About a second of difference per later leg, absorbed by the 10 s tie threshold. | Put C-IIRTS robots on the centre too, or move the other two. |
+| 7 | `TestingAutomaton` seeds with `srand(time(0))`. | `Automatons/TestingAutomaton.cpp` | Its PRRAH columns don't repeat between runs. | Fixed seed. |
 
 **Smaller things:**
 
@@ -88,8 +83,9 @@ the affected experiments, and say so in anything you publish.
     into every binary.
   - `src/LTLFormula/BatchAtomicProposition.h` is an unused duplicate of the `include/` header.
   - `LTLFormula::evaluate/isValid/buildTree` are stubs.
-- **Orphan test apps.** `apps/TestMultiRobotSystem.cpp` and `apps/TestPlanningTree.cpp` have no
-  make target.
+- **Orphan and stale test apps.** `apps/TestMultiRobotSystem.cpp` and `apps/TestPlanningTree.cpp`
+  have no make target. `apps/TestTaskAllocationAlgorithms.cpp` (`test-tree`) and
+  `apps/TreeBuildingTests.cpp` (`test-task`) no longer compile, and their target names are swapped.
 - **Stale Makefile targets.** Four targets in `Automatons/Makefile` refer to deleted sources, and
   `Automatons/CMakeLists.txt` is stale.
 - **Metrics.** `AlgorithmMetrics::optimality_gap_percent` treats the product as optimal (see #1).

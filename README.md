@@ -71,7 +71,7 @@ Everything was built and measured on **Ubuntu 24.04 under WSL2** (thesis Appendi
 | [Spot](https://spot.lre.epita.fr/) | 2.15.1.dev, installed in `/usr/local` | everything (LTL → Büchi) |
 | Graphviz | 2.43 | `.dot` → `.png` drawings |
 | Python | 3.12 + `pip install -r requirements.txt` | figures and tables |
-| [raylib](https://www.raylib.com/) | any recent 5.x | the visual demo; also needed by `make all` |
+| [raylib](https://www.raylib.com/) | any recent 5.x | only the visual demo and three window-based test apps; `make all` does not need it |
 
 Ubuntu packages, then Spot from source:
 
@@ -86,18 +86,17 @@ make -j"$(nproc)" && sudo make install && sudo ldconfig
 ```
 
 A Spot release tarball from the Spot website works the same way (`./configure && make && sudo
-make install`). Build raylib by following its
-[GNU/Linux instructions](https://github.com/raysan5/raylib/wiki/Working-on-GNU-Linux). Without
-raylib, build individual targets instead of `make all`.
+make install`). If you want the visual demo, build raylib by following its
+[GNU/Linux instructions](https://github.com/raysan5/raylib/wiki/Working-on-GNU-Linux).
 
 ### 2. Build and check
 
 ```bash
 git clone https://github.com/jrourke48/HMRTA_TS_GENERATION.git
 cd HMRTA_TS_GENERATION/MCTB-PDT
-make all                          # every binary -> MCTB-PDT/Testing/
+make all                          # every binary except the raylib apps -> MCTB-PDT/Testing/
+make run                          # integration smoke test: formula -> automaton -> planner
 make test-planning-tree           # tree data-structure tests
-make test-tree                    # C-IIRTS unit tests (yes, test-tree; see apps/README.md)
 make test-sampling-task-alloc     # PRRAH tests
 make recompute-product            # rebuild the 4 solvable product automata: prints 278, 813, 1314, 892
 ```
